@@ -1,0 +1,2522 @@
+[
+  {
+    "keyword": "closed testing google play console",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "closed testing google play reddit",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "closed testing google play service",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ: https://te2sr.com/services/testing (Landing Page Chốt Đơn)"
+  },
+  {
+    "keyword": "closed testing google play store",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "closed testing google play not working",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "closed testing google play review",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "internal vs closed testing google play",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "open testing vs closed testing google play",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "how to pass closed testing google play console",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing 12 testers",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing review time",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing link not working",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing app not available",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing public link",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "closed testing alpha google play",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play app closed testing",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing paid app",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "closed testing google play",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "closed testing in review",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "closed testing",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "closed testing vs internal testing",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "closed testing là gì",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed beta testing",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "difference between closed and internal testing google play",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "how to delete closed testing track in google play console",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play console remove closed testing track",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play console internal closed testing",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "how to remove closed testing google play console",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "how to do closed testing in google play console",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play console closed testing to production",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing community",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play console closed testing policy",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play console closed testing review time",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play console closed testing reddit",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play console closed testing link",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play console closed testing requirements",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play console app status closed testing",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play console delete closed testing track",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "delete closed testing track google play",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing discord",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing 14 days",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "how to download closed testing app google play",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing group",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "how to closed testing google play",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "how to remove closed testing google play",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "how to join closed testing google play",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing link",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing limit",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play mandatory closed.testing",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "google play closed testing item not found",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing requirements",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play remove closed testing track",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play store closed testing reddit",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing 12 testers reddit",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play store closed testing track",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "internal testing vs closed testing google play",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "closed testing track google play",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing testers",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing 20 testers",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play console closed testing",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google closed testing",
+    "seed": "closed testing google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play 12 testers",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play 12 testers 14 days",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play 12 testers requirement",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play 12 testers reddit",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play 12 testers service",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ: https://te2sr.com/services/testing (Landing Page Chốt Đơn)"
+  },
+  {
+    "keyword": "google play 12 testers policy",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play 12 testers 14 days reddit",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play 12 testers 14 days service",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ: https://te2sr.com/services/testing (Landing Page Chốt Đơn)"
+  },
+  {
+    "keyword": "google play 12 tester requirement",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play console 12 testers",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play store 12 testers",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play console 12 tester",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play how to get 12 testers",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play store 12 tester",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play tester",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play android 12 apk",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "google play store 20 testers",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play test app",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "google play test",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "google play 20 tester",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play testing",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "google play 20 testers",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play thử nghiệm",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "google play 20 testers reddit",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play testing requirement",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "12 testers google play fiverr",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "12 testers google play free",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "12 testers google play upwork",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play developer 12 testers",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play thu nghiem",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "google play 12",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "google play từ chối thanh toán",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "google play bị lỗi truy xuất thông tin từ máy chủ",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "google play giao dịch bị từ chối",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "play google com đã từ chối kết nối",
+    "seed": "google play 12 tester",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "google play 20 questions",
+    "seed": "google play 20 tester 14 days",
+    "category": "Closed Testing",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "google play 20 testers requirement",
+    "seed": "google play 20 tester 14 days",
+    "category": "Closed Testing",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play store 20 testers reddit",
+    "seed": "google play 20 tester 14 days",
+    "category": "Closed Testing",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "tester google play",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "thuê tester",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ: https://te2sr.com/services/testing (Landing Page Chốt Đơn)"
+  },
+  {
+    "keyword": "thuê tài khoản google play",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "thuê testflight",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "tester google",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "test google play",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "tester at google",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "thuê review google",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "thuê review google map",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "thuê google voice",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "app tester google play",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "gói thuê bao google play là gì",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "gói thuê bao google play",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "dịch vụ google play tốn dung lượng",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "dịch vụ google play dùng để làm gì",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "dịch vụ google play để làm gì",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "thuê bao di động được liên kết với google play",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "thuê bao quý khách vừa gọi play together",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "thuê phim google play",
+    "seed": "thuê tester google play",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "kiểm thử app mobile",
+    "seed": "kiểm thử app 14 ngày",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "kiểm thử app",
+    "seed": "kiểm thử app 14 ngày",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "kiểm thử android",
+    "seed": "kiểm thử app 14 ngày",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "kiểm tra 14",
+    "seed": "kiểm thử app 14 ngày",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "kiểm thử appium",
+    "seed": "kiểm thử app 14 ngày",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "kiểm tra thời gian sử dụng app",
+    "seed": "kiểm thử app 14 ngày",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "kiểm tra thời gian sử dụng app trên iphone",
+    "seed": "kiểm thử app 14 ngày",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "kiểm tra thời gian dành cho các ứng dụng trên iphone",
+    "seed": "kiểm thử app 14 ngày",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "kiểm thử 1 trang web",
+    "seed": "kiểm thử app 14 ngày",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "kiểm thử ứng dụng bằng testflight",
+    "seed": "kiểm thử app 14 ngày",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "kiểm tra thông tin thuê bao gửi 1414",
+    "seed": "kiểm thử app 14 ngày",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "14 app",
+    "seed": "kiểm thử app 14 ngày",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "kiểm tra app",
+    "seed": "kiểm thử app 14 ngày",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "sau khi đã kiểm thử và bàn giao nhưng dự án lại phát sinh lỗi bạn sẽ làm gì tiếp theo",
+    "seed": "kiểm thử app 14 ngày",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "thời gian duyệt app trên appstore",
+    "seed": "kiểm thử app 14 ngày",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "app kiểm tra kinh nguyệt",
+    "seed": "kiểm thử app 14 ngày",
+    "category": "Closed Testing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "đăng app lên google play có mất phí không",
+    "seed": "đăng app lên google play",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "cách đăng app lên google play",
+    "seed": "đăng app lên google play",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "đăng app lên chplay",
+    "seed": "đăng app lên google play",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "đăng app lên google play",
+    "seed": "đăng app lên google play",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "đăng ứng dụng lên google play",
+    "seed": "đăng app lên google play",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "đăng app lên ch play",
+    "seed": "đăng app lên google play",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "đăng nhập google play kiểu gì",
+    "seed": "đăng app lên google play",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "đăng app lên app store có mất phí không",
+    "seed": "đăng app lên app store",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "đăng ký app lên app store",
+    "seed": "đăng app lên app store",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "cách đăng app lên app store",
+    "seed": "đăng app lên app store",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "đăng nhập app store lần đầu",
+    "seed": "đăng app lên app store",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "đăng app lên app store",
+    "seed": "đăng app lên app store",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "đăng nhập app store bị lỗi",
+    "seed": "đăng app lên app store",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "cách đăng ký app lên app store",
+    "seed": "đăng app lên app store",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "cách đăng ứng dụng lên app store",
+    "seed": "đăng app lên app store",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "thuê app store",
+    "seed": "đăng app lên app store",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ: https://te2sr.com/services/publishing"
+  },
+  {
+    "keyword": "đăng nhập app store trên web",
+    "seed": "đăng app lên app store",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "đăng nhập app store trên máy tính",
+    "seed": "đăng app lên app store",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "lên app store",
+    "seed": "đăng app lên app store",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "đăng nhập app store trên android",
+    "seed": "đăng app lên app store",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "đăng nhập app store bị xem xét",
+    "seed": "đăng app lên app store",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store đang chờ xử lý",
+    "seed": "đăng app lên app store",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store từ chối shopeepay",
+    "seed": "đăng app lên app store",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store từ chối momo",
+    "seed": "đăng app lên app store",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "đăng nhập app store không được",
+    "seed": "đăng app lên app store",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "dịch publish là gì",
+    "seed": "dịch vụ publish app",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "dịch vụ đưa app lên app store",
+    "seed": "dịch vụ publish app",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ: https://te2sr.com/services/publishing"
+  },
+  {
+    "keyword": "dịch publish từ tiếng anh sang tiếng việt",
+    "seed": "dịch vụ publish app",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "dịch publish",
+    "seed": "dịch vụ publish app",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "dịch vụ push notification",
+    "seed": "dịch vụ publish app",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "dịch vụ api",
+    "seed": "dịch vụ publish app",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "dịch vụ app store",
+    "seed": "dịch vụ publish app",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ: https://te2sr.com/services/publishing"
+  },
+  {
+    "keyword": "dịch vụ app",
+    "seed": "dịch vụ publish app",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "dịch vụ đẩy app lên app store",
+    "seed": "dịch vụ publish app",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ: https://te2sr.com/services/publishing"
+  },
+  {
+    "keyword": "dịch vụ push notification là gì",
+    "seed": "dịch vụ publish app",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "publish app là gì",
+    "seed": "dịch vụ publish app",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "hướng dẫn publish website",
+    "seed": "dịch vụ publish app",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "publish dich",
+    "seed": "dịch vụ publish app",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "dịch vụ thuê máy chủ ảo là gì",
+    "seed": "dịch vụ publish app",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "app publisher là gì",
+    "seed": "dịch vụ publish app",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "dịch published từ tiếng anh sang tiếng việt",
+    "seed": "dịch vụ publish app",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "publish dịch",
+    "seed": "dịch vụ publish app",
+    "category": "Store Publishing",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store review guidelines apple",
+    "seed": "app store review guidelines rejection",
+    "category": "Store Publishing",
+    "lang": "en",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store review guidelines",
+    "seed": "app store review guidelines rejection",
+    "category": "Store Publishing",
+    "lang": "en",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store review rejected",
+    "seed": "app store review guidelines rejection",
+    "category": "Store Publishing",
+    "lang": "en",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store review guidelines 5.1 1",
+    "seed": "app store review guidelines rejection",
+    "category": "Store Publishing",
+    "lang": "en",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store review guidelines 2.5 18",
+    "seed": "app store review guidelines rejection",
+    "category": "Store Publishing",
+    "lang": "en",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store review guidelines 4.7",
+    "seed": "app store review guidelines rejection",
+    "category": "Store Publishing",
+    "lang": "en",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store review policy",
+    "seed": "app store review guidelines rejection",
+    "category": "Store Publishing",
+    "lang": "en",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store review guidelines delete account",
+    "seed": "app store review guidelines rejection",
+    "category": "Store Publishing",
+    "lang": "en",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store review guidelines history",
+    "seed": "app store review guidelines rejection",
+    "category": "Store Publishing",
+    "lang": "en",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store rejection rate",
+    "seed": "app store review guidelines rejection",
+    "category": "Store Publishing",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store review requirements",
+    "seed": "app store review guidelines rejection",
+    "category": "Store Publishing",
+    "lang": "en",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store review checklist",
+    "seed": "app store review guidelines rejection",
+    "category": "Store Publishing",
+    "lang": "en",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app review rejected",
+    "seed": "app store review guidelines rejection",
+    "category": "Store Publishing",
+    "lang": "en",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "giao dịch bị từ chối google play",
+    "seed": "app bị từ chối google play",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "app bị chặn",
+    "seed": "app bị từ chối google play",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "app blocking google play",
+    "seed": "app bị từ chối google play",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "bị từ chối phương thức thanh toán",
+    "seed": "app bị từ chối google play",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "play google com đã từ chối",
+    "seed": "app bị từ chối google play",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "quyền truy cập bị từ chối trên điện thoại",
+    "seed": "app bị từ chối google play",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "bị từ chối thanh toán trên app store",
+    "seed": "app bị từ chối google play",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "google từ chối kết nối",
+    "seed": "app bị từ chối google play",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "lỗi giao dịch bị từ chối google play",
+    "seed": "app bị từ chối google play",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "lỗi giao dịch bị từ chối trên ch play",
+    "seed": "app bị từ chối google play",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "giao dịch bị từ chối trên google play",
+    "seed": "app bị từ chối google play",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "giao dịch bị từ chối ch play",
+    "seed": "app bị từ chối google play",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "apple từ chối phương thức thanh toán",
+    "seed": "app bị từ chối google play",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "www google com đã từ chối kết nối",
+    "seed": "app bị từ chối google play",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "ch play giao dịch bị từ chối",
+    "seed": "app bị từ chối google play",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "app reject",
+    "seed": "app bị reject app store",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "apple reject app",
+    "seed": "app bị reject app store",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "bị reject",
+    "seed": "app bị reject app store",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "app store bị dính tài khoản cũ",
+    "seed": "app bị reject app store",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "apple reject",
+    "seed": "app bị reject app store",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "app store bị tắt",
+    "seed": "app bị reject app store",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store bị dính icloud cũ",
+    "seed": "app bị reject app store",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "bị reject là gì",
+    "seed": "app bị reject app store",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "app store bị hạn chế",
+    "seed": "app bị reject app store",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store bị vô hiệu hóa",
+    "seed": "app bị reject app store",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store bị lỗi thanh toán",
+    "seed": "app bị reject app store",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store bị trừ tiền",
+    "seed": "app bị reject app store",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store từ chối thẻ visa",
+    "seed": "app bị reject app store",
+    "category": "Rejection & Policy",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "google play rejection reasons",
+    "seed": "google play 14 days testing rejected",
+    "category": "Rejection & Policy",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "14 days closed testing",
+    "seed": "google play 14 days testing rejected",
+    "category": "Rejection & Policy",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing in review",
+    "seed": "google play 14 days testing rejected",
+    "category": "Rejection & Policy",
+    "lang": "en",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play store requiring 20 testers",
+    "seed": "google play 14 days testing rejected",
+    "category": "Rejection & Policy",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing review",
+    "seed": "google play 14 days testing rejected",
+    "category": "Rejection & Policy",
+    "lang": "en",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play closed testing requirement",
+    "seed": "google play 14 days testing rejected",
+    "category": "Rejection & Policy",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Kiến Thức: /blog/google-play-12-tester-14-ngay hoặc /blog/how-to-pass-google-play-14-days-closed-testing"
+  },
+  {
+    "keyword": "google play rejected refund",
+    "seed": "google play 14 days testing rejected",
+    "category": "Rejection & Policy",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "google play rejection appeal",
+    "seed": "google play 14 days testing rejected",
+    "category": "Rejection & Policy",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "google play testing requirements reddit",
+    "seed": "google play 14 days testing rejected",
+    "category": "Rejection & Policy",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "google play testing requirements",
+    "seed": "google play 14 days testing rejected",
+    "category": "Rejection & Policy",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "google play store rejected",
+    "seed": "google play 14 days testing rejected",
+    "category": "Rejection & Policy",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Chuyên Sâu: /blog/app-rejected-what-to-do hoặc /blog/vi-sao-app-bi-tu-choi-duyet"
+  },
+  {
+    "keyword": "google play pass not working today",
+    "seed": "google play 14 days testing rejected",
+    "category": "Rejection & Policy",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "google play beta testing limit",
+    "seed": "google play 14 days testing rejected",
+    "category": "Rejection & Policy",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "aso google play",
+    "seed": "aso app store google play",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "aso android",
+    "seed": "aso app store google play",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "aso appstore",
+    "seed": "aso app store google play",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "aso store",
+    "seed": "aso app store google play",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "aso app",
+    "seed": "aso app store google play",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "aso cho app",
+    "seed": "aso app store google play",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "aso game",
+    "seed": "aso app store google play",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "aso app là gì",
+    "seed": "aso app store google play",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "aso mobile app",
+    "seed": "aso app store google play",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "google play aso",
+    "seed": "aso app store google play",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "tăng đánh giá 5 sao google",
+    "seed": "tăng đánh giá 5 sao app",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "tăng đánh giá 5 sao google map",
+    "seed": "tăng đánh giá 5 sao app",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "cách đánh giá 5 sao trên app store",
+    "seed": "tăng đánh giá 5 sao app",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ: https://te2sr.com/services/publishing"
+  },
+  {
+    "keyword": "đánh giá app 5 sao",
+    "seed": "tăng đánh giá 5 sao app",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "tăng đánh giá",
+    "seed": "tăng đánh giá 5 sao app",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "đánh giá sapa",
+    "seed": "tăng đánh giá 5 sao app",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "đánh giá 5 sao page",
+    "seed": "tăng đánh giá 5 sao app",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "đánh giá 5 sao fanpage",
+    "seed": "tăng đánh giá 5 sao app",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "app đánh giá 5 sao",
+    "seed": "tăng đánh giá 5 sao app",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "app bị đánh giá 1 sao có bị sập không",
+    "seed": "tăng đánh giá 5 sao app",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "cách đánh giá 5 sao trên ch play",
+    "seed": "tăng đánh giá 5 sao app",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "app bị đánh giá 1 sao",
+    "seed": "tăng đánh giá 5 sao app",
+    "category": "ASO & Reviews",
+    "lang": "vi",
+    "intent": "Transactional (Thương mại - Chuyển đổi cao)",
+    "target_url": "Trang Dịch Vụ / Blog: https://te2sr.com/services/promotion hoặc /blog/aso-co-ban-dat-ten-va-mo-ta-app"
+  },
+  {
+    "keyword": "app store screenshot sizes",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot size requirements",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot size in pixels",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot sizes generator",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot size converter",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot sizes 2025",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot size guidelines",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot sizes ipad",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot sizes 2026",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "apple store screenshot sizes",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "play store screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "play store screenshot size in pixels",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "play store screenshot size height and width",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "play store screenshot size for tablet",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "play store screenshot size requirements",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "google play store screenshot sizes and guidelines",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "app store app screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "apple app store screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "android app store screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "amazon app store screenshot sizes",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store upload app screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "android play store app screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "app store in app purchase screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "apple app store connect screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot sizes 2023",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot dimensions",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store connect screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store connect ipad screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store connect review information screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "apple app store screenshot sizes",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot design size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot dimension",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "play store screenshot size in figma",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "app screenshot size for app store",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot size generator",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "google app store screenshot sizes",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "google play store app screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "size of app store screenshots",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot gap",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot spacing",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot image size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "play store screenshot image size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "ios app store screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "iphone app store screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshots requirements",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store listing screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshots dimensions",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "mac app store screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store mobile screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "play store app screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "app store preview screenshots size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Commercial (Nghiên cứu cân nhắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "play store upload app screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Trang Chủ: https://te2sr.com"
+  },
+  {
+    "keyword": "app store subscription screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "shopify app store screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store submission screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store tablet screenshot size",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "how many screenshots are required for app store",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot requirements",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshots guidelines",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot rules",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot format",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  },
+  {
+    "keyword": "app store screenshot guide",
+    "seed": "app store screenshot size",
+    "category": "ASO & Reviews",
+    "lang": "en",
+    "intent": "Informational (Thông tin - Giải đáp thắc mắc)",
+    "target_url": "Blog Hướng Dẫn: /blog/chuan-bi-ho-so-dua-app-len-app-store"
+  }
+]

@@ -17,6 +17,32 @@ export const metadata: Metadata = {
   // template để trang con không phải lặp lại tên thương hiệu
   title: { default: TITLE, template: '%s — TE2SR' },
   description: DESCRIPTION,
+  keywords: [
+    'kiểm thử app',
+    'google play closed testing',
+    'thuê tester google play',
+    '12 tester 14 ngày',
+    '20 tester 14 days',
+    'đăng app lên app store',
+    'đăng app lên google play',
+    'dịch vụ publish app',
+    'tăng đánh giá 5 sao app',
+    'aso app store',
+  ],
+  alternates: {
+    canonical: SITE_URL,
+    languages: {
+      'vi': `${SITE_URL}`,
+      'en': `${SITE_URL}`,
+      'ja': `${SITE_URL}`,
+      'ko': `${SITE_URL}`,
+      'fr': `${SITE_URL}`,
+      'de': `${SITE_URL}`,
+      'es': `${SITE_URL}`,
+      'zh': `${SITE_URL}`,
+      'x-default': `${SITE_URL}`,
+    },
+  },
   // Thiếu khối này nên link dán lên Facebook/Zalo/Messenger hiện ra trơ trọi
   // không ảnh, dù public/og.png đã có sẵn đúng chuẩn 1200×630.
   openGraph: {

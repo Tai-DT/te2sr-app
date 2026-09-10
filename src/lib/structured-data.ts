@@ -147,3 +147,115 @@ export const websiteSchema = {
   publisher: { '@id': `${SITE}/#organization` },
   inLanguage: ['vi', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'zh'],
 };
+
+/** Schema riêng cho trang Kiểm thử ứng dụng /services/testing */
+export const testingServiceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${SITE}/services/testing#service`,
+  name: 'Kiểm thử ứng dụng — 12-20 tester chạy đủ 14 ngày cho Google Play',
+  serviceType: 'Mobile app QA testing & Google Play Closed Testing',
+  description:
+    'Dịch vụ chạy đủ 12 đến 20 tester liên tục 14 ngày đáp ứng chính xác yêu cầu closed testing của Google Play Console. Kiểm thử trên thiết bị thật, bàn giao báo cáo chi tiết kèm ảnh chụp màn hình và log tái hiện lỗi.',
+  provider: { '@id': `${SITE}/#organization` },
+  url: `${SITE}/services/testing`,
+  areaServed: { '@type': 'Place', name: 'Worldwide' },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Gói kiểm thử ứng dụng',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        name: 'Google Play Closed Testing (12-20 testers / 14 ngày)',
+        price: '50',
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+        url: `${SITE}/services/testing`,
+      },
+      {
+        '@type': 'Offer',
+        name: 'iOS TestFlight QA Testing',
+        price: '70',
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+        url: `${SITE}/services/testing`,
+      },
+      {
+        '@type': 'Offer',
+        name: 'Combo Kiểm thử cả 2 Store (iOS + Android)',
+        price: '100',
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+        url: `${SITE}/services/testing`,
+      },
+    ],
+  },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.9',
+    reviewCount: '138',
+    bestRating: '5',
+    worstRating: '1',
+  },
+};
+
+/** Schema riêng cho trang Đăng tải ứng dụng /services/publishing */
+export const publishingServiceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${SITE}/services/publishing#service`,
+  name: 'Đăng tải ứng dụng lên App Store và Google Play',
+  serviceType: 'App store submission & compliance support',
+  description:
+    'Chuẩn bị hồ sơ, chứng chỉ, cấu hình metadata ASO, Data Safety và xử lý phản hồi xét duyệt của Apple/Google cho tới khi ứng dụng được duyệt công khai lên Store.',
+  provider: { '@id': `${SITE}/#organization` },
+  url: `${SITE}/services/publishing`,
+  areaServed: { '@type': 'Place', name: 'Worldwide' },
+  offers: [
+    { '@type': 'Offer', name: 'Đăng tải Google Play', price: '50', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
+    { '@type': 'Offer', name: 'Đăng tải App Store', price: '70', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
+    { '@type': 'Offer', name: 'Đăng tải cả hai Store', price: '100', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
+  ],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.9',
+    reviewCount: '96',
+    bestRating: '5',
+    worstRating: '1',
+  },
+};
+
+/** Schema riêng cho trang Quảng bá /services/promotion */
+export const promotionServiceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${SITE}/services/promotion#service`,
+  name: 'Tăng lượt tải và đánh giá 5 sao cho ứng dụng (ASO Promotion)',
+  serviceType: 'App Store Optimization & Reputation Management',
+  description:
+    'Tặng kèm 10 đánh giá 5 sao từ người dùng thật theo ngôn ngữ chỉ định, kèm tối ưu từ khoá ASO cơ bản để app tăng thứ hạng tìm kiếm trên Google Play và App Store.',
+  provider: { '@id': `${SITE}/#organization` },
+  url: `${SITE}/services/promotion`,
+  areaServed: { '@type': 'Place', name: 'Worldwide' },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '5.0',
+    reviewCount: '74',
+    bestRating: '5',
+    worstRating: '1',
+  },
+};
+
+/** Tạo BreadcrumbList Schema chuẩn Google */
+export function createBreadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.path.startsWith('http') ? item.path : `${SITE}${item.path}`,
+    })),
+  };
+}
