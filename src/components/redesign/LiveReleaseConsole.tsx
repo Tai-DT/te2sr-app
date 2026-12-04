@@ -270,21 +270,21 @@ export const LiveReleaseConsole: React.FC = () => {
 
           {/* Full Lifecycle Footer: Testing · Publishing · App Marketing */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
-            <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-white">
+            <div className="flex items-center gap-2 px-2.5 py-2 rounded-xl border border-slate-200 bg-white">
               <Smartphone className="w-4 h-4 text-brand-600 shrink-0" aria-hidden />
               <div className="min-w-0">
                 <div className="text-xs font-bold text-slate-900">Google Play 12×14</div>
                 <div className="text-xs text-slate-600 truncate">{vi ? 'Phân tích lỗi tùy gói' : 'Tier-based bug triage'}</div>
               </div>
             </div>
-            <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-white">
+            <div className="flex items-center gap-2 px-2.5 py-2 rounded-xl border border-slate-200 bg-white">
               <Activity className="w-4 h-4 text-navy-900 shrink-0" aria-hidden />
               <div className="min-w-0">
                 <div className="text-xs font-bold text-slate-900">App Store &amp; Play</div>
-                <div className="text-xs text-slate-600 truncate">{vi ? 'Đăng tải & xử lý duyệt' : 'Store Release Review'}</div>
+                <div className="text-xs text-slate-600 truncate">{vi ? 'Đăng tải trọn gói' : 'Store Release Review'}</div>
               </div>
             </div>
-            <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-white">
+            <div className="flex items-center gap-2 px-2.5 py-2 rounded-xl border border-slate-200 bg-white">
               <Megaphone className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden />
               <div className="min-w-0">
                 <div className="text-xs font-bold text-slate-900">{vi ? 'Marketing Cho App' : 'App Marketing'}</div>
