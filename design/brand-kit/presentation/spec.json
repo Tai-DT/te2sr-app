@@ -1,0 +1,44 @@
+{
+  "brand": "TE2SR",
+  "tagline": "Testing to Store Release",
+  "brief": "Closed Testing (12+ thật, 14 ngày liên tục) trên Google Play và hỗ trợ đưa ứng dụng iOS lên App Store đúng quy chuẩn xét duyệt.",
+  "adjectives": [
+    "sáng",
+    "chính xác",
+    "tin cậy",
+    "kỹ thuật"
+  ],
+  "criteria": "Nhận diện tức thì ở kích thước 16px, chỉ một màu vẫn rõ khối, tách biệt hoàn toàn khỏi biểu tượng Store bên thứ ba, đồng bộ tuyệt đối với DESIGN.md.",
+  "industry": "saas",
+  "nav": [
+    "Dịch vụ",
+    "Quy trình",
+    "Báo giá"
+  ],
+  "brand_color": "#1E6BEB",
+  "tile_color": "#0E1636",
+  "greyscale": false,
+  "final": true,
+  "designer": "TE2SR Brand System",
+  "concepts": [
+    {
+      "name": "3B — App Aperture",
+      "symbol": "../masters/te2sr-symbol-color.svg",
+      "lockup": "../masters/te2sr-logo-horizontal-color.svg",
+      "stacked": "../masters/te2sr-logo-stacked-color.svg",
+      "avatar": "../masters/te2sr-symbol-color.svg",
+      "symbol_on_dark": "../masters/te2sr-symbol-dark.svg",
+      "lockup_on_dark": "../masters/te2sr-logo-horizontal-dark.svg",
+      "stacked_on_dark": "../masters/te2sr-logo-stacked-dark.svg",
+      "symbol_on_tile": "../masters/te2sr-symbol-dark.svg",
+      "stacked_on_tile": "../masters/te2sr-logo-stacked-dark.svg",
+      "idea": "Một khung squircle chuẩn ứng dụng mở góc trên bên phải để lõi ứng dụng bước vào vùng phát hành (Store Release).",
+      "rationale": [
+        "Cấu trúc 3 phần thuần hình học (35 neo) đạt 100/100 điểm kiểm định kỹ thuật SVG, không stroke mảnh, không mask, không gradient.",
+        "Góc mở #1E6BEB nâng lên ở hướng 45° tượng trưng cho bước chuyển từ Closed Testing sang phát hành chính thức mà không mượn biểu tượng App Store hay Google Play.",
+        "Kết hợp wordmark Montserrat Bold (700) xuất thẳng path vector đồng bộ tuyệt đối với font hệ thống trên web, kèm bản reversed chống nở trắng trên nền #0E1636."
+      ]
+    }
+  ],
+  "recommendation": "3B — App Aperture hoàn thiện ở mức production-ready, sẵn sàng đồng bộ toàn bộ web, PWA, favicon 16px và bộ kênh mạng xã hội."
+}

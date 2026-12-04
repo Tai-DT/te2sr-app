@@ -11,7 +11,15 @@
     "brand:web": "node scripts/brand/build.js",
     "brand:social": "node scripts/brand/platforms.js",
     "brand:bia": "node scripts/brand/covers.js",
-    "brand:bang-chung": "node scripts/brand/proof.js"
+    "brand:bang-chung": "node scripts/brand/proof.js",
+    "brand:motion": "node scripts/brand/motion.js",
+    "brand:videos": "node scripts/brand/videos-openmontage.mjs",
+    "brand:videos:static": "node scripts/brand/videos.js",
+    "post:x": "node scripts/social/post-x.mjs",
+    "post:linkedin": "node scripts/social/post-linkedin.mjs",
+    "post:reddit": "node scripts/social/post-reddit.mjs",
+    "chrome:social": "bash scripts/launch-social-chrome.sh",
+    "chrome:backup": "bash scripts/backup-social-profile.sh"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -31,6 +39,7 @@
     "autoprefixer": "^10.4.20",
     "eslint": "^8.57.1",
     "eslint-config-next": "^14.2.35",
+    "playwright-core": "^1.63.0",
     "postcss": "^8.5.1",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.3"

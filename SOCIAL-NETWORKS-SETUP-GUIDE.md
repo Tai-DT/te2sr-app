@@ -9,7 +9,7 @@ Tất cả hình ảnh nhận diện thương hiệu đã được tạo tự đ
 * **Đường dẫn đề xuất:** `https://x.com/te2sr` hoặc `https://x.com/_te2sr`
 * **Tên hiển thị:** `TE2SR — Google Play Closed Testing & App Store QA`
 * **Tiểu sử (Bio - tối đa 160 ký tự):**
-  > *12 testers x 14 days on real Android hardware for Google Play closed testing. App Store publishing & QA. $50 / $70 / $100 paid in 2 steps. 🔗 te2sr.com*
+  > *12+ real testers x 14 days for Google Play closed testing ($15–$39). App Store publishing ($35–$89), Combo ($99–$115) & App Marketing ($45–$149). 🔗 te2sr.com*
 * **Vị trí (Location):** `Worldwide / Remote`
 * **Website:** `https://te2sr.com`
 * **Tài nguyên ảnh sẵn có:**

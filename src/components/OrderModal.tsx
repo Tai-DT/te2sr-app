@@ -1,21 +1,74 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useId } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/lib/i18n/language-context';
 import { api, ApiError } from '@/lib/api-client';
-import type { Order, Platform, ServiceType } from '@/lib/types';
+import type { Currency, Order, PackageTier, Platform, ServiceType } from '@/lib/types';
+import {
+  ADDONS,
+  DEFAULT_TIER,
+  PACKAGES,
+  PACKAGE_GROUPS,
+  currencyForLang,
+  depositShareOf,
+  formatMoney,
+  isAddonCompatible,
+  needsClosedTesting,
+  pick,
+  priceOf,
+} from '@/lib/pricing';
 import { PaymentPanel } from './PaymentPanel';
-import { X, CheckCircle2, Send, Rocket, TestTube, Star, BadgeDollarSign, AlertCircle, Users, Copy, Check, CreditCard, Link2, Globe, Code2, MessageSquare, TrendingUp, Search, MonitorCheck } from 'lucide-react';
+import { Modal } from './ui/Modal';
+import { Button } from './ui/Button';
+import { inputClassName } from './ui/Input';
+import {
+  CheckCircle2,
+  Send,
+  Rocket,
+  TestTube,
+  BadgeDollarSign,
+  AlertCircle,
+  Users,
+  Copy,
+  Check,
+  CreditCard,
+  Link2,
+  Globe,
+  Code2,
+  MessageSquare,
+  TrendingUp,
+  Search,
+  MonitorCheck,
+  Megaphone,
+} from 'lucide-react';
 
 interface OrderModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialService?: ServiceType;
-  /** Nền tảng chọn sẵn theo gói khách vừa bấm. Không truyền thì mặc định
-   *  'Both' ($100) — trước đây nút gói $50 (Google Play) cũng rơi vào mặc
-   *  định này nên khách bấm gói $50 lại nhận đơn $100. */
   initialPlatform?: Platform;
+  initialTier?: PackageTier;
+  initialCurrency?: Currency;
+}
+
+const QUOTE_ONLY_LIST: ServiceType[] = [
+  'WebTesting',
+  'WebDesign',
+  'AppDevelopment',
+  'AppSEO',
+  'WebSEO',
+  'PageManagement',
+];
+
+function inferTierFromProps(service: ServiceType, platform: Platform, explicit?: PackageTier): PackageTier {
+  if (explicit && explicit in PACKAGES) return explicit;
+  if (service === 'Marketing') return DEFAULT_TIER.Marketing;
+  if (service === 'Publishing') return platform === 'Both' ? 'combo' : DEFAULT_TIER.Publishing;
+  if (service === 'Testing') return DEFAULT_TIER.Testing;
+  if (platform === 'Android') return 'gp_basic';
+  if (platform === 'iOS') return 'ios_full';
+  return 'combo';
 }
 
 export const OrderModal: React.FC<OrderModalProps> = ({
@@ -23,41 +76,67 @@ export const OrderModal: React.FC<OrderModalProps> = ({
   onClose,
   initialService = 'Testing',
   initialPlatform = 'Both',
+  initialTier,
+  initialCurrency,
 }) => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const vi = lang === 'vi';
+  const uid = useId();
+  const router = useRouter();
+
+  const normalizedInitialService: ServiceType =
+    initialService === 'Promotion_5Star' ? 'AppSEO' : initialService;
+
+  const [serviceType, setServiceType] = useState<ServiceType>(normalizedInitialService);
+  const [packageTier, setPackageTier] = useState<PackageTier>(
+    inferTierFromProps(normalizedInitialService, initialPlatform, initialTier),
+  );
+  const [currency, setCurrency] = useState<Currency>(initialCurrency ?? currencyForLang(lang));
+  const [addonIds, setAddonIds] = useState<string[]>([]);
+
   const [appName, setAppName] = useState('');
   const [clientEmail, setClientEmail] = useState('');
-  const [platform, setPlatform] = useState<Platform>(initialPlatform);
-  const [serviceType, setServiceType] = useState<ServiceType>(initialService);
   const [targetCountries, setTargetCountries] = useState('Vietnam, USA, Japan');
   const [testingUrl, setTestingUrl] = useState('');
   const [details, setDetails] = useState('');
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const router = useRouter();
   const [submittedOrder, setSubmittedOrder] = useState<Order | null>(null);
   const [error, setError] = useState('');
   const [copiedGroup, setCopiedGroup] = useState(false);
 
   const googleGroupEmail = 'te2sr@googlegroups.com';
-  /** Thiết kế web / làm app: chưa có app trên Store nên các trường về
-   *  link kiểm thử, gói đăng tải và thanh toán 2 đợt đều không áp dụng. */
-  const isQuoteOnly = (['WebTesting', 'WebDesign', 'AppDevelopment', 'AppSEO', 'WebSEO', 'PageManagement'] as ServiceType[]).includes(serviceType);
+  const isQuoteOnly = QUOTE_ONLY_LIST.includes(serviceType);
+  const activePkg = PACKAGES[packageTier];
+  const isMarketing = activePkg.service === 'Marketing';
+  const showsClosedTesting = needsClosedTesting(activePkg.service, activePkg.platform, activePkg.tier);
+  const availableAddons = ADDONS.filter(
+    (a) => !a.from && isAddonCompatible(a.id, activePkg.service, activePkg.platform, activePkg.tier),
+  );
 
-  // Modal được mount sẵn khi đang đóng nên useState chỉ chạy một lần.
-  // Đồng bộ lại dịch vụ mỗi lần mở để nút "Trao đổi yêu cầu website" v.v.
-  // chọn đúng dịch vụ người dùng vừa bấm.
   useEffect(() => {
-    if (isOpen) {
-      setServiceType(initialService);
-      setPlatform(initialPlatform);
-    }
-  }, [isOpen, initialService, initialPlatform]);
+    if (!isOpen) return;
+    const svc = initialService === 'Promotion_5Star' ? 'AppSEO' : initialService;
+    setServiceType(svc);
+    setPackageTier(inferTierFromProps(svc, initialPlatform, initialTier));
+    setCurrency(initialCurrency ?? currencyForLang(lang));
+    setAddonIds([]);
+    setError('');
+  }, [isOpen, initialService, initialPlatform, initialTier, initialCurrency, lang]);
 
-  if (!isOpen) return null;
+  const toggleAddon = (id: string) => {
+    setAddonIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
+
+  const basePrice = priceOf(packageTier, currency);
+  const addonsTotal = availableAddons
+    .filter((a) => addonIds.includes(a.id))
+    .reduce((sum, a) => sum + a.price[currency], 0);
+  const totalPrice = basePrice + addonsTotal;
+  const dueUpfront = activePkg.depositShare === 1 ? totalPrice : totalPrice / 2;
 
   const handleCopyGroup = () => {
-    navigator.clipboard.writeText(googleGroupEmail);
+    navigator.clipboard?.writeText(googleGroupEmail).catch(() => {});
     setCopiedGroup(true);
     setTimeout(() => setCopiedGroup(false), 2000);
   };
@@ -71,11 +150,14 @@ export const OrderModal: React.FC<OrderModalProps> = ({
       const order = await api.createOrder({
         appName,
         clientEmail,
-        platform,
-        serviceType,
+        platform: isQuoteOnly ? (serviceType === initialService ? initialPlatform : 'Both') : activePkg.platform,
+        serviceType: isQuoteOnly ? serviceType : activePkg.service,
+        packageTier: isQuoteOnly ? undefined : packageTier,
+        currency,
+        addonIds: isQuoteOnly ? [] : addonIds,
         targetCountries: targetCountries.split(',').map((s) => s.trim()).filter(Boolean),
-        testingUrl: testingUrl || undefined,
-        details: details || undefined,
+        testingUrl: testingUrl.trim() || undefined,
+        details: details.trim() || undefined,
       });
       setSubmittedOrder(order);
     } catch (err) {
@@ -92,311 +174,500 @@ export const OrderModal: React.FC<OrderModalProps> = ({
     setClientEmail('');
     setTestingUrl('');
     setDetails('');
+    setAddonIds([]);
     onClose();
   };
 
+  const submittedShare = submittedOrder ? depositShareOf(submittedOrder.packageTier) : 0.5;
+  const submittedIsMarketing = submittedOrder?.serviceType === 'Marketing';
+  const submittedNeedsClosedTesting =
+    !!submittedOrder &&
+    needsClosedTesting(submittedOrder.serviceType, submittedOrder.platform, submittedOrder.packageTier);
+  const submittedPkg =
+    submittedOrder?.packageTier && submittedOrder.packageTier in PACKAGES
+      ? PACKAGES[submittedOrder.packageTier]
+      : null;
+  const submittedDue =
+    submittedOrder && submittedOrder.packagePrice !== null
+      ? submittedShare === 1
+        ? submittedOrder.packagePrice
+        : submittedOrder.packagePrice / 2
+      : null;
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop animate-fadeIn">
-      <div className="relative w-full max-w-lg bg-white border border-slate-300 rounded-3xl p-6 md:p-8 shadow-apple-lg overflow-hidden max-h-[90vh] overflow-y-auto">
+    <Modal
+      isOpen={isOpen}
+      onClose={resetForm}
+      labelledBy={`${uid}-title`}
+      closeLabel={vi ? 'Đóng cửa sổ đặt hàng' : 'Close order modal'}
+      maxWidthClass="max-w-xl"
+    >
+      {submittedOrder ? (
+        <div className="text-center py-4 space-y-4">
+          <div className="w-14 h-14 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full flex items-center justify-center mx-auto shadow-sm">
+            <CheckCircle2 className="w-8 h-8" aria-hidden />
+          </div>
+          <div>
+            <h2 id={`${uid}-title`} className="text-xl font-bold text-slate-900 font-display">
+              {t('order_success_title')}
+            </h2>
+            <p className="text-xs text-slate-700 font-semibold mt-1">
+              {t('order_your_order_id')}{' '}
+              <span className="font-mono font-bold text-brand-700">{submittedOrder.id}</span>
+            </p>
+          </div>
 
-        {/* Close Button */}
-        <button
-          onClick={resetForm}
-          className="absolute top-4 right-4 p-2 text-slate-500 hover:text-slate-900 rounded-full bg-slate-100 hover:bg-slate-200 transition-colors"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        {submittedOrder ? (
-          <div className="text-center py-4 space-y-4">
-            <div className="w-14 h-14 bg-emerald-100 text-emerald-600 border border-emerald-300 rounded-full flex items-center justify-center mx-auto shadow-apple-sm">
-              <CheckCircle2 className="w-8 h-8" />
-            </div>
-            <div>
-              <h3 className="text-xl font-extrabold text-slate-900 font-display">
-                {t('order_success_title')}
-              </h3>
-              <p className="text-xs text-slate-700 font-semibold mt-1">
-                {t('order_your_order_id')} <span className="font-mono font-extrabold text-brand-blue">{submittedOrder.id}</span>
+          {submittedOrder.packagePrice === null ? (
+            <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl text-left space-y-2 shadow-sm">
+              <div className="flex items-center gap-2 text-slate-900 font-bold text-xs">
+                <MessageSquare className="w-4 h-4 text-slate-600 shrink-0" aria-hidden />
+                <span>{t('order_quote_req_label')}</span>
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed font-medium">
+                {t('order_quote_no_payment')}
               </p>
             </div>
-
-            {isQuoteOnly ? (
-              <div className="p-4 bg-slate-50 border border-slate-300 rounded-2xl text-left space-y-2 shadow-apple-sm">
-                <div className="flex items-center gap-2 text-slate-900 font-extrabold text-xs">
-                  <MessageSquare className="w-4 h-4 text-slate-600 shrink-0" />
-                  <span>{t('order_quote_req_label')}</span>
+          ) : (
+            <>
+              <div className="p-4 bg-brand-50 border border-brand-200 rounded-2xl text-left space-y-2 shadow-sm">
+                <div className="flex items-center gap-2 text-brand-700 font-bold text-xs">
+                  <CreditCard className="w-4 h-4 text-brand-700 shrink-0" aria-hidden />
+                  <span>
+                    {submittedShare === 1
+                      ? (vi ? 'Thanh toán 100% một lần để kích hoạt' : 'Single 100% upfront payment')
+                      : t('order_payment_2step_title')}
+                  </span>
                 </div>
-                <p className="text-[11px] text-slate-800 leading-relaxed font-semibold">
-                  {t('order_quote_no_payment')}
-                </p>
-              </div>
-            ) : (
-              <>
-              {/* 2-Step Payment Schedule Notice */}
-              <div className="p-4 bg-blue-50 border border-blue-300 rounded-2xl text-left space-y-2 shadow-apple-sm">
-                <div className="flex items-center gap-2 text-brand-blue font-extrabold text-xs">
-                  <CreditCard className="w-4 h-4 text-brand-blue shrink-0" />
-                  <span>{t('order_payment_2step_title')}</span>
-                </div>
-                <ul className="space-y-1.5 text-[11px] text-slate-900 font-semibold">
-                  <li className="flex items-start gap-2">
-                    <span className="px-1.5 py-0.5 rounded bg-blue-200 text-brand-blue font-extrabold text-[10px]">{t('order_phase1_badge')}</span>
-                    <span>{t('order_phase1_desc')}</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-800 font-extrabold text-[10px]">{t('order_phase2_badge')}</span>
-                    <span>{t('order_phase2_desc')}</span>
-                  </li>
-                </ul>
+                {submittedShare === 1 ? (
+                  <p className="text-xs text-slate-900 font-medium">
+                    {submittedNeedsClosedTesting
+                      ? (vi
+                          ? 'Gói có giá trị gọn nên thanh toán đủ 100% trước khi bắt đầu; tiết kiệm thời gian đối soát và kích hoạt tester ngay.'
+                          : 'Paid 100% upfront to begin immediately without waiting on split reconciliation.')
+                      : (vi
+                          ? 'Gói có giá trị gọn nên thanh toán đủ 100% trước khi bắt đầu triển khai ngay.'
+                          : 'Paid 100% upfront to begin implementation immediately.')}
+                  </p>
+                ) : (
+                  <ul className="space-y-1.5 text-xs text-slate-900 font-medium">
+                    <li className="flex items-start gap-2">
+                      <span className="px-2 py-0.5 rounded bg-brand-100 text-brand-800 font-semibold text-xs shrink-0">
+                        {t('order_phase1_badge')}
+                      </span>
+                      <span>
+                        {submittedIsMarketing
+                          ? (vi
+                              ? 'Thanh toán 50% để khởi động chiến dịch ASO, nội dung & kế hoạch ra mắt.'
+                              : 'Pay 50% upfront to start your ASO, creatives & launch campaign.')
+                          : t('order_phase1_desc')}
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold text-xs shrink-0">
+                        {t('order_phase2_badge')}
+                      </span>
+                      <span>
+                        {submittedIsMarketing
+                          ? (vi
+                              ? 'Thanh toán 50% còn lại sau khi bàn giao đủ hạng mục & báo cáo triển khai.'
+                              : 'Pay the remaining 50% once all deliverables & launch reports are handed over.')
+                          : t('order_phase2_desc')}
+                      </span>
+                    </li>
+                  </ul>
+                )}
               </div>
 
-              {/* Google Play Tester Group Notice */}
-              {(submittedOrder.platform === 'Android' || submittedOrder.platform === 'Both') && (
-                <div className="p-4 bg-amber-50 border border-amber-300 rounded-2xl text-left space-y-2 shadow-apple-sm">
-                  <div className="flex items-center gap-2 text-amber-900 font-extrabold text-xs">
-                    <Users className="w-4 h-4 text-amber-700 shrink-0" />
+              {submittedNeedsClosedTesting && (
+                <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl text-left space-y-2 shadow-sm">
+                  <div className="flex items-center gap-2 text-amber-800 font-bold text-xs">
+                    <Users className="w-4 h-4 text-amber-700 shrink-0" aria-hidden />
                     <span>{t('order_tester_guide_title')}</span>
                   </div>
-                  <p className="text-[11px] text-slate-800 leading-relaxed font-semibold">
+                  <p className="text-xs text-slate-800 leading-relaxed font-medium">
                     {t('order_tester_step1')}
                   </p>
-                  <div className="flex items-center justify-between p-2.5 bg-white border border-amber-300 rounded-xl">
-                    <span className="font-mono text-xs font-extrabold text-brand-blue select-all">{googleGroupEmail}</span>
+                  <div className="flex items-center justify-between p-2.5 bg-white border border-amber-200 rounded-xl">
+                    <span className="font-mono text-xs font-bold text-brand-700 select-all">
+                      {googleGroupEmail}
+                    </span>
                     <button
+                      type="button"
                       onClick={handleCopyGroup}
-                      className="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-[11px] flex items-center gap-1 transition-colors"
+                      className="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-xs flex items-center gap-1 transition-colors"
                     >
-                      {copiedGroup ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedGroup ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-700" aria-hidden />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" aria-hidden />
+                      )}
                       <span>{copiedGroup ? t('order_copied') : t('order_copy_email')}</span>
                     </button>
                   </div>
-                  <p className="text-[11px] text-slate-800 leading-relaxed font-semibold pt-1">
+                  <p className="text-xs text-slate-800 leading-relaxed font-medium pt-1">
                     {t('order_tester_step2')}
                   </p>
                 </div>
               )}
 
-              {/* 100% Money-Back Confirmation Badge */}
-              <div className="p-3 bg-emerald-50 border border-emerald-300 rounded-2xl text-emerald-900 text-xs font-extrabold flex items-center justify-center gap-2 shadow-apple-sm">
-                <BadgeDollarSign className="w-4 h-4 text-emerald-700 shrink-0" />
-                <span>{t('order_moneyback_badge')}</span>
+              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 text-xs font-semibold flex items-center justify-center gap-2">
+                <BadgeDollarSign className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden />
+                <span>
+                  {submittedPkg
+                    ? pick(submittedPkg.guarantee, lang)
+                    : t('order_moneyback_badge')}
+                </span>
               </div>
 
-              {/* Thông tin thanh toán — lấy từ src/lib/payment.ts, KHÔNG hardcode */}
               <PaymentPanel
                 orderId={submittedOrder.id}
-                amountUsd={submittedOrder.packagePrice ? submittedOrder.packagePrice / 2 : null}
-                totalUsd={submittedOrder.packagePrice ?? null}
+                amountUsd={submittedDue}
+                totalUsd={submittedOrder.packagePrice}
+                currency={submittedOrder.currency}
+                depositShare={submittedShare}
+                isMarketing={submittedIsMarketing}
               />
+            </>
+          )}
 
-              </>
-            )}
-
-            {/* Nút này từng chỉ đóng modal, không đưa khách đi đâu cả — trong khi
-                chữ trên nút hứa "xem tiến độ". Nay dẫn thẳng sang trang theo dõi
-                đơn; nếu chưa đăng nhập, trang đó hướng dẫn đăng nhập Google
-                bằng đúng email đã đặt để nhận lại đơn. */}
-            <button
-              onClick={() => { resetForm(); router.push('/orders'); }}
-              className="w-full py-3 rounded-xl bg-brand-blue text-white font-extrabold text-xs shadow-brand-blue hover:bg-blue-600 transition-all"
-            >
-              {t('order_finish_view_progress')}
-            </button>
+          <Button
+            variant="primary"
+            size="md"
+            cta
+            onClick={() => {
+              resetForm();
+              router.push('/orders');
+            }}
+            className="w-full"
+          >
+            {t('order_finish_view_progress')}
+          </Button>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-1 pr-10">
+            <h2 id={`${uid}-title`} className="text-xl font-bold text-slate-900 font-display flex items-center gap-2">
+              <Rocket className="w-5 h-5 text-brand-600 shrink-0" aria-hidden />
+              <span>{t('order_register_service')}</span>
+            </h2>
+            <p className="text-xs text-slate-600 font-medium">
+              {isQuoteOnly
+                ? t('order_quote_req_hint')
+                : (vi
+                    ? 'Chọn gói phù hợp bên dưới (từ 300.000đ). Hệ thống tự chốt giá minh bạch.'
+                    : 'Pick your package below (from $15). Transparent pricing calculated automatically.')}
+            </p>
           </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-1">
-              <h3 className="text-xl font-extrabold text-slate-900 font-display flex items-center gap-2">
-                <Rocket className="w-5 h-5 text-brand-blue" />
-                <span>{t('order_register_service')}</span>
-              </h3>
-              <p className="text-xs text-slate-800 font-medium">
-                {isQuoteOnly ? t('order_quote_req_hint') : t('order_form_subtitle')}
-              </p>
-            </div>
 
-            {/* Service Selector */}
-            <div className="space-y-1.5">
-              <label className="text-xs font-extrabold text-slate-900">{t('order_select_service_label')}</label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                {([
-                  { id: 'Testing', icon: TestTube, label: t('order_service_testing') },
-                  { id: 'Publishing', icon: Rocket, label: t('order_service_publishing') },
-                  { id: 'Promotion_5Star', icon: Star, label: t('order_service_promotion') },
-                  { id: 'WebTesting', icon: MonitorCheck, label: t('order_service_webtest') },
-                  { id: 'WebDesign', icon: Globe, label: t('order_service_web') },
-                  { id: 'AppDevelopment', icon: Code2, label: t('order_service_appdev') },
-                  { id: 'AppSEO', icon: TrendingUp, label: t('order_service_aseo') },
-                  { id: 'WebSEO', icon: Search, label: t('order_service_wseo') },
-                  { id: 'PageManagement', icon: MessageSquare, label: t('order_service_page') },
-                ] as { id: ServiceType; icon: typeof Rocket; label: string }[]).map((svc) => {
-                  const Icon = svc.icon;
-                  const active = serviceType === svc.id;
-                  return (
-                    <button
-                      key={svc.id}
-                      type="button"
-                      onClick={() => setServiceType(svc.id)}
-                      className={`p-3 rounded-xl border text-left text-xs font-extrabold flex items-center gap-2 transition-all ${
-                        active
-                          ? 'bg-brand-blue text-white border-brand-blue shadow-apple-sm'
-                          : 'bg-slate-50 border-slate-300 text-slate-800 hover:bg-slate-100'
-                      }`}
-                    >
-                      <Icon className="w-4 h-4 shrink-0" />
-                      <span>{svc.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* App Name & Email */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="text-xs font-extrabold text-slate-900 block mb-1">{t('order_app_name_label')}</label>
-                <input
-                  type="text"
-                  required
-                  placeholder={t('order_app_name_placeholder')}
-                  value={appName}
-                  onChange={(e) => setAppName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-blue focus:bg-white transition-all"
-                />
-              </div>
-
-              <div>
-                <label className="text-xs font-extrabold text-slate-900 block mb-1">{t('order_email_label')}</label>
-                <input
-                  type="email"
-                  required
-                  placeholder="developer@company.com"
-                  value={clientEmail}
-                  onChange={(e) => setClientEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-blue focus:bg-white transition-all"
-                />
-              </div>
-            </div>
-
-            {/* Testing Link Field */}
-            {!isQuoteOnly && (
-              <>
-              <div>
-                <label className="text-xs font-extrabold text-slate-900 block mb-1 flex items-center gap-1.5">
-                  <Link2 className="w-3.5 h-3.5 text-brand-blue" />
-                  <span>{t('order_testing_url_label')}</span>
-                </label>
-                <input
-                  type="url"
-                  placeholder="https://play.google.com/apps/testing/com.yourcompany.app"
-                  value={testingUrl}
-                  onChange={(e) => setTestingUrl(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-blue focus:bg-white transition-all"
-                />
-                <p className="text-[10px] text-slate-600 font-medium mt-1">
-                  {t('order_testing_url_hint')}
-                </p>
-              </div>
-
-              {/* Package / Platform Selector */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs font-extrabold text-slate-900 block mb-1">{t('order_select_package_label')}</label>
-                  <select
-                    value={platform}
-                    onChange={(e) => setPlatform(e.target.value as Platform)}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-extrabold text-slate-900 focus:outline-none focus:border-brand-blue focus:bg-white transition-all"
+          <fieldset className="space-y-1.5">
+            <legend className="text-xs font-semibold text-slate-900">
+              {t('order_select_service_label')}
+            </legend>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
+              {([
+                { id: 'Testing', icon: TestTube, label: t('order_service_testing') },
+                { id: 'Publishing', icon: Rocket, label: t('order_service_publishing') },
+                { id: 'Marketing', icon: Megaphone, label: t('order_service_marketing') },
+                { id: 'AppSEO', icon: TrendingUp, label: t('order_service_aseo') },
+                { id: 'WebTesting', icon: MonitorCheck, label: t('order_service_webtest') },
+                { id: 'WebDesign', icon: Globe, label: t('order_service_web') },
+                { id: 'AppDevelopment', icon: Code2, label: t('order_service_appdev') },
+                { id: 'WebSEO', icon: Search, label: t('order_service_wseo') },
+                { id: 'PageManagement', icon: MessageSquare, label: t('order_service_page') },
+              ] as { id: ServiceType; icon: typeof Rocket; label: string }[]).map((svc) => {
+                const Icon = svc.icon;
+                const active = serviceType === svc.id;
+                return (
+                  <button
+                    key={svc.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      setServiceType(svc.id);
+                      setAddonIds([]);
+                      if (svc.id === 'Testing' && activePkg.service !== 'Testing') {
+                        setPackageTier(DEFAULT_TIER.Testing);
+                      } else if (svc.id === 'Publishing' && activePkg.service !== 'Publishing') {
+                        setPackageTier(DEFAULT_TIER.Publishing);
+                      } else if (svc.id === 'Marketing' && activePkg.service !== 'Marketing') {
+                        setPackageTier(DEFAULT_TIER.Marketing);
+                      }
+                    }}
+                    className={`h-10 px-2.5 rounded-xl border text-left text-xs font-semibold flex items-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:shadow-focus ${
+                      active
+                        ? 'bg-brand-600 text-white border-brand-600'
+                        : 'bg-slate-50 border-slate-300 text-slate-800 hover:bg-slate-100'
+                    }`}
                   >
-                    {/* iOS từng bị gắn nhãn "Doanh Nghiệp (LIÊN HỆ)" vì App Store
-                        chưa có giá niêm yết. Nay App Store là $70, để nhãn cũ thì
-                        khách tưởng đang xin báo giá mà lại bị tính tiền. */}
-                    <option value="Android">{t('order_package_googleplay')}</option>
-                    <option value="iOS">{t('order_package_appstore')}</option>
-                    <option value="Both">{t('order_package_both')}</option>
+                    <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden />
+                    <span className="truncate">{svc.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label htmlFor={`${uid}-app`} className="text-xs font-semibold text-slate-900 block mb-1">
+                {t('order_app_name_label')}
+              </label>
+              <input
+                id={`${uid}-app`}
+                type="text"
+                required
+                maxLength={150}
+                placeholder={t('order_app_name_placeholder')}
+                value={appName}
+                onChange={(e) => setAppName(e.target.value)}
+                className={inputClassName(false, 'h-11 px-3.5 text-xs font-medium')}
+              />
+            </div>
+
+            <div>
+              <label htmlFor={`${uid}-email`} className="text-xs font-semibold text-slate-900 block mb-1">
+                {t('order_email_label')}
+              </label>
+              <input
+                id={`${uid}-email`}
+                type="email"
+                required
+                autoComplete="email"
+                maxLength={254}
+                placeholder="developer@company.com"
+                value={clientEmail}
+                onChange={(e) => setClientEmail(e.target.value)}
+                className={inputClassName(false, 'h-11 px-3.5 text-xs font-medium')}
+              />
+            </div>
+          </div>
+
+          {!isQuoteOnly && (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="sm:col-span-2">
+                  <label htmlFor={`${uid}-tier`} className="text-xs font-semibold text-slate-900 block mb-1">
+                    {isMarketing
+                      ? (vi ? 'Chọn Gói Marketing' : 'Select Marketing Package')
+                      : activePkg.service === 'Testing'
+                        ? (vi ? 'Chọn Gói Kiểm Thử' : 'Select Testing Package')
+                        : t('order_select_package_label')}
+                  </label>
+                  <select
+                    id={`${uid}-tier`}
+                    value={packageTier}
+                    onChange={(e) => {
+                      const nextTier = e.target.value as PackageTier;
+                      setPackageTier(nextTier);
+                      const nextSvc = PACKAGES[nextTier].service;
+                      if (nextSvc !== serviceType) {
+                        setServiceType(nextSvc);
+                        setAddonIds([]);
+                      }
+                    }}
+                    className={inputClassName(false, 'h-11 px-3.5 text-xs font-semibold')}
+                  >
+                    <optgroup label="Google Play Closed Testing">
+                      {PACKAGE_GROUPS.googlePlay.map((tid) => (
+                        <option key={tid} value={tid}>
+                          {pick(PACKAGES[tid].name, lang)} — {formatMoney(PACKAGES[tid].price[currency], currency)}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="App Store (iOS)">
+                      {PACKAGE_GROUPS.appStore.map((tid) => (
+                        <option key={tid} value={tid}>
+                          {pick(PACKAGES[tid].name, lang)} — {formatMoney(PACKAGES[tid].price[currency], currency)}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label={vi ? 'Combo 2 Store' : 'Dual-Store Combo'}>
+                      {PACKAGE_GROUPS.combo.map((tid) => (
+                        <option key={tid} value={tid}>
+                          {pick(PACKAGES[tid].name, lang)} — {formatMoney(PACKAGES[tid].price[currency], currency)}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label={vi ? 'Marketing & Tăng Trưởng App' : 'App Marketing & Growth'}>
+                      {PACKAGE_GROUPS.marketing.map((tid) => (
+                        <option key={tid} value={tid}>
+                          {pick(PACKAGES[tid].name, lang)} — {formatMoney(PACKAGES[tid].price[currency], currency)}
+                        </option>
+                      ))}
+                    </optgroup>
                   </select>
                 </div>
 
                 <div>
-                  <label className="text-xs font-extrabold text-slate-900 block mb-1">{t('order_target_countries_label')}</label>
+                  <span className="text-xs font-semibold text-slate-900 block mb-1">
+                    {vi ? 'Tiền tệ' : 'Currency'}
+                  </span>
+                  <div className="grid grid-cols-2 gap-1 p-1 h-11 rounded-xl bg-slate-100 border border-slate-300">
+                    {(['VND', 'USD'] as Currency[]).map((cur) => (
+                      <button
+                        key={cur}
+                        type="button"
+                        onClick={() => setCurrency(cur)}
+                        className={`rounded-lg text-xs font-semibold transition-colors ${
+                          currency === cur
+                            ? 'bg-white text-slate-900 shadow-sm'
+                            : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        {cur}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor={`${uid}-url`} className="text-xs font-semibold text-slate-900 flex items-center gap-1.5 mb-1">
+                    <Link2 className="w-3.5 h-3.5 text-brand-600" aria-hidden />
+                    <span>
+                      {isMarketing
+                        ? (vi ? 'Link Store hoặc Landing Page app (nếu có)' : 'App Store / Play Store or Landing URL')
+                        : t('order_testing_url_label')}
+                    </span>
+                  </label>
                   <input
+                    id={`${uid}-url`}
+                    type="url"
+                    maxLength={500}
+                    placeholder={
+                      isMarketing
+                        ? 'https://play.google.com/store/apps/details?id=...'
+                        : 'https://play.google.com/apps/testing/...'
+                    }
+                    value={testingUrl}
+                    onChange={(e) => setTestingUrl(e.target.value)}
+                    className={inputClassName(false, 'h-11 px-3.5 text-xs font-medium')}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor={`${uid}-countries`} className="text-xs font-semibold text-slate-900 block mb-1">
+                    {t('order_target_countries_label')}
+                  </label>
+                  <input
+                    id={`${uid}-countries`}
                     type="text"
                     placeholder={t('order_target_countries_placeholder')}
                     value={targetCountries}
                     onChange={(e) => setTargetCountries(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-blue focus:bg-white transition-all"
+                    className={inputClassName(false, 'h-11 px-3.5 text-xs font-medium')}
                   />
                 </div>
               </div>
-              </>
-            )}
 
-            {/* 2-Step Payment Schedule Notice inside Form */}
-            {isQuoteOnly ? (
-              <div className="p-3 bg-slate-50 border border-slate-300 rounded-xl space-y-1 text-left">
-                <div className="flex items-center gap-1.5 text-slate-800 font-extrabold text-[11px]">
-                  <MessageSquare className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>{t('order_quote_req_label')}</span>
+              <fieldset className="space-y-2 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                <legend className="text-xs font-semibold text-slate-900 px-1">
+                  {vi ? 'Dịch vụ bổ sung (tuỳ chọn)' : 'Optional add-ons'}
+                </legend>
+                <div className="space-y-1.5">
+                  {availableAddons.map((addon) => {
+                    const checked = addonIds.includes(addon.id);
+                    return (
+                      <label
+                        key={addon.id}
+                        className="flex items-center justify-between gap-2 text-xs font-medium text-slate-800 cursor-pointer py-1"
+                      >
+                        <span className="flex items-center gap-2">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleAddon(addon.id)}
+                            className="w-4 h-4 rounded border-inputBorder text-brand-600 focus:ring-brand-600"
+                          />
+                          <span>{pick(addon.name, lang)}</span>
+                        </span>
+                        <span className="shrink-0 font-semibold text-slate-900">
+                          +{formatMoney(addon.price[currency], currency)}
+                        </span>
+                      </label>
+                    );
+                  })}
                 </div>
-                <p className="text-[10px] text-slate-700 font-medium">{t('order_quote_req_hint')}</p>
-              </div>
-            ) : (
-            <div className="p-3 bg-blue-50 border border-blue-300 rounded-xl space-y-1 text-left">
-              <div className="flex items-center gap-1.5 text-brand-blue font-extrabold text-[11px]">
-                <CreditCard className="w-3.5 h-3.5 text-brand-blue shrink-0" />
-                <span>{t('order_flexible_payment_title')}</span>
-              </div>
-              <p className="text-[10px] text-slate-800 font-medium">
-                • {t('order_flex_phase1')}
-                <br />
-                • {t('order_flex_phase2')}
-              </p>
-            </div>
-            )}
+              </fieldset>
 
-            {/* Google Play Testers Notice inside Form */}
-            {!isQuoteOnly && (platform === 'Android' || platform === 'Both') && (
-              <div className="p-3 bg-amber-50 border border-amber-300 rounded-xl space-y-1 text-left">
-                <div className="flex items-center gap-1.5 text-amber-900 font-extrabold text-[11px]">
-                  <Users className="w-3.5 h-3.5 text-amber-700 shrink-0" />
-                  <span>{t('order_closed_testing_group_title')}</span>
+              <div className="p-3.5 bg-brand-50 border border-brand-200 rounded-xl space-y-1 text-left">
+                <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-900">
+                  <span className="flex items-center gap-1.5 text-brand-700">
+                    <CreditCard className="w-4 h-4 shrink-0" aria-hidden />
+                    {vi ? 'Tổng chi phí gói đã chọn:' : 'Selected total:'}
+                  </span>
+                  <span className="text-base font-bold text-slate-900">
+                    {formatMoney(totalPrice, currency)}
+                  </span>
                 </div>
-                <p className="text-[10px] text-slate-800 font-medium">
-                  {t('order_closed_testing_group_desc')}
+                <p className="text-xs text-slate-700 font-medium">
+                  {activePkg.depositShare === 1
+                    ? (vi
+                        ? `Thanh toán 100% trước (${formatMoney(dueUpfront, currency)}) để bắt đầu ngay.`
+                        : `100% upfront (${formatMoney(dueUpfront, currency)}) to start immediately.`)
+                    : isMarketing
+                      ? (vi
+                          ? `Chia 2 đợt 50/50: ${formatMoney(dueUpfront, currency)} khi bắt đầu + ${formatMoney(dueUpfront, currency)} khi bàn giao chiến dịch.`
+                          : `Split 50/50: ${formatMoney(dueUpfront, currency)} upfront + ${formatMoney(dueUpfront, currency)} on delivery.`)
+                      : (vi
+                          ? `Chia 2 đợt 50/50: ${formatMoney(dueUpfront, currency)} khi bắt đầu + ${formatMoney(dueUpfront, currency)} khi app live.`
+                          : `Split 50/50: ${formatMoney(dueUpfront, currency)} upfront + ${formatMoney(dueUpfront, currency)} when live.`)}
                 </p>
               </div>
-            )}
 
-            {/* Details */}
-            <div>
-              <label className="text-xs font-extrabold text-slate-900 block mb-1">{t('order_details_label')}</label>
-              <textarea
-                rows={2}
-                placeholder={t('order_details_placeholder')}
-                value={details}
-                onChange={(e) => setDetails(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-blue focus:bg-white transition-all"
-              />
-            </div>
+              {showsClosedTesting && (
+                <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-1 text-left">
+                  <div className="flex items-center gap-1.5 text-amber-800 font-semibold text-xs">
+                    <Users className="w-3.5 h-3.5 text-amber-700 shrink-0" aria-hidden />
+                    <span>{t('order_closed_testing_group_title')}</span>
+                  </div>
+                  <p className="text-xs text-slate-800 font-medium">
+                    {t('order_closed_testing_group_desc')}
+                  </p>
+                </div>
+              )}
+            </>
+          )}
 
-            {error && (
-              <div className="flex items-start gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold">
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                <span>{error}</span>
+          {isQuoteOnly && (
+            <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1 text-left">
+              <div className="flex items-center gap-1.5 text-slate-800 font-semibold text-xs">
+                <MessageSquare className="w-3.5 h-3.5 text-slate-600 shrink-0" aria-hidden />
+                <span>{t('order_quote_req_label')}</span>
               </div>
-            )}
+              <p className="text-xs text-slate-700 font-medium">{t('order_quote_req_hint')}</p>
+            </div>
+          )}
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full py-3.5 rounded-xl bg-brand-blue font-extrabold text-white text-sm shadow-brand-blue hover:bg-blue-600 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
-            >
-              <Send className="w-4 h-4" />
-              <span>{isSubmitting ? t('order_submitting') : t('order_submit')}</span>
-            </button>
-          </form>
-        )}
-      </div>
-    </div>
+          <div>
+            <label htmlFor={`${uid}-details`} className="text-xs font-semibold text-slate-900 block mb-1">
+              {t('order_details_label')}
+            </label>
+            <textarea
+              id={`${uid}-details`}
+              rows={2}
+              maxLength={4000}
+              placeholder={t('order_details_placeholder')}
+              value={details}
+              onChange={(e) => setDetails(e.target.value)}
+              className={inputClassName(false, 'p-3.5 text-xs font-medium')}
+            />
+          </div>
+
+          {error && (
+            <div role="alert" className="flex items-start gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <Button type="submit" variant="primary" size="lg" cta loading={isSubmitting} className="w-full">
+            {!isSubmitting && <Send className="w-4 h-4 shrink-0" aria-hidden />}
+            <span>{isSubmitting ? t('order_submitting') : t('order_submit')}</span>
+          </Button>
+        </form>
+      )}
+    </Modal>
   );
 };

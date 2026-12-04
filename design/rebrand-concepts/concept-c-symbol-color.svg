@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">TE2SR Concept C — Release Orbit Symbol</title>
+  <path fill="#0A1F4E" d="M 208 140 A 92 92 0 1 1 116 48 V 88 A 52 52 0 1 0 168 140 Z"/>
+  <path fill="#1E6BEB" d="M 140 24 A 92 92 0 0 1 232 116 H 192 A 52 52 0 0 0 140 64 Z"/>
+  <circle cx="116" cy="140" r="25" fill="#0A1F4E"/>
+</svg>

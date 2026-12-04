@@ -4,13 +4,15 @@ import { notFound } from 'next/navigation';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { JsonLd } from '@/components/JsonLd';
+import { Badge } from '@/components/ui/Badge';
+import { buttonVariants } from '@/components/ui/Button';
+import { ScrollProgressBar } from '@/components/motion/MotionPrimitives';
 import { organizationSchema } from '@/lib/structured-data';
 import { getAllSlugs, getPost } from '@/lib/blog';
 import { Calendar, Clock, ArrowLeft, MessageSquare } from 'lucide-react';
 
 const SITE = 'https://te2sr.com';
 
-/** Bắt buộc với output: 'export' — Next cần biết trước danh sách trang để dựng. */
 export function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
 }
@@ -51,8 +53,6 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
   const post = getPost(params.slug);
   if (!post) notFound();
 
-  // Schema Article giúp công cụ AI biết đây là bài viết có tác giả và ngày
-  // tháng, thay vì một trang bất kỳ — tăng khả năng được trích dẫn.
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -64,19 +64,20 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     publisher: { '@id': `${SITE}/#organization` },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}/blog/${post.slug}` },
     ...(post.cover ? { image: `${SITE}${post.cover}` } : {}),
-    inLanguage: 'vi',
+    inLanguage: post.lang === 'en' ? 'en' : 'vi',
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <JsonLd data={organizationSchema} />
       <JsonLd data={articleSchema} />
+      <ScrollProgressBar />
       <Navbar />
 
-      <main className="flex-1 max-w-2xl w-full mx-auto px-4 py-10 sm:py-14">
+      <main id="main-content" className="flex-1 max-w-2xl w-full mx-auto px-4 py-10 sm:py-14">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-brand-blue transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-brand-700 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden />
           Tất cả bài viết
@@ -86,45 +87,43 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           {post.tags.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mb-3">
               {post.tags.map((t) => (
-                <span
-                  key={t}
-                  className="px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-[10px] font-bold text-brand-blue"
-                >
+                <Badge key={t} tone="info">
                   {t}
-                </span>
+                </Badge>
               ))}
             </div>
           )}
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 font-display tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 font-display tracking-tight leading-[1.15]">
             {post.title}
           </h1>
           {post.description && (
             <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">{post.description}</p>
           )}
-          <div className="mt-4 flex items-center gap-4 text-[11px] text-slate-500 font-semibold">
+          <div className="mt-4 flex items-center gap-4 text-xs text-slate-600 font-medium">
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5" aria-hidden />
               {formatDate(post.date)}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5" aria-hidden />
-              {post.readingMinutes} phút đọc
+              {post.readingMinutes} {post.lang === 'en' ? 'min read' : 'phút đọc'}
             </span>
           </div>
         </header>
 
-        {/* Kiểu chữ cho nội dung markdown — đặt ở globals.css dưới .blog-body */}
         <div className="blog-body mt-7" dangerouslySetInnerHTML={{ __html: post.html }} />
 
-        <aside className="mt-12 p-5 rounded-2xl border border-blue-200 bg-blue-50">
-          <h2 className="font-extrabold text-slate-900 text-base">Cần chạy closed testing cho app của bạn?</h2>
-          <p className="mt-1.5 text-[13px] text-slate-700 leading-relaxed">
-            TE2SR chạy đủ 12 tester trong 14 ngày trên thiết bị thật, và bàn giao báo cáo lỗi kèm ảnh
+        <aside className="mt-12 p-6 rounded-2xl bg-navy-950 bg-navy-grid text-white border border-slate-800 shadow-md">
+          <h2 className="font-bold font-display text-white text-lg">
+            Cần chạy closed testing cho app của bạn?
+          </h2>
+          <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
+            TE2SR chạy đủ 15–20 tester trong 14 ngày trên thiết bị thật, và bàn giao báo cáo lỗi kèm ảnh
             chụp màn hình cùng các bước tái hiện.
           </p>
           <Link
             href="/services/testing"
-            className="mt-3.5 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-blue hover:bg-blue-600 text-white text-xs font-extrabold shadow-brand-blue transition-colors"
+            className="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold transition-colors"
           >
             <MessageSquare className="w-3.5 h-3.5" aria-hidden />
             Xem dịch vụ kiểm thử

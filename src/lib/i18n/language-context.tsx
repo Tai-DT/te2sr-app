@@ -1,7 +1,8 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import { LanguageCode, LANGUAGES, getTranslation } from './dictionaries';
+import React, { createContext, useContext, useEffect, useState, useCallback, useMemo, useRef } from 'react';
+import { LANGUAGES, type LanguageCode } from './languages';
+import { DEFAULT_DICTIONARY, loadDictionary, translateFrom } from './dictionaries';
 
 const STORAGE_KEY = 'te2sr_lang';
 const SUPPORTED = LANGUAGES.map((l) => l.code);
@@ -31,30 +32,60 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Deterministic initial value for SSR/static export; refined on the client.
   const [lang, setLangState] = useState<LanguageCode>('vi');
+  const [dict, setDict] = useState<Record<string, string>>(DEFAULT_DICTIONARY);
   const [ready, setReady] = useState(false);
+  const reqSeqRef = useRef(0);
+
+  const applyLanguage = useCallback(async (target: LanguageCode, persist: boolean) => {
+    const seq = ++reqSeqRef.current;
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEY, target);
+      } catch {
+        /* ignore */
+      }
+    }
+    const nextDict = target === 'vi' ? DEFAULT_DICTIONARY : await loadDictionary(target);
+    if (seq !== reqSeqRef.current) return;
+    setDict(nextDict);
+    setLangState(target);
+    if (typeof document !== 'undefined') document.documentElement.lang = target;
+  }, []);
 
   useEffect(() => {
     let resolved: LanguageCode | null = null;
     try {
       const saved = localStorage.getItem(STORAGE_KEY) as LanguageCode | null;
       if (saved && SUPPORTED.includes(saved)) resolved = saved;
-    } catch { /* ignore */ }
-    if (!resolved) resolved = detectBrowserLang(); // 🌍 auto-detect customer language
-    setLangState(resolved);
-    if (typeof document !== 'undefined') document.documentElement.lang = resolved;
-    setReady(true);
-  }, []);
+    } catch {
+      /* ignore */
+    }
+    if (!resolved) resolved = detectBrowserLang();
 
-  const setLang = useCallback((next: LanguageCode) => {
-    setLangState(next);
-    try { localStorage.setItem(STORAGE_KEY, next); } catch { /* ignore */ }
-    if (typeof document !== 'undefined') document.documentElement.lang = next;
-  }, []);
+    if (resolved === 'vi') {
+      if (typeof document !== 'undefined') document.documentElement.lang = 'vi';
+      setReady(true);
+      return;
+    }
 
-  const t = useCallback((key: string) => getTranslation(lang, key), [lang]);
+    void applyLanguage(resolved, false).finally(() => {
+      setReady(true);
+    });
+  }, [applyLanguage]);
+
+  const setLang = useCallback(
+    (next: LanguageCode) => {
+      void applyLanguage(next, true);
+    },
+    [applyLanguage],
+  );
+
+  const t = useCallback((key: string) => translateFrom(dict, key), [dict]);
+
+  const value = useMemo(() => ({ lang, setLang, t, ready }), [lang, setLang, t, ready]);
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t, ready }}>
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );

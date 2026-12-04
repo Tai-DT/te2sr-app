@@ -1,5 +1,7 @@
 # Dependencies
 node_modules/
+remotion/node_modules/
+remotion/out/
 
 # Next.js build outputs
 .next/
@@ -16,13 +18,29 @@ backend/certs/*.pem
 backend/.wrangler/
 .wrangler/
 
-# Temp screenshots
+# Temp screenshots & recordings
 *.png
 !public/*.png
+!public/payment/*.png
+!remotion/public/**/*.png
+.temp_screenshots/
+
+# Distribution & Video outputs
+dist/
 
 # IDE / OS files
 .DS_Store
 *.log
+*.tsbuildinfo
+**/__pycache__/
+
+# Local AI workspace tooling
+.claude/
+.codegraph/
+.mcp.json
+
+# Heavy rendered promo MP4s (keep generator scripts & CATALOG.md in repo)
+assets-social/videos/*.mp4
 
 # File token tạm khi nạp secret — không bao giờ được commit (repo công khai)
 cf-token.txt

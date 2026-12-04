@@ -21,9 +21,10 @@
 TE2SR solves the biggest hurdle for mobile app developers: Google Play 14-day closed testing & Apple App Store review approvals.
 
 🚀 Our Core Services:
-• Google Play Closed Testing: 12 verified testers on real physical Android hardware for 14 continuous days ($50)
-• App Store Publishing Support: Complete App Store Connect configuration, screenshot design & rejection resolution ($70)
-• Dual Store Package: Complete deployment for both stores ($100)
+• Google Play Closed Testing: 15–20 verified testers on real physical Android hardware for 14 continuous days ($15–$39)
+• App Store Publishing Support: Complete App Store Connect configuration, screenshot design & rejection resolution ($35–$89)
+• Dual-Store Combo: Complete deployment for both stores ($99–$115)
+• App Marketing & Growth: Policy-compliant ASO, Remotion/OpenMontage promo video, community seeding & Google/Apple Ads setup ($45–$149)
 
 🛡️ The TE2SR Guarantee:
 ✓ Real devices only (Zero emulators, zero ban risk)

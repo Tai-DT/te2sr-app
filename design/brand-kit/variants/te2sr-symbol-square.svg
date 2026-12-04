@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>TE2SR</title><g transform="translate(-3.07 -3.07) scale(1.024)">
+  <title id="title">TE2SR Symbol (color)</title>
+  <path fill="#0A1F4E" d="M 115 61 H 81 A 58 58 0 0 0 23 119 V 175 A 58 58 0 0 0 81 233 H 137 A 58 58 0 0 0 195 175 V 141 A 14 14 0 0 0 167 141 V 175 A 30 30 0 0 1 137 205 H 81 A 30 30 0 0 1 51 175 V 119 A 30 30 0 0 1 81 89 H 115 A 14 14 0 0 0 115 61 Z"/>
+    <path fill="#1E6BEB" d="M 143 23 H 175 A 58 58 0 0 1 233 81 V 113 A 14 14 0 0 1 205 113 V 81 A 30 30 0 0 0 175 51 H 143 A 14 14 0 0 1 143 23 Z"/>
+    <path fill="#0A1F4E" d="M 97 120 H 121 A 15 15 0 0 1 136 135 V 159 A 15 15 0 0 1 121 174 H 97 A 15 15 0 0 1 82 159 V 135 A 15 15 0 0 1 97 120 Z"/>
+</g></svg>

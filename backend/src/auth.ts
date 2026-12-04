@@ -96,10 +96,12 @@ export async function verifyJwt(token: string, secret: string): Promise<JwtPaylo
     const parts = token.split('.');
     if (parts.length !== 3) return null;
     const [header, payload, signature] = parts;
+    const headerObj = JSON.parse(dec.decode(b64urlToBytes(header))) as { alg?: string };
+    if (headerObj.alg !== 'HS256') return null;
     const expected = await hmacSign(`${header}.${payload}`, secret);
     if (!timingSafeEqual(b64urlToBytes(signature), b64urlToBytes(expected))) return null;
     const data = JSON.parse(dec.decode(b64urlToBytes(payload))) as JwtPayload;
-    if (data.exp && data.exp < Math.floor(Date.now() / 1000)) return null;
+    if (typeof data.exp !== 'number' || data.exp < Math.floor(Date.now() / 1000)) return null;
     return data;
   } catch {
     return null;

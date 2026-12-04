@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">TE2SR 3B — App Aperture</title>
+  <path fill="#0A1F4E" d="M 114 62 H 80 A 58 58 0 0 0 22 120 V 176 A 58 58 0 0 0 80 234 H 136 A 58 58 0 0 0 194 176 V 142 A 14 14 0 0 0 166 142 V 176 A 30 30 0 0 1 136 206 H 80 A 30 30 0 0 1 50 176 V 120 A 30 30 0 0 1 80 90 H 114 A 14 14 0 0 0 114 62 Z"/>
+  <path fill="#1E6BEB" d="M 142 24 H 174 A 58 58 0 0 1 232 82 V 114 A 14 14 0 0 1 204 114 V 82 A 30 30 0 0 0 174 52 H 142 A 14 14 0 0 1 142 24 Z"/>
+  <path fill="#0A1F4E" d="M 96 121 H 120 A 15 15 0 0 1 135 136 V 160 A 15 15 0 0 1 120 175 H 96 A 15 15 0 0 1 81 160 V 136 A 15 15 0 0 1 96 121 Z"/>
+</svg>

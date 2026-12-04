@@ -12,6 +12,10 @@
  *  hiển thị thông tin sai cho khách hàng.
  */
 
+import { formatMoney, type Currency } from './pricing';
+
+export { formatMoney };
+
 export interface PaymentMethod {
   id: 'qr' | 'binance';
   /** Tên hiển thị */
@@ -71,7 +75,11 @@ export function hasAnyPaymentConfigured(): boolean {
 }
 
 export function formatUsd(amount: number): string {
-  return `$${amount % 1 === 0 ? amount.toFixed(0) : amount.toFixed(2)}`;
+  return formatMoney(amount, 'USD');
+}
+
+export function formatOrderAmount(amount: number, currency: Currency = 'USD'): string {
+  return formatMoney(amount, currency);
 }
 
 export function formatVnd(usd: number): string | null {

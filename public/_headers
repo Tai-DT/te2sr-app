@@ -1,0 +1,16 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/blog/*.jpg
+  Cache-Control: public, max-age=604800
+
+/blog/*.png
+  Cache-Control: public, max-age=604800
+
+/blog/*.webp
+  Cache-Control: public, max-age=604800

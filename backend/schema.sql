@@ -23,6 +23,8 @@ CREATE TABLE IF NOT EXISTS orders (
   client_email     TEXT NOT NULL,
   platform         TEXT NOT NULL DEFAULT 'Both',
   service_type     TEXT NOT NULL DEFAULT 'Testing',
+  package_tier     TEXT,
+  currency         TEXT NOT NULL DEFAULT 'USD',
   status           TEXT NOT NULL DEFAULT 'Pending',
   target_countries TEXT NOT NULL DEFAULT '[]',
   testing_url      TEXT,

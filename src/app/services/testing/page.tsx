@@ -3,27 +3,37 @@ import TestingPageClient from './TestingPageClient';
 import { JsonLd } from '@/components/JsonLd';
 import { organizationSchema, faqSchema, testingServiceSchema, createBreadcrumbSchema } from '@/lib/structured-data';
 
+const TITLE = 'Google Play Closed Testing 12+ Tester 14 Ngày (Từ 300.000đ)';
+const DESC =
+  'Chạy đủ 15–20 tester thật trong 14 ngày vượt Google Play Closed Testing từ 300.000đ. Có nhật ký feedback, viết sẵn Production questionnaire và bảo hành chạy lại.';
+
 export const metadata: Metadata = {
-  title: 'Dịch vụ kiểm thử Google Play 12-20 tester chạy 14 ngày & iOS TestFlight',
-  description:
-    'Dịch vụ thuê 12 đến 20 tester chạy đủ 14 ngày vượt kiểm thử kín (closed testing) Google Play Console. Thiết bị thật 100%, kèm log báo cáo lỗi và bảo hành hoàn tiền nếu không đạt yêu cầu.',
+  title: TITLE,
+  description: DESC,
   keywords: [
     'google play closed testing',
     'thuê tester google play',
     '12 tester 14 ngày',
-    '20 tester 14 days',
-    'kiểm thử app',
-    'dịch vụ closed testing',
+    'kiểm thử app 300k',
+    'production questionnaire google play',
     'testflight ios',
-    'closed testing 14 days google play',
   ],
   alternates: {
     canonical: 'https://te2sr.com/services/testing',
   },
   openGraph: {
-    title: 'Kiểm thử app — 12-20 tester chạy đủ 14 ngày Google Play & iOS',
-    description: 'Chạy đủ 12 đến 20 tester trong 14 ngày vượt yêu cầu closed testing của Google Play trên thiết bị thật.',
+    type: 'website',
+    siteName: 'TE2SR',
+    title: `${TITLE} — TE2SR`,
+    description: DESC,
     url: 'https://te2sr.com/services/testing',
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: TITLE }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${TITLE} — TE2SR`,
+    description: DESC,
+    images: ['/og.png'],
   },
 };
 

@@ -3,34 +3,9 @@
 @tailwind utilities;
 
 /* ═══════════════════════════════════════════════
-   CSS CUSTOM PROPERTIES (Apple Light Design System)
-═══════════════════════════════════════════════ */
-:root {
-  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-montserrat: 'Montserrat', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-
-  /* Apple / Samsung Light Palette */
-  --bg-primary: #FFFFFF;
-  --bg-secondary: #F5F5F7;
-  --bg-tertiary: #E5E5EA;
-
-  --text-primary: #000000;
-  --text-secondary: #2C2C2E;
-  --text-tertiary: #48484A;
-
-  --apple-blue: #0071E3;
-  --apple-blue-hover: #0077ED;
-  --apple-dark: #1D1D1F;
-  --apple-border: #E5E5EA;
-
-  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-snappy: cubic-bezier(0.215, 0.610, 0.355, 1.000);
-}
-
-/* ═══════════════════════════════════════════════
    BASE RESET & BODY
-═══════════════════════════════════════════════ */
+   Tokens live in design/design-tokens.json & tailwind.config.ts
+   ═══════════════════════════════════════════════ */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -42,149 +17,69 @@ html {
 }
 
 body {
-  color: var(--text-primary);
+  color: #0F172A;
   background-color: #FFFFFF;
-  font-family: var(--font-inter);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+}
+
+/* Keyboard focus fallback for any control without explicit focus-visible ring */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #1E6BEB;
+  outline-offset: 2px;
 }
 
 /* Selection */
 ::selection {
-  background: rgba(0, 113, 227, 0.15);
-  color: #0071E3;
+  background: rgba(30, 107, 235, 0.15);
+  color: #1557C7;
 }
 
 /* ═══════════════════════════════════════════════
    CUSTOM SCROLLBAR
-═══════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════ */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F5F5F7;
+  background: #F8FAFC;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C7C7CC;
+  background: #CBD5E1;
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8E8E93;
+  background: #64748B;
 }
 
 /* ═══════════════════════════════════════════════
-   APPLE-GRADE LIGHT GLASS & CARDS
-═══════════════════════════════════════════════ */
-
-/* Clean White Card */
-.glass-panel {
-  background: #FFFFFF;
-  border: 1px solid #E5E5EA;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-}
-
-/* Titanium Glass (Light Variant) */
-.titanium-glass {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
-}
-
-/* Frosted Header / Nav */
-.frosted-dark {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid #E5E5EA;
-}
-
-/* Interactive Glass Button */
-.glass-button {
-  background: #F5F5F7;
-  border: 1px solid #E5E5EA;
-  color: #1D1D1F;
-  transition: all 0.2s var(--ease-smooth);
-}
-
-.glass-button:hover {
-  background: #E8E8ED;
-  border-color: #D1D1D6;
-  color: #000000;
-  transform: translateY(-1px);
-}
-
-/* ═══════════════════════════════════════════════
-   TEXT GRADIENTS
-═══════════════════════════════════════════════ */
-.text-gradient-neon {
-  background: linear-gradient(135deg, #0071E3 0%, #1D1D1F 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-gold {
-  background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ═══════════════════════════════════════════════
-   GLASS PANEL HOVER VARIANTS
-═══════════════════════════════════════════════ */
-.glass-panel-hover {
-  transition: all 0.3s var(--ease-smooth);
-}
-
-.glass-panel-hover:hover {
-  background: #FFFFFF;
-  border-color: #0071E3;
-  box-shadow: 0 12px 32px rgba(0, 113, 227, 0.12);
-  transform: translateY(-2px);
-}
-
-/* Light Card Shine Sweep */
-.card-shine {
-  position: relative;
-  overflow: hidden;
-}
-
-.card-shine::after {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -60%;
-  width: 30%;
-  height: 200%;
-  background: linear-gradient(
-    120deg,
-    transparent 0%,
-    rgba(0, 113, 227, 0.05) 50%,
-    transparent 100%
-  );
-  transform: skewX(-15deg);
-  transition: left 0.7s ease;
-}
-
-.card-shine:hover::after {
-  left: 130%;
-}
-
-/* Light Hero Grid Pattern */
-.hero-grid-bg {
-  background-image:
-    linear-gradient(rgba(0, 113, 227, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 113, 227, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
-}
-
-/* Modal Backdrop */
+   OVERLAYS & REDUCED MOTION
+   ═══════════════════════════════════════════════ */
 .modal-backdrop {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(15, 23, 42, 0.45);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+}
+
+/* Architectural dot matrices (light surface & Navy #0E1636 showcase zones) */
+.bg-aperture-grid {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-navy-grid {
+  background-image: radial-gradient(rgba(90, 146, 243, 0.16) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -194,49 +89,49 @@ body {
    ══════════════════════════════════════════════════════════════ */
 .blog-body {
   color: #334155;
-  font-size: 15px;
-  line-height: 1.75;
+  font-size: 16px;
+  line-height: 1.7;
 }
 .blog-body > * + * { margin-top: 1.15em; }
 .blog-body h2 {
   margin-top: 2.2em;
   font-size: 1.4rem;
-  font-weight: 800;
-  color: #0f172a;
+  font-weight: 700;
+  color: #0F172A;
   letter-spacing: -0.01em;
   scroll-margin-top: 5rem;
 }
 .blog-body h3 {
   margin-top: 1.8em;
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: #0f172a;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #0F172A;
   scroll-margin-top: 5rem;
 }
 .blog-body p { margin-top: 1.15em; }
-.blog-body strong { color: #0f172a; font-weight: 700; }
+.blog-body strong { color: #0F172A; font-weight: 700; }
 .blog-body a {
-  color: #0071e3;
+  color: #1E6BEB;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.blog-body a:hover { color: #0057b8; }
+.blog-body a:hover { color: #1557C7; }
 .blog-body ul, .blog-body ol { padding-left: 1.4em; }
 .blog-body ul { list-style: disc; }
 .blog-body ol { list-style: decimal; }
 .blog-body li { margin-top: 0.45em; }
-.blog-body li::marker { color: #94a3b8; }
+.blog-body li::marker { color: #64748B; }
 .blog-body blockquote {
-  border-left: 3px solid #0071e3;
-  background: #f8fafc;
+  border-left: 3px solid #1E6BEB;
+  background: #F8FAFC;
   padding: 0.9em 1.1em;
   border-radius: 0 12px 12px 0;
   color: #475569;
 }
 .blog-body blockquote p:first-child { margin-top: 0; }
 .blog-body img {
-  border-radius: 14px;
-  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  border: 1px solid #E2E8F0;
   width: 100%;
   height: auto;
   display: block;
@@ -246,38 +141,40 @@ body {
   display: block;
   margin-top: 0.6em;
   font-size: 12.5px;
-  color: #64748b;
+  color: #475569;
   text-align: center;
   font-style: normal;
 }
 .blog-body code {
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
   border-radius: 6px;
   padding: 0.12em 0.4em;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.88em;
-  color: #0f172a;
+  color: #0F172A;
 }
 .blog-body pre {
-  background: #0f172a;
-  color: #e2e8f0;
-  border-radius: 14px;
+  background: #0F172A;
+  color: #E2E8F0;
+  border-radius: 16px;
   padding: 1em 1.2em;
   overflow-x: auto;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 13px;
 }
 .blog-body pre code { background: none; border: none; color: inherit; padding: 0; }
 .blog-body table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13.5px;
+  font-size: 14px;
   display: block;
   overflow-x: auto;
 }
 .blog-body th, .blog-body td {
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E2E8F0;
   padding: 0.6em 0.8em;
   text-align: left;
 }
-.blog-body th { background: #f8fafc; font-weight: 700; color: #0f172a; }
-.blog-body hr { border: none; border-top: 1px solid #e2e8f0; margin: 2.2em 0; }
+.blog-body th { background: #F8FAFC; font-weight: 700; color: #0F172A; }
+.blog-body hr { border: none; border-top: 1px solid #E2E8F0; margin: 2.2em 0; }

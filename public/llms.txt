@@ -1,50 +1,55 @@
 # TE2SR — Google Play Closed Testing & App Store Publishing
 
-> Global mobile app testing and store deployment service. Providing 12 opted-in testers for 14 continuous days on real Android devices to meet Google Play Console closed testing requirements, full App Store Connect publishing, and website QA. Supporting 8 languages for developers worldwide.
+> Mobile app testing and store deployment service. Providing 15–20 real testers for 14 continuous days on physical Android devices to meet Google Play Console closed testing rules and pass the Production questionnaire, plus App Store Connect publishing and compliant ASO.
 
-TE2SR (Testing to Store Release) works exclusively on real physical devices (no emulators, no bots). Every bug report comes with screenshots and reproducible steps so developers can fix issues immediately.
+TE2SR (Testing to Store Release) works exclusively on real physical devices (no emulators, no bots). From Standard tier up, every test includes real tester feedback logs with screenshots and custom Production questionnaire answers.
 
 ## Core Services & Transparent Pricing
 
-Fixed pricing with flexible 2-step installment (50% upfront once 12 testers start, 50% upon app live in store):
+Default currency: VND for Vietnamese visitors, USD for international clients.
 
-- **Google Play Closed Testing (QA)**: 12 real testers for 14 continuous days on real Android hardware. Meets Google Play December 2024 policy. Guaranteed production access questions assistance. **$50**.
-- **App Store Publishing**: Store Connect configuration, certificate/signing setup, metadata, ASO screenshots, privacy policy declaration, and Apple guideline rejection handling. **$70**.
-- **Dual Store Package (Both Stores)**: Complete end-to-end service for Google Play (12 testers x 14 days) + Apple App Store. **$100**.
-- **Bonus**: 10 genuine 5-star starter reviews upon successful store publication.
+### Google Play Closed Testing (14 Days)
+- **Basic (`gp_basic`)**: 300.000đ (VND) / $15 (USD) — 12 testers + 3 backups (15 real Android devices), 14 continuous days, progress dashboard (day X/14), 24h replacement, questionnaire template, 100% refund if active testers drop below 12. (100% upfront).
+- **Standard (`gp_standard` · Most Popular)**: 590.000đ / $25 — 20 real testers, core-feature script testing, feedback/bug reports with screenshots 2x/week, guidance to ship 1–2 updates, custom-written Production questionnaire, 1 free re-run if denied with "More testing required". (50% + 50%).
+- **Production Done-for-you (`gp_full`)**: 990.000đ / $39 — Everything in Standard + pre-flight policy check (Data safety, privacy policy, sensitive permissions, target API), 12h priority replacement, submission review, compliant In-App Review API setup guide, up to 2 free re-runs until Production access is granted. (50% + 50%).
 
-## Custom & Enterprise Services
+### Apple App Store Publishing (iOS)
+- **iOS Guided (`ios_guide`)**: 790.000đ / $35 — Submission checklist, metadata & privacy labels review, screen-share guidance, help answering the first rejection. (100% upfront).
+- **iOS Done-for-you (`ios_full`)**: 1.990.000đ / $89 — Full App Store Connect setup, certificates/signing, iPhone/iPad screenshots, privacy & age rating forms, TestFlight & review submission, up to 2 rounds of rejection handling (metadata/config). (50% + 50%).
 
-- **Web QA Testing**: Multi-browser end-to-end testing (Chrome, Safari, Firefox, Edge across mobile, tablet, desktop), Core Web Vitals audit, security & vulnerability assessment.
-- **ASO (App Store Optimization)**: Keyword research, title/subtitle/description optimization, localized screenshot design.
-- **Custom Development & Store Rejection Rescue**: Code & metadata fix for rejected apps under Google & Apple developer guidelines.
+### Dual-Store Launch Combos (Google Play + App Store)
+- **Launch Both Stores (`combo`)**: 2.290.000đ / $99 — Google Play Standard + iOS Done-for-you. (50% + 50%).
+- **Launch Both Stores Pro (`combo_pro`)**: 2.590.000đ / $115 — Google Play Production Done-for-you + iOS Done-for-you. (50% + 50%).
+
+### App Marketing & Growth (ASO, Seeding & Ads)
+- **Launch ASO Kit (`mkt_launch`)**: 990.000đ / $45 — 30+ ASO keyword research, top-5 competitor audit, bilingual VI/EN Store title/subtitle/description, 6 Store screenshots + social launch banner, policy-compliant In-App Review API guide, 1 post-launch refinement after 14 days. (50% + 50%).
+- **Growth & Community Seeding (`mkt_growth` · Most Popular)**: 1.990.000đ / $89 — Everything in Launch ASO Kit + 4-language localization, 30–45s vertical promo video (Remotion/OpenMontage, Shorts/Reels/TikTok) + app promo landing page, organic community launch seeding (Product Hunt, Reddit, dev groups), 14-day impression & conversion report. (50% + 50%).
+- **Full Ads & Launch (`mkt_ads`)**: 3.490.000đ / $149 — Everything in Growth & Community Seeding + Google App Campaigns & Apple Search Ads setup, conversion tracking (Firebase/SKAdNetwork) & 3 A/B ad creative variants, 14-day active CPI/ROAS optimization (ad spend paid directly to Google/Apple). (50% + 50%).
+
+### Studio Monthly Plans & Add-ons
+- **Studio 5**: 1.250.000đ/month ($55) — 5 Basic runs/month, multi-app dashboard.
+- **Studio 10**: 2.200.000đ/month ($95) — 10 runs/month, dedicated chat support, consolidated invoice.
+- **Add-ons**: +5 testers (80.000đ / $4), Production questionnaire writing (150.000đ / $7), "More testing required" rescue 14-day re-run + questionnaire (450.000đ / $19), Privacy Policy + Data safety (200.000đ / $9), Organization account D-U-N-S consulting (300.000đ / $12), Store listing kit (from 500.000đ / $25), iOS rejection rescue (from 1.500.000đ / $69).
+
+*Note: Store developer registration fees ($25 Google one-time, $99/yr Apple) are paid directly to Google and Apple. TE2SR strictly prohibits and never sells or gifts incentivized 5-star reviews.*
 
 ## Frequently Asked Questions
 
 **What are the Google Play closed testing requirements?**
-For personal developer accounts created after November 2023, Google Play requires at least 12 opted-in testers who test the app continuously for 14 days before applying for production access. (Rule updated in December 2024 from 20 to 12 testers). Testers must be genuine Google accounts on real physical hardware.
+For personal developer accounts created after November 2023, Google Play requires at least 12 opted-in testers running the app continuously for 14 days on real Android devices before applying for production access. Organization accounts are exempt.
 
-**How long does it take?**
-At least 14 days from the date Google reviews and approves the closed testing release. Real-time progress is trackable in the client portal.
+**How does payment work?**
+Basic (300.000đ / $15) and iOS Guided (790.000đ / $35) are paid 100% upfront. Testing and publishing packages above those split 50% upfront and 50% when live; App Marketing packages split 50% upfront and 50% upon deliverables handover. Payment methods: Vietnam Bank QR (VietQR) and Binance Pay (USDT).
 
-**Payment method?**
-2 installments (50% + 50%). Accepted via Bank Transfer (Vietnam QR) and Binance Pay (USDT/crypto) for international clients.
-
-**Refund policy?**
-100% money-back guarantee if TE2SR fails to maintain 12 active testers for the full 14 days.
-
-## Official Links & Socials
+## Official Links
 
 - Website: https://te2sr.com
-- App Testing: https://te2sr.com/services/testing
-- Store Publishing: https://te2sr.com/services/publishing
-- Official Facebook: https://www.facebook.com/p/TE2SR-Google-Play-Closed-Testing-App-Store-Publishing-61592332571131/
-- GitHub Community: https://github.com/Tai-DT/awesome-google-play-closed-testing
-- Telegram Support: https://t.me/te2sr
-- Twitter / X: https://x.com/_te2sr
+- Google Play Closed Testing: https://te2sr.com/services/testing
+- App Store & Combo Publishing: https://te2sr.com/services/publishing
+- Compliant ASO & Growth: https://te2sr.com/services/promotion
+- Guides & Blog: https://te2sr.com/blog
+- GitHub Community Guide: https://github.com/Tai-DT/awesome-google-play-closed-testing
+- Telegram: https://t.me/te2sr
+- X: https://x.com/te2sr_com
 - LinkedIn: https://www.linkedin.com/company/te2sr
 - Contact: admin@te2sr.com
-
-## Supported Languages
-
-English, Tiếng Việt, 日本語, 한국어, Français, Deutsch, Español, 中文.

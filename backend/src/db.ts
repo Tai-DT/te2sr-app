@@ -3,16 +3,19 @@
 // ══════════════════════════════════════════════════════════════
 
 import type {
+  Currency,
   DesignAnalysisReport,
   DesignSuggestion,
   Order,
   OrderMessage,
   OrderStatus,
+  PackageTier,
   Platform,
   Role,
   ServiceType,
   User,
 } from './types';
+import { depositShareOf, isCurrency, isPackageTier } from '../../src/lib/pricing';
 
 // ── ID + time helpers ─────────────────────────────────────────
 export const nowIso = () => new Date().toISOString();
@@ -34,7 +37,8 @@ interface UserRow {
 }
 interface OrderRow {
   id: string; user_id: string | null; app_name: string; client_email: string;
-  platform: string; service_type: string; status: string; target_countries: string;
+  platform: string; service_type: string; package_tier?: string | null; currency?: string | null;
+  status: string; target_countries: string;
   testing_url: string | null; details: string | null; package_price: number | null;
   paid_deposit: number; paid_final: number; testing_started_at: string | null;
   created_at: string; updated_at: string;
@@ -59,9 +63,16 @@ export function rowToUser(r: UserRow): User {
 function rowToOrder(r: OrderRow): Order {
   let countries: string[] = [];
   try { countries = JSON.parse(r.target_countries); } catch { countries = []; }
+  const currency: Currency = isCurrency(r.currency)
+    ? r.currency
+    : r.package_price != null && r.package_price >= 10_000
+    ? 'VND'
+    : 'USD';
+  const packageTier: PackageTier | null = isPackageTier(r.package_tier) ? r.package_tier : null;
   return {
     id: r.id, userId: r.user_id, appName: r.app_name, clientEmail: r.client_email,
     platform: r.platform as Platform, serviceType: r.service_type as ServiceType,
+    packageTier, currency,
     status: r.status as OrderStatus, targetCountries: countries, testingUrl: r.testing_url,
     details: r.details || '', packagePrice: r.package_price,
     paidDeposit: !!r.paid_deposit, paidFinal: !!r.paid_final,
@@ -122,10 +133,24 @@ export async function setUserPassword(db: D1Database, id: string, passwordHash: 
 }
 
 // ── Orders ────────────────────────────────────────────────────
+async function ensureOrderTierColumns(db: D1Database): Promise<void> {
+  for (const sql of [
+    `ALTER TABLE orders ADD COLUMN package_tier TEXT`,
+    `ALTER TABLE orders ADD COLUMN currency TEXT NOT NULL DEFAULT 'USD'`,
+  ]) {
+    try {
+      await db.prepare(sql).run();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (!/duplicate column/i.test(msg)) throw err;
+    }
+  }
+}
+
 export interface NewOrder {
   id: string; userId: string | null; appName: string; clientEmail: string;
-  platform: Platform; serviceType: ServiceType; targetCountries: string[];
-  testingUrl?: string | null; details?: string; packagePrice?: number | null;
+  platform: Platform; serviceType: ServiceType; packageTier?: PackageTier | null; currency: Currency;
+  targetCountries: string[]; testingUrl?: string | null; details?: string; packagePrice?: number | null;
 }
 
 export async function createOrder(db: D1Database, o: NewOrder): Promise<Order> {
@@ -136,20 +161,27 @@ export async function createOrder(db: D1Database, o: NewOrder): Promise<Order> {
   // trùng sẽ làm INSERT thất bại và KHÁCH MẤT ĐƠN. Sinh lại mã rồi thử tiếp
   // thay vì để lỗi bắn ra ngoài.
   let id = o.id;
+  let migrated = false;
   for (let attempt = 0; ; attempt++) {
     try {
       await db
         .prepare(`INSERT INTO orders
-          (id, user_id, app_name, client_email, platform, service_type, status, target_countries, testing_url, details, package_price, paid_deposit, paid_final, created_at, updated_at)
-          VALUES (?, ?, ?, ?, ?, ?, 'Pending', ?, ?, ?, ?, 0, 0, ?, ?)`)
+          (id, user_id, app_name, client_email, platform, service_type, package_tier, currency, status, target_countries, testing_url, details, package_price, paid_deposit, paid_final, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Pending', ?, ?, ?, ?, 0, 0, ?, ?)`)
         .bind(
           id, o.userId, o.appName, o.clientEmail.toLowerCase(), o.platform, o.serviceType,
+          o.packageTier ?? null, o.currency,
           JSON.stringify(o.targetCountries ?? []), o.testingUrl ?? null, o.details ?? '', o.packagePrice ?? null, ts, ts,
         )
         .run();
       break;
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
+      if (!migrated && /no such column/i.test(msg)) {
+        migrated = true;
+        await ensureOrderTierColumns(db);
+        continue;
+      }
       // Chỉ thử lại khi đúng là trùng mã; lỗi khác phải báo ra ngay.
       if (attempt >= 5 || !/UNIQUE|constraint/i.test(msg)) throw err;
       id = newOrderId();
@@ -205,8 +237,20 @@ export async function updateOrderPayment(db: D1Database, id: string, field: 'pai
  *
  * Truyền null để xoá giá, đưa đơn về trạng thái chờ báo giá.
  */
-export async function updateOrderPrice(db: D1Database, id: string, price: number | null): Promise<Order | null> {
-  await db.prepare(`UPDATE orders SET package_price = ?, updated_at = ? WHERE id = ?`).bind(price, nowIso(), id).run();
+export async function updateOrderPrice(db: D1Database, id: string, price: number | null, currency?: Currency): Promise<Order | null> {
+  const ts = nowIso();
+  if (currency) {
+    try {
+      await db.prepare(`UPDATE orders SET package_price = ?, currency = ?, updated_at = ? WHERE id = ?`).bind(price, currency, ts, id).run();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (!/no such column/i.test(msg)) throw err;
+      await ensureOrderTierColumns(db);
+      await db.prepare(`UPDATE orders SET package_price = ?, currency = ?, updated_at = ? WHERE id = ?`).bind(price, currency, ts, id).run();
+    }
+  } else {
+    await db.prepare(`UPDATE orders SET package_price = ?, updated_at = ? WHERE id = ?`).bind(price, ts, id).run();
+  }
   return getOrderById(db, id);
 }
 
@@ -273,27 +317,38 @@ export interface AdminStats {
   byService: Record<string, number>;
   totalUsers: number;
   estimatedRevenue: number;
+  revenueByCurrency: Record<Currency, number>;
 }
 
 export async function adminStats(db: D1Database): Promise<AdminStats> {
   const orders = await listAllOrders(db);
   const byStatus: Record<string, number> = {};
   const byService: Record<string, number> = {};
-  let revenue = 0;
+  const revenueByCurrency: Record<Currency, number> = { VND: 0, USD: 0 };
   for (const o of orders) {
     byStatus[o.status] = (byStatus[o.status] || 0) + 1;
     byService[o.serviceType] = (byService[o.serviceType] || 0) + 1;
     const price = o.packagePrice ?? 0;
-    if (o.paidDeposit) revenue += price / 2;
-    if (o.paidFinal) revenue += price / 2;
+    const share = depositShareOf(o.packageTier);
+    let collected = 0;
+    if (share === 1) {
+      if (o.paidDeposit || o.paidFinal) collected = price;
+    } else {
+      if (o.paidDeposit) collected += price / 2;
+      if (o.paidFinal) collected += price / 2;
+    }
+    revenueByCurrency[o.currency] += collected;
   }
+  revenueByCurrency.VND = Math.round(revenueByCurrency.VND);
+  revenueByCurrency.USD = Math.round(revenueByCurrency.USD);
   const userCount = await db.prepare(`SELECT COUNT(*) AS n FROM users`).first<{ n: number }>();
   return {
     totalOrders: orders.length,
     byStatus,
     byService,
     totalUsers: userCount?.n ?? 0,
-    estimatedRevenue: Math.round(revenue),
+    estimatedRevenue: revenueByCurrency.USD,
+    revenueByCurrency,
   };
 }
 

@@ -78,7 +78,7 @@ Từ đợt Google siết quy định tài khoản dev cá nhân (12 tester tron
 Chi tiết cách trả lời bộ câu hỏi và checklist chuẩn bị hồ sơ anh em có thể tham khảo tại bài viết này:
 👉 https://te2sr.com/blog/google-play-12-tester-14-ngay
 
-Nếu anh em nào đang bận làm dự án, không có đủ 15 thiết bị Android thật để test dự phòng, bên mình (TE2SR) nhận chạy trọn gói 12 tester máy thật 100% trong 14 ngày ($50) và đăng App Store ($70), cam kết chia làm 2 đợt thanh toán (50% khi đủ 12 máy chạy, 50% khi app live trên store) để anh em hoàn toàn yên tâm.
+Nếu anh em nào đang bận làm dự án, không có đủ 15 thiết bị Android thật để test dự phòng, bên mình (TE2SR) nhận chạy trọn gói 12+ tester máy thật 100% trong 14 ngày (từ 300.000đ / $15–$39), đăng App Store (790.000đ–1.990.000đ / $35–$89) và gói Marketing tăng trưởng (990.000đ–3.490.000đ / $45–$149), hỗ trợ chia 2 đợt thanh toán (50% + 50% cho gói Tiêu chuẩn trở lên) để anh em hoàn toàn yên tâm.
 
 Chúc anh em ra mắt app thuận lợi!
 ```
@@ -104,7 +104,7 @@ Puntos clave para no perder 2 semanas de trabajo:
 Escribimos un desglose completo sobre cómo responder el cuestionario de producción de Google Play:
 👉 https://te2sr.com/blog/how-to-pass-google-play-14-days-closed-testing
 
-Si necesitas 12 evaluadores garantizados en dispositivos Android físicos reales, en TE2SR ofrecemos el servicio por $50 con pago en 2 partes (50% al iniciar las pruebas, 50% cuando la app esté aprobada y publicada).
+Si necesitas 12+ evaluadores garantizados en dispositivos Android físicos reales, en TE2SR ofrecemos el servicio desde $15 ($15–$39 según el plan, pago en 2 partes 50%/50% desde el plan Estándar).
 ```
 
 ---
@@ -127,7 +127,7 @@ Google Playの個人アカウントにおけるクローズドテスト要件（
 実機でのテスト方法と本番アクセス申請アンケートの回答のコツはこちら：
 👉 https://te2sr.com/blog/how-to-pass-google-play-14-days-closed-testing
 
-実機12台の手配が難しい場合は、TE2SRで実機テスター提供サービス（$50、2回分割払い対応：テスト稼働時50%・ストア公開時50%）を行っております。
+実機12台以上の手配が難しい場合は、TE2SRで実機テスター提供サービス（$15〜$39、スタンダード以上は2回分割払い対応：50%+50%）を行っております。
 ```
 
 ---

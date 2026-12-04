@@ -57,6 +57,6 @@ Always push at least **one minor update** (e.g., version 1.0.1 -> 1.0.2) during 
 ---
 
 ### Need Guaranteed 12 Testers on Real Devices?
-If you don't have 15 reliable friends or want to avoid risking your developer account with emulator bots, [TE2SR](https://te2sr.com) provides 12 verified testers on physical Android hardware for **$50**, backed by a 2-step payment model (50% upfront, 50% only when your app is live).
+If you don't have 15 reliable friends or want to avoid risking your developer account with emulator bots, [TE2SR](https://te2sr.com) provides 15–20 verified testers on physical Android hardware starting from **$15** (`$15` Basic / `$25` Standard / `$39` Production Done-for-you, with 50%+50% split payment from Standard tier up).
 
 *Originally published at [te2sr.com](https://te2sr.com/blog/how-to-pass-google-play-14-days-closed-testing).*

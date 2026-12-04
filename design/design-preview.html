@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TE2SR — Design System v1 Preview</title>
+<!-- Self-contained: no network requests. Uses Inter / Montserrat if installed locally, otherwise system fonts.
+     Values mirror design/design-tokens.json. If you change a token there, change it here too. -->
+<style>
+:root {
+  /* primitives */
+  --brand-50:#EEF4FE; --brand-100:#DCE8FD; --brand-200:#B9D1FB; --brand-300:#8AB2F7; --brand-400:#5A92F3;
+  --brand-500:#3B7FF0; --brand-600:#1E6BEB; --brand-700:#1557C7; --brand-800:#1446A0; --brand-900:#0F3478;
+  --navy-900:#0A1F4E; --navy-950:#0E1636; --logo-cyan:#22A7F5; --logo-violet:#6D3BF5;
+  --n-0:#FFFFFF; --n-50:#F8FAFC; --n-100:#F1F5F9; --n-200:#E2E8F0; --n-300:#CBD5E1; --n-400:#94A3B8; --n-450:#7C8AA0;
+  --n-500:#64748B; --n-600:#475569; --n-700:#334155; --n-800:#1E293B; --n-900:#0F172A; --n-950:#0B1222;
+  --green-50:#ECFDF5; --green-200:#A7F3D0; --green-700:#047857;
+  --amber-50:#FFFBEB; --amber-200:#FDE68A; --amber-600:#D97706; --amber-700:#B45309;
+  --red-50:#FEF2F2; --red-200:#FECACA; --red-700:#B91C1C; --red-800:#991B1B;
+
+  --font-display: Montserrat, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --r-xs:6px; --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:24px; --r-full:9999px;
+  --shadow-sm: 0 1px 2px rgba(15,23,42,.04), 0 2px 8px rgba(15,23,42,.04);
+  --shadow-md: 0 4px 20px rgba(15,23,42,.06);
+  --shadow-lg: 0 12px 32px rgba(15,23,42,.08);
+  --shadow-brand: 0 4px 14px rgba(30,107,235,.28);
+  --dur-fast:150ms; --dur-base:200ms; --dur-slow:300ms;
+  --ease-standard: cubic-bezier(.4,0,.2,1); --ease-decelerate: cubic-bezier(.215,.61,.355,1);
+}
+/* semantic: light */
+[data-theme="light"] {
+  --bg-canvas: var(--n-0); --bg-subtle: var(--n-50); --bg-muted: var(--n-100); --bg-inverse: var(--navy-950); --bg-brand-soft: var(--brand-50);
+  --text-primary: var(--n-900); --text-secondary: var(--n-600); --text-tertiary: var(--n-500); --text-disabled: var(--n-400);
+  --text-inverse: var(--n-0); --text-link: var(--brand-600); --text-link-hover: var(--brand-700); --text-on-brand-soft: var(--brand-700);
+  --border-subtle: var(--n-200); --border-default: var(--n-300); --border-input: var(--n-450); --border-brand: var(--brand-600);
+  --action-primary-bg: var(--brand-600); --action-primary-bg-hover: var(--brand-700); --action-primary-bg-press: var(--brand-800); --action-primary-fg: #fff;
+  --action-secondary-bg: var(--n-100); --action-secondary-bg-hover: var(--n-200); --action-secondary-fg: var(--n-900); --action-secondary-border: var(--n-300);
+  --focus-ring: var(--brand-600);
+  --success-fg: var(--green-700); --success-bg: var(--green-50); --success-border: var(--green-200);
+  --warning-fg: var(--amber-700); --warning-bg: var(--amber-50); --warning-border: var(--amber-200);
+  --danger-fg: var(--red-700); --danger-bg: var(--red-50); --danger-border: var(--red-200);
+  --info-fg: var(--brand-700); --info-bg: var(--brand-50); --info-border: var(--brand-200);
+  --star: var(--amber-600);
+  --backdrop: rgba(15,23,42,.45);
+  color-scheme: light;
+}
+/* semantic: dark (proposed, not shipped) */
+[data-theme="dark"] {
+  --bg-canvas: var(--n-950); --bg-subtle:#111A2E; --bg-muted:#1A2540; --bg-inverse: var(--n-0); --bg-brand-soft:#132552;
+  --text-primary: var(--n-100); --text-secondary: var(--n-300); --text-tertiary: var(--n-400); --text-disabled: var(--n-600);
+  --text-inverse: var(--n-900); --text-link:#7FB0FA; --text-link-hover: var(--brand-200); --text-on-brand-soft: var(--brand-200);
+  --border-subtle:#24304A; --border-default:#33415C; --border-input:#5B6B88; --border-brand:#7FB0FA;
+  --action-primary-bg: var(--brand-600); --action-primary-bg-hover: var(--brand-700); --action-primary-bg-press: var(--brand-800); --action-primary-fg:#fff;
+  --action-secondary-bg:#1A2540; --action-secondary-bg-hover:#24304A; --action-secondary-fg: var(--n-100); --action-secondary-border:#33415C;
+  --focus-ring:#7FB0FA;
+  --success-fg:#6EE7B7; --success-bg:#0B2A22; --success-border:#14532D;
+  --warning-fg:#FCD34D; --warning-bg:#2B2008; --warning-border:#713F12;
+  --danger-fg:#FCA5A5; --danger-bg:#2C1215; --danger-border:#7F1D1D;
+  --info-fg:#93C5FD; --info-bg:#132552; --info-border:#1E3A8A;
+  --star:#FBBF24;
+  --backdrop: rgba(0,0,0,.6);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.3); --shadow-md: 0 4px 20px rgba(0,0,0,.35); --shadow-lg: 0 12px 32px rgba(0,0,0,.45);
+  color-scheme: dark;
+}
+:root { --shadow-focus: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--focus-ring); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
+.force-reduced *, .force-reduced *::before, .force-reduced *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body { margin:0; font: 400 16px/1.6 var(--font-sans); color: var(--text-primary); background: var(--bg-canvas); transition: background-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard); }
+a { color: var(--text-link); text-underline-offset: 2px; }
+a:hover { color: var(--text-link-hover); }
+:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: var(--r-sm); }
+code, .mono { font-family: var(--font-mono); font-size: .86em; }
+
+/* layout */
+.top { position: sticky; top:0; z-index:40; background: color-mix(in srgb, var(--bg-canvas) 88%, transparent); backdrop-filter: blur(16px) saturate(170%); -webkit-backdrop-filter: blur(16px) saturate(170%); border-bottom: 1px solid var(--border-subtle); }
+.top-in { max-width:1280px; margin:0 auto; padding: 12px 32px; display:flex; align-items:center; gap:16px; }
+.wordmark { font: 800 18px/1 var(--font-display); letter-spacing:-.02em; background: linear-gradient(90deg, var(--navy-900), var(--brand-600) 30%, var(--logo-cyan) 50%, var(--logo-violet) 70%, var(--navy-950)); -webkit-background-clip:text; background-clip:text; color: transparent; flex:none; }
+[data-theme="dark"] .wordmark { background: none; color: #fff; }
+.top nav { display:flex; gap:2px; flex-wrap:nowrap; flex:1; min-width:0; }
+.top nav a { font: 600 13px/1 var(--font-sans); color: var(--text-secondary); text-decoration:none; padding: 8px 9px; border-radius: var(--r-sm); white-space:nowrap; }
+.top nav a:hover { background: var(--bg-muted); color: var(--text-primary); }
+.toggles { display:flex; gap:8px; flex:none; margin-left:auto; }
+main { max-width:1280px; margin:0 auto; padding: 0 32px 96px; }
+section { padding-top: 80px; scroll-margin-top: 64px; }
+.overline { font: 600 12px/1.4 var(--font-sans); letter-spacing:.08em; text-transform:uppercase; color: var(--text-tertiary); margin:0 0 8px; }
+h1, h2 { font-family: var(--font-display); letter-spacing:-.015em; margin:0; }
+.intro h1 { font-size: 56px; line-height:1.15; font-weight:800; max-width: 18ch; }
+.intro p { font-size:18px; color: var(--text-secondary); max-width: 62ch; margin: 16px 0 0; }
+section > h2 { font-size: 32px; line-height:1.25; font-weight:700; }
+section > .desc { color: var(--text-secondary); max-width: 68ch; margin: 8px 0 32px; font-size: 15px; }
+h3 { font: 700 18px/1.4 var(--font-sans); margin: 32px 0 12px; }
+.grid { display:grid; gap:16px; }
+.panel { background: var(--bg-canvas); border:1px solid var(--border-subtle); border-radius: var(--r-lg); padding: 24px; }
+.subtle { background: var(--bg-subtle); }
+
+/* swatches */
+.ramp { display:grid; grid-template-columns: repeat(10, 1fr); border-radius: var(--r-md); overflow:hidden; border:1px solid var(--border-subtle); }
+.ramp div { height: 72px; padding: 8px; font: 500 11px/1.3 var(--font-mono); display:flex; flex-direction:column; justify-content:flex-end; }
+.ramp .anchor { outline: 2px solid var(--text-primary); outline-offset: -2px; }
+.sem { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.chip { display:flex; gap:12px; align-items:center; padding: 12px; border:1px solid var(--border-subtle); border-radius: var(--r-md); background: var(--bg-canvas); }
+.chip .sw { width:44px; height:44px; border-radius: var(--r-sm); border:1px solid var(--border-subtle); flex:none; display:grid; place-items:center; font: 700 15px/1 var(--font-sans); }
+.chip b { display:block; font: 600 13px/1.3 var(--font-mono); }
+.chip span { font-size: 12px; color: var(--text-tertiary); }
+.cr { font: 600 11px/1 var(--font-mono); padding: 3px 6px; border-radius: var(--r-xs); margin-left: 4px; }
+.cr.pass { background: var(--success-bg); color: var(--success-fg); }
+.cr.large { background: var(--warning-bg); color: var(--warning-fg); }
+.cr.fail { background: var(--danger-bg); color: var(--danger-fg); }
+.rule { border-left: 3px solid var(--border-brand); background: var(--bg-subtle); padding: 12px 16px; border-radius: 0 var(--r-md) var(--r-md) 0; font-size: 14px; color: var(--text-secondary); margin-top: 16px; }
+.rule strong { color: var(--text-primary); }
+
+/* type */
+.type-row { display:grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--border-subtle); }
+.type-row .meta { font: 500 12px/1.5 var(--font-mono); color: var(--text-tertiary); }
+.type-row .meta b { color: var(--text-primary); font-weight: 600; }
+.t-display-xl { font: 800 72px/1.15 var(--font-display); letter-spacing:-.02em; }
+.t-display { font: 800 56px/1.15 var(--font-display); letter-spacing:-.02em; }
+.t-h1 { font: 800 40px/1.2 var(--font-display); letter-spacing:-.015em; }
+.t-h2 { font: 700 32px/1.25 var(--font-display); letter-spacing:-.01em; }
+.t-h3 { font: 700 22px/1.35 var(--font-sans); }
+.t-h4 { font: 600 18px/1.4 var(--font-sans); }
+.t-lead { font: 400 18px/1.6 var(--font-sans); color: var(--text-secondary); }
+.t-body { font: 400 16px/1.6 var(--font-sans); }
+.t-body-sm { font: 400 14px/1.5 var(--font-sans); }
+.t-label { font: 600 14px/1.4 var(--font-sans); }
+.t-caption { font: 500 12px/1.45 var(--font-sans); color: var(--text-tertiary); }
+.t-overline { font: 600 12px/1.4 var(--font-sans); letter-spacing:.08em; text-transform:uppercase; }
+.vn-test { display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.vn-test div { border:1px dashed var(--border-default); border-radius: var(--r-md); padding: 16px; }
+.vn-test p { margin:0; font: 800 34px var(--font-display); letter-spacing:-.02em; }
+.vn-test small { display:block; margin-top:8px; font-size: 12px; color: var(--text-tertiary); }
+
+/* space / radius / shadow */
+.space-row { display:flex; align-items:center; gap:16px; font: 500 12px var(--font-mono); color: var(--text-secondary); margin: 6px 0; }
+.space-row i { display:block; height: 16px; background: var(--brand-600); border-radius: 2px; }
+.space-row .lbl { width: 90px; }
+.space-row.odd i { background: var(--brand-300); }
+.radius { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.radius div { height: 96px; background: var(--bg-brand-soft); border: 2px solid var(--brand-600); display:grid; place-items:center; font: 600 12px/1.4 var(--font-mono); color: var(--text-on-brand-soft); text-align:center; }
+.shadow { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.shadow div { height: 110px; background: var(--bg-canvas); border-radius: var(--r-lg); display:grid; place-items:center; font: 600 12px/1.4 var(--font-mono); color: var(--text-secondary); text-align:center; border: 1px solid var(--border-subtle); }
+
+/* motion */
+.motion { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.track { height: 44px; background: var(--bg-muted); border-radius: var(--r-md); position:relative; overflow:hidden; margin-top: 8px; }
+.track span { position:absolute; top:6px; left:6px; width:32px; height:32px; border-radius: var(--r-sm); background: var(--brand-600); transition-property: transform; }
+.motion.run .track span { transform: translateX(calc(var(--w, 180px) - 44px)); }
+
+/* components */
+.btn { --h:44px; display:inline-flex; align-items:center; justify-content:center; gap:8px; height: var(--h); padding: 0 20px; border-radius: var(--r-md); border: 1px solid transparent; font: 600 14px/1 var(--font-sans); cursor:pointer; text-decoration:none; transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); white-space:nowrap; }
+.btn svg { width:16px; height:16px; flex:none; }
+.btn-sm { --h:36px; padding: 0 12px; border-radius: var(--r-sm); font-size: 13px; }
+.btn-lg { --h:52px; padding: 0 28px; font-size: 15px; }
+.btn-primary { background: var(--action-primary-bg); color: var(--action-primary-fg); }
+.btn-primary.cta { box-shadow: var(--shadow-brand); }
+.btn-primary:hover { background: var(--action-primary-bg-hover); color: var(--action-primary-fg); }
+.btn-primary:active { background: var(--action-primary-bg-press); }
+.btn-secondary { background: var(--action-secondary-bg); color: var(--action-secondary-fg); border-color: var(--action-secondary-border); }
+.btn-secondary:hover { background: var(--action-secondary-bg-hover); color: var(--action-secondary-fg); }
+.btn-ghost { background: transparent; color: var(--text-secondary); }
+.btn-ghost:hover { background: var(--bg-muted); color: var(--text-primary); }
+.btn-danger { background: var(--red-700); color: #fff; }
+.btn-danger:hover { background: var(--red-800); color:#fff; }
+.btn:focus-visible { box-shadow: var(--shadow-focus); border-radius: var(--r-md); }
+.btn[disabled] { opacity:.5; cursor:not-allowed; pointer-events:none; }
+.btn .spin { width:16px; height:16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.state-label { font: 500 12px var(--font-mono); color: var(--text-tertiary); width: 100%; margin-top: 12px; }
+
+.field { display:grid; gap:6px; }
+.field label { font: 600 14px/1.4 var(--font-sans); }
+.field .hint { font-size: 12px; color: var(--text-tertiary); }
+.field .err { font-size: 12px; color: var(--danger-fg); font-weight: 500; }
+.input { height:44px; width:100%; padding: 0 14px; border-radius: var(--r-md); border:1px solid var(--border-input); background: var(--bg-canvas); color: var(--text-primary); font: 400 15px var(--font-sans); transition: border-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
+.input::placeholder { color: var(--text-tertiary); }
+.input:focus-visible, .input:focus { outline:none; border-color: var(--border-brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 25%, transparent); border-radius: var(--r-md); }
+.input.invalid { border-color: var(--danger-fg); }
+.forms { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+
+.badge { display:inline-flex; align-items:center; gap:6px; padding: 4px 10px; border-radius: var(--r-full); font: 500 12px/1.45 var(--font-sans); border:1px solid; }
+.badge .dot { width:6px; height:6px; border-radius:50%; background: currentColor; }
+.b-success { color: var(--success-fg); background: var(--success-bg); border-color: var(--success-border); }
+.b-warning { color: var(--warning-fg); background: var(--warning-bg); border-color: var(--warning-border); }
+.b-danger  { color: var(--danger-fg);  background: var(--danger-bg);  border-color: var(--danger-border); }
+.b-info    { color: var(--info-fg);    background: var(--info-bg);    border-color: var(--info-border); }
+.b-neutral { color: var(--text-secondary); background: var(--bg-muted); border-color: var(--border-subtle); }
+
+.alert { display:flex; gap:12px; padding: 14px 16px; border-radius: var(--r-md); border:1px solid; font-size: 14px; }
+.alert b { display:block; margin-bottom: 2px; }
+
+.card { background: var(--bg-canvas); border:1px solid var(--border-subtle); border-radius: var(--r-lg); padding: 24px; box-shadow: var(--shadow-sm); transition: box-shadow var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard); }
+.card.interactive:hover { box-shadow: var(--shadow-md); border-color: var(--border-default); }
+.card h4 { font: 700 20px/1.35 var(--font-sans); margin: 12px 0 6px; }
+.card p { margin:0; color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
+.card ul { padding:0; margin: 16px 0 20px; list-style:none; display:grid; gap:8px; font-size: 14px; }
+.card li { display:flex; gap:8px; }
+.card li svg { width:16px; height:16px; color: var(--success-fg); flex:none; margin-top: 3px; }
+.price { font: 800 36px/1 var(--font-display); letter-spacing:-.02em; }
+.price small { font: 500 14px var(--font-sans); color: var(--text-tertiary); letter-spacing: 0; }
+.cards { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.stars { color: var(--star); letter-spacing: 2px; }
+
+/* timeline: the "proof" pattern */
+.timeline { display:grid; grid-template-columns: repeat(14, 1fr); gap: 4px; margin: 16px 0 8px; }
+.timeline i { height: 28px; border-radius: 4px; background: var(--bg-muted); position:relative; }
+.timeline i.done { background: var(--brand-600); }
+.timeline i.today { background: var(--brand-300); box-shadow: inset 0 0 0 2px var(--brand-600); }
+.tl-meta { display:flex; justify-content:space-between; font-size: 12px; color: var(--text-tertiary); }
+
+/* modal */
+.backdrop { position:fixed; inset:0; background: var(--backdrop); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display:none; align-items:center; justify-content:center; padding: 16px; z-index: 70; }
+.backdrop.open { display:flex; animation: fade var(--dur-slow) var(--ease-decelerate); }
+.modal { width:100%; max-width:560px; background: var(--bg-canvas); border-radius: var(--r-xl); box-shadow: var(--shadow-lg); padding: 28px; border: 1px solid var(--border-subtle); animation: rise var(--dur-slow) var(--ease-decelerate); }
+.modal h2 { font: 700 24px/1.3 var(--font-display); }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+
+/* before/after */
+.compare { grid-template-columns: 1fr 1fr; }
+.compare .panel { padding: 32px; }
+.compare h4 { margin: 0 0 16px; font: 600 12px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--text-tertiary); }
+.old-hero { text-align:center; font-family: var(--font-sans); }
+.old-pill { display:inline-flex; gap:6px; align-items:center; padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; border:1px solid; margin: 3px; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+.old-h { font: 800 34px/1.1 var(--font-display); margin: 14px 0 8px; }
+.old-h span { background: linear-gradient(90deg, #0071E3, #2563EB); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.old-btn { display:inline-block; padding: 12px 22px; border-radius: 16px; font-size: 13px; font-weight: 800; margin: 4px; }
+.new-hero h5 { font: 800 34px/1.15 var(--font-display); margin: 12px 0 8px; letter-spacing: -.02em; }
+.new-hero p { color: var(--text-secondary); font-size: 15px; margin: 0 0 20px; }
+[data-theme="dark"] .compare .old { background: #fff; color: #0F172A; }
+
+footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--border-subtle); font-size: 12px; color: var(--text-tertiary); }
+
+@media (max-width: 960px) {
+  .top nav { display:none; }
+}
+@media (max-width: 767px) {
+  .top-in, main { padding-left: 16px; padding-right: 16px; }
+  .intro h1 { font-size: 36px; }
+  section { padding-top: 64px; }
+  section > h2 { font-size: 26px; }
+  .ramp { grid-template-columns: repeat(5, 1fr); }
+  .type-row { grid-template-columns: 1fr; gap: 6px; }
+  .t-display-xl { font-size: 40px; } .t-display { font-size: 36px; } .t-h1 { font-size: 32px; } .t-h2 { font-size: 26px; } .t-h3 { font-size: 20px; }
+  .compare, .vn-test { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <span class="wordmark" aria-label="TE2SR">TE2SR</span>
+    <nav aria-label="Mục lục">
+      <a href="#color">Màu</a><a href="#type">Chữ</a><a href="#space">Khoảng cách</a><a href="#radius">Bo góc</a>
+      <a href="#shadow">Bóng</a><a href="#motion">Chuyển động</a><a href="#components">Thành phần</a><a href="#compare">Trước / sau</a>
+    </nav>
+    <div class="toggles">
+      <button class="btn btn-secondary btn-sm" id="themeBtn" aria-pressed="false">Dark</button>
+      <button class="btn btn-ghost btn-sm" id="motionBtn" aria-pressed="false">Giảm chuyển động</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="intro" style="padding-top:64px">
+    <p class="overline">Design System v1 · 12/2026</p>
+    <h1>Sáng, chính xác, có bằng chứng.</h1>
+    <p>Mọi giá trị trên trang này lấy từ <code>design/design-tokens.json</code>. Số tương phản được tính trực tiếp từ màu đang hiển thị, nên bật Dark mode thì các con số cập nhật theo. Lý do của từng quyết định nằm trong <code>DESIGN.md</code>.</p>
+  </section>
+
+  <!-- COLOR -->
+  <section id="color">
+    <p class="overline">01</p>
+    <h2>Màu</h2>
+    <p class="desc">Một màu hành động duy nhất: xanh của logo <code>#1E6BEB</code>, thay cho <code>#0071E3</code> (Apple) và <code>blue-600</code> (Tailwind) đang dùng lẫn nhau. Ô viền đậm là tông gốc.</p>
+
+    <h3>Brand</h3>
+    <div class="ramp" id="ramp-brand"></div>
+    <h3>Neutral (slate, giữ nguyên + bậc 450)</h3>
+    <div class="ramp" id="ramp-neutral"></div>
+    <h3>Chỉ trong logo</h3>
+    <div class="row">
+      <div class="chip"><div class="sw" style="background:var(--logo-cyan)"></div><div><b>logo.cyan #22A7F5</b><span>2.65:1, không dùng cho chữ</span></div></div>
+      <div class="chip"><div class="sw" style="background:var(--logo-violet)"></div><div><b>logo.violet #6D3BF5</b><span>Logo, minh hoạ, ảnh MXH</span></div></div>
+      <div class="chip"><div class="sw" style="background:var(--navy-950)"></div><div><b>navy.950 #0E1636</b><span>Nền đảo màu</span></div></div>
+    </div>
+
+    <h3>Semantic: chữ trên nền</h3>
+    <div class="grid sem" id="sem-text"></div>
+    <h3>Semantic: viền và hành động</h3>
+    <div class="grid sem" id="sem-ui"></div>
+    <div class="rule"><strong>Luật:</strong> chữ cần đọc ≥ 4.5:1 (AA). Viền ô nhập, icon mang nghĩa, vòng focus ≥ 3:1. <code>text.disabled</code> và <code>border.subtle</code> là trang trí, được phép thấp hơn.</div>
+  </section>
+
+  <!-- TYPE -->
+  <section id="type">
+    <p class="overline">02</p>
+    <h2>Chữ</h2>
+    <p class="desc">Montserrat 800 chỉ cho tiêu đề display. Inter cho mọi thứ còn lại. Sàn cỡ chữ là 12px. Nhãn hiển thị theo font đang thực sự được dựng trên máy bạn.</p>
+    <div id="fontNote" class="t-caption" style="margin-bottom:8px"></div>
+    <div id="typeScale"></div>
+
+    <h3>Kiểm tra dấu tiếng Việt ở tiêu đề</h3>
+    <div class="vn-test">
+      <div><p style="line-height:1.0">Kiểm thử ứng dụng<br>trên Google Play</p><small>line-height 1.0: dấu dòng dưới chạm chân chữ dòng trên</small></div>
+      <div><p style="line-height:1.15">Kiểm thử ứng dụng<br>trên Google Play</p><small>line-height 1.15: token tối thiểu cho display</small></div>
+    </div>
+  </section>
+
+  <!-- SPACE -->
+  <section id="space">
+    <p class="overline">03</p>
+    <h2>Khoảng cách</h2>
+    <p class="desc">Lưới 4px. Thanh nhạt màu là bậc lẻ (2/6/10/14), chỉ dùng bên trong component nhỏ.</p>
+    <div id="spaceScale" class="panel subtle"></div>
+  </section>
+
+  <!-- RADIUS -->
+  <section id="radius">
+    <p class="overline">04</p>
+    <h2>Bo góc</h2>
+    <p class="desc">Bo góc tỉ lệ với kích thước. Mọi nút dùng 12px, card 16px, modal 24px.</p>
+    <div class="grid radius">
+      <div style="border-radius:var(--r-xs)">xs · 6<br>code</div>
+      <div style="border-radius:var(--r-sm)">sm · 8<br>nút nhỏ</div>
+      <div style="border-radius:var(--r-md)">md · 12<br>nút, input</div>
+      <div style="border-radius:var(--r-lg)">lg · 16<br>card</div>
+      <div style="border-radius:var(--r-xl)">xl · 24<br>modal</div>
+      <div style="border-radius:var(--r-full)">full<br>pill</div>
+    </div>
+  </section>
+
+  <!-- SHADOW -->
+  <section id="shadow">
+    <p class="overline">05</p>
+    <h2>Đổ bóng</h2>
+    <p class="desc">Bóng màu slate-900 thay cho đen thuần. <code>brand</code> chỉ dành cho một CTA chính mỗi màn hình. Bấm Tab để thấy <code>focus</code>.</p>
+    <div class="grid shadow">
+      <div style="box-shadow:var(--shadow-sm)">sm<br>card nghỉ</div>
+      <div style="box-shadow:var(--shadow-md)">md<br>hover, dropdown</div>
+      <div style="box-shadow:var(--shadow-lg)">lg<br>modal</div>
+      <div style="box-shadow:var(--shadow-brand); border-color: var(--brand-200)">brand<br>CTA chính</div>
+      <div style="box-shadow:var(--shadow-focus)">focus<br>2px + 2px offset</div>
+    </div>
+  </section>
+
+  <!-- MOTION -->
+  <section id="motion">
+    <p class="overline">06</p>
+    <h2>Chuyển động</h2>
+    <p class="desc">Ba mức thời gian, hai đường cong. Bật "Giảm chuyển động" ở thanh trên để thấy chế độ <code>prefers-reduced-motion</code>.</p>
+    <div class="row" style="margin-bottom:16px"><button class="btn btn-secondary btn-sm" id="playMotion">Chạy</button></div>
+    <div class="grid motion" id="motionGrid">
+      <div class="panel"><div class="t-label">fast · 150ms</div><div class="t-caption">màu, opacity khi hover</div><div class="track"><span style="transition-duration:var(--dur-fast);transition-timing-function:var(--ease-standard)"></span></div></div>
+      <div class="panel"><div class="t-label">base · 200ms</div><div class="t-caption">dropdown, popover</div><div class="track"><span style="transition-duration:var(--dur-base);transition-timing-function:var(--ease-standard)"></span></div></div>
+      <div class="panel"><div class="t-label">slow · 300ms · decelerate</div><div class="t-caption">modal xuất hiện</div><div class="track"><span style="transition-duration:var(--dur-slow);transition-timing-function:var(--ease-decelerate)"></span></div></div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section id="components">
+    <p class="overline">07</p>
+    <h2>Thành phần</h2>
+    <p class="desc">Năm thành phần nền thay cho 48 thẻ <code>&lt;button&gt;</code> viết tay. Bấm Tab qua các nút để kiểm tra vòng focus.</p>
+
+    <h3>Button</h3>
+    <div class="panel">
+      <div class="row">
+        <button class="btn btn-primary cta btn-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Đặt gói Testing</button>
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-danger">Huỷ đơn</button>
+        <span class="state-label">sm · md · lg</span>
+        <button class="btn btn-primary btn-sm">Nhỏ 36</button>
+        <button class="btn btn-primary">Vừa 44</button>
+        <button class="btn btn-primary btn-lg">Lớn 52</button>
+        <span class="state-label">loading · disabled</span>
+        <button class="btn btn-primary" aria-busy="true"><span class="spin" aria-hidden="true"></span>Đang xử lý</button>
+        <button class="btn btn-primary" disabled>Disabled</button>
+        <button class="btn btn-secondary" disabled>Disabled</button>
+      </div>
+    </div>
+
+    <h3>Input</h3>
+    <div class="grid forms panel">
+      <div class="field"><label for="f1">Email</label><input id="f1" class="input" type="email" placeholder="dev@studio.com"><span class="hint">Chúng tôi gửi link tham gia test qua email này.</span></div>
+      <div class="field"><label for="f2">Package name</label><input id="f2" class="input invalid" value="com.example" aria-invalid="true" aria-describedby="f2e"><span class="err" id="f2e">Package name cần ít nhất 2 dấu chấm, ví dụ com.studio.app</span></div>
+      <div class="field"><label for="f3">Nền tảng</label><select id="f3" class="input"><option>Android: $50</option><option>iOS: $70</option><option>Cả hai: $100</option></select></div>
+    </div>
+
+    <h3>Badge và Alert</h3>
+    <div class="panel">
+      <div class="row">
+        <span class="badge b-info"><span class="dot"></span>Đang test · ngày 9/14</span>
+        <span class="badge b-success"><span class="dot"></span>Đã duyệt production</span>
+        <span class="badge b-warning"><span class="dot"></span>Chờ thanh toán</span>
+        <span class="badge b-danger"><span class="dot"></span>Bị từ chối</span>
+        <span class="badge b-neutral">Bản nháp</span>
+      </div>
+      <div class="grid" style="margin-top:16px">
+        <div class="alert b-success"><div><b>Hoàn tiền nếu không được duyệt.</b>Áp dụng khi app bị từ chối vì lý do thiếu tester.</div></div>
+        <div class="alert b-warning"><div><b>Còn 2 ngày để đủ 14 ngày liên tục.</b>Đừng gỡ bản closed test khỏi Play Console.</div></div>
+      </div>
+    </div>
+
+    <h3>Card + mẫu bằng chứng (timeline 14 ngày)</h3>
+    <p class="t-caption" style="margin:-4px 0 12px">Tên app, tính năng gói và lời nhận xét dưới đây là nội dung mẫu để minh hoạ bố cục, không phải dữ liệu thật.</p>
+    <div class="grid cards">
+      <div class="card interactive">
+        <span class="badge b-info">Phổ biến nhất</span>
+        <h4>Closed Testing Android</h4>
+        <p>12+ tester thật, chạy liên tục 14 ngày theo yêu cầu Google Play.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>15 tester dự phòng</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Báo cáo ngày 7 và ngày 14</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Hỗ trợ trả lời câu hỏi production</li>
+        </ul>
+        <div class="row" style="justify-content:space-between"><span class="price">$50 <small>/ app</small></span><button class="btn btn-primary">Chọn gói</button></div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><span class="t-label">com.studio.habit</span><span class="badge b-info"><span class="dot"></span>Ngày 9/14</span></div>
+        <div class="timeline" role="img" aria-label="Đã hoàn thành 8 trên 14 ngày, hôm nay là ngày 9">
+          <i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="today"></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="tl-meta"><span>14 tester đang hoạt động</span><span>Dự kiến xong 13/12</span></div>
+        <p style="margin-top:16px">Bằng chứng nên trông như thế này: trạng thái thật của một đơn hàng, thay vì 7 huy hiệu "uy tín".</p>
+      </div>
+      <div class="card">
+        <div class="stars" aria-label="5 trên 5 sao">★★★★★</div>
+        <p style="margin-top:12px;color:var(--text-primary);font-size:15px">"Lần đầu nộp production là được duyệt. Có cả mẫu trả lời câu hỏi của Google."</p>
+        <p class="t-caption" style="margin-top:12px">Minh, indie dev · Habit Tracker</p>
+      </div>
+    </div>
+
+    <h3>Modal</h3>
+    <div class="row"><button class="btn btn-secondary" id="openModal">Mở modal</button><span class="t-caption">Esc để đóng, focus bị giữ trong modal và quay về nút này khi đóng.</span></div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section id="compare">
+    <p class="overline">08</p>
+    <h2>Trước / sau: hero trang chủ</h2>
+    <p class="desc">Bên trái dựng lại đúng cấu trúc hero hiện tại (rút gọn). Bên phải là cùng nội dung theo hệ token mới: bớt huy hiệu, một màu xanh, một CTA nổi, bằng chứng thay cho pill.</p>
+    <div class="grid compare">
+      <div class="panel old">
+        <h4>Hiện tại</h4>
+        <div class="old-hero">
+          <span class="old-pill" style="background:#EFF6FF;border-color:#BFDBFE;color:#0071E3">● THANH TOÁN 2 ĐỢT: 50% KHI HOÀN THÀNH 12 TESTERS (14 NGÀY) &amp; 50% KHI APP LIVE!</span>
+          <div class="old-h">Đưa App Của Bạn<br><span>Lên Top Store</span></div>
+          <p style="font-size:13px;color:#1E293B;margin:0 0 10px">Giải pháp kiểm thử toàn diện &amp; đưa app lên App Store/Google Play. Thanh toán 50% sau khi cài 12 testers đếm 14 ngày &amp; 50% khi app live!</p>
+          <div>
+            <span class="old-pill" style="background:#F8FAFC;border-color:#CBD5E1;color:#0F172A">Thanh toán 50% cho 14 ngày kiểm thử + 50% khi app live</span>
+            <span class="old-pill" style="background:#ECFDF5;border-color:#6EE7B7;color:#064E3B">Hoàn tiền 100% nếu tester của chúng tôi không test đủ</span>
+            <span class="old-pill" style="background:#FFFBEB;border-color:#FCD34D;color:#78350F">KHÔNG nhận app lừa đảo / cờ bạc</span>
+          </div>
+          <div style="margin:12px 0">
+            <span class="old-btn" style="background:#0071E3;color:#fff;box-shadow:0 4px 14px rgba(0,113,227,.3)">Bắt Đầu Đăng Tải Ngay</span>
+            <span class="old-btn" style="background:#F1F5F9;border:1px solid #CBD5E1;color:#0F172A">Kiểm Thử App Ngay</span>
+          </div>
+          <div>
+            <span class="old-pill" style="background:#F8FAFC;border-color:#E2E8F0;color:#334155">Bảo mật 100% tài khoản Dev</span>
+            <span class="old-pill" style="background:#F8FAFC;border-color:#E2E8F0;color:#334155">Xử lý trong 24h</span>
+            <span class="old-pill" style="background:#F8FAFC;border-color:#E2E8F0;color:#334155">50+ Quốc gia</span>
+          </div>
+          <p style="font-size:11px;color:#94A3B8;margin-top:12px">Chữ thật từ dictionaries.ts (vi). 7 pill, thông tin "50/50" lặp 3 lần, badge viết HOA cả câu, tiêu đề Title Case, chữ ghi chú này 11px slate-400 (2.56:1) giống footer hiện tại.</p>
+        </div>
+      </div>
+      <div class="panel new-hero">
+        <h4>Đề xuất</h4>
+        <span class="badge b-success"><span class="dot"></span>Hoàn tiền 100% nếu tester không test đủ</span>
+        <h5>Đưa app của bạn<br>lên top Store.</h5>
+        <p>Kiểm thử và đưa app lên App Store / Google Play. Trả 50% khi 12 tester chạy đủ 14 ngày, 50% còn lại khi app live.</p>
+        <div class="row">
+          <button class="btn btn-primary cta btn-lg">Bắt đầu đăng tải</button>
+          <button class="btn btn-ghost btn-lg">Kiểm thử app</button>
+        </div>
+        <div class="card" style="margin-top:24px;padding:16px">
+          <div class="row" style="justify-content:space-between"><span class="t-label">200+ app đã được duyệt · 50+ quốc gia</span><span class="stars" aria-hidden="true">★★★★★</span></div>
+          <div class="timeline" aria-hidden="true" style="margin-bottom:0"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>TE2SR Design System v1 · nguồn: design/design-tokens.json · quy tắc: DESIGN.md · trang này không tải tài nguyên ngoài.</footer>
+</main>
+
+<div class="backdrop" id="backdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="modal">
+    <h2 id="mTitle">Xác nhận đặt gói</h2>
+    <p style="color:var(--text-secondary);font-size:15px;margin:8px 0 20px">Closed Testing Android · $50. Bạn thanh toán 50% bây giờ, phần còn lại sau khi app được duyệt.</p>
+    <div class="field" style="margin-bottom:20px"><label for="m1">Link tham gia test</label><input id="m1" class="input" placeholder="https://play.google.com/apps/testing/..."></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn btn-ghost" id="closeModal">Huỷ</button><button class="btn btn-primary">Tiếp tục</button></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const css = (v, el = document.body) => getComputedStyle(el).getPropertyValue(v).trim();
+
+  // contrast
+  const toRGB = (c) => { const d = document.createElement('div'); d.style.color = c; document.body.appendChild(d); const m = getComputedStyle(d).color.match(/[\d.]+/g).map(Number); d.remove(); return m.slice(0, 3); };
+  const lum = ([r, g, b]) => [r, g, b].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a, b) => { const [x, y] = [lum(toRGB(a)), lum(toRGB(b))].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const tag = (r, need = 4.5) => { const cls = r >= need ? 'pass' : r >= 3 ? 'large' : 'fail'; const lbl = r >= need ? (need === 3 ? '≥3' : 'AA') : r >= 3 ? 'AA lớn' : 'FAIL'; return `<span class="cr ${cls}">${r.toFixed(2)} ${lbl}</span>`; };
+
+  // ramps
+  const ramp = (id, prefix, keys, anchor) => {
+    $(id).innerHTML = keys.map(k => {
+      const v = css(`--${prefix}-${k}`, document.documentElement);
+      const onWhite = ratio(v, '#FFFFFF'); const fg = onWhite >= 4.5 ? '#fff' : '#0F172A';
+      return `<div class="${k === anchor ? 'anchor' : ''}" style="background:${v};color:${fg}"><b>${k}</b>${v}<span>${onWhite.toFixed(2)}</span></div>`;
+    }).join('');
+  };
+
+  const textPairs = [
+    ['text-primary', 'bg-canvas'], ['text-secondary', 'bg-canvas'], ['text-tertiary', 'bg-canvas'], ['text-tertiary', 'bg-muted'],
+    ['text-disabled', 'bg-canvas'], ['text-link', 'bg-canvas'], ['text-on-brand-soft', 'bg-brand-soft'],
+    ['success-fg', 'success-bg'], ['warning-fg', 'warning-bg'], ['danger-fg', 'danger-bg'], ['info-fg', 'info-bg'],
+  ];
+  const uiPairs = [
+    ['border-input', 'bg-canvas', 3], ['border-subtle', 'bg-canvas', 3], ['focus-ring', 'bg-canvas', 3], ['star', 'bg-canvas', 3],
+    ['action-primary-fg', 'action-primary-bg', 4.5], ['action-primary-fg', 'action-primary-bg-hover', 4.5], ['action-secondary-fg', 'action-secondary-bg', 4.5],
+  ];
+  const renderSem = () => {
+    $('#sem-text').innerHTML = textPairs.map(([f, b]) => {
+      const fv = css(`--${f}`), bv = css(`--${b}`);
+      return `<div class="chip"><div class="sw" style="background:${bv};color:${fv}">Aa</div><div><b>${f}</b><span>trên ${b}</span>${tag(ratio(fv, bv))}</div></div>`;
+    }).join('');
+    $('#sem-ui').innerHTML = uiPairs.map(([f, b, need]) => {
+      const fv = css(`--${f}`), bv = css(`--${b}`);
+      const sw = f.startsWith('border') || f === 'focus-ring' ? `<div class="sw" style="background:${bv};border:3px solid ${fv}"></div>` : `<div class="sw" style="background:${bv};color:${fv}">${f === 'star' ? '★' : 'Aa'}</div>`;
+      const note = f === 'border-subtle' ? '<span> · trang trí, không cần 3:1</span>' : '';
+      return `<div class="chip">${sw}<div><b>${f}</b><span>trên ${b}</span>${tag(ratio(fv, bv), need)}${note}</div></div>`;
+    }).join('');
+  };
+
+  // type scale
+  const scale = [
+    ['display-xl', '72 / 1.15 / 800', 'Montserrat', 'Lên Google Play'],
+    ['display', '56 / 1.15 / 800', 'Montserrat', 'Closed Testing 14 ngày'],
+    ['h1', '40 / 1.2 / 800', 'Montserrat', 'Đơn hàng của tôi'],
+    ['h2', '32 / 1.25 / 700', 'Montserrat', 'Dịch vụ cốt lõi'],
+    ['h3', '22 / 1.35 / 700', 'Inter', 'Đưa app iOS lên App Store'],
+    ['h4', '18 / 1.4 / 600', 'Inter', 'Câu hỏi thường gặp'],
+    ['lead', '18 / 1.6 / 400', 'Inter', '12+ tester thật chạy app của bạn 14 ngày liên tục, đúng yêu cầu của Google Play.'],
+    ['body', '16 / 1.6 / 400', 'Inter', 'Từ tháng 11/2023, tài khoản cá nhân phải có ít nhất 12 tester tham gia liên tục 14 ngày trước khi xin quyền production.'],
+    ['body-sm', '14 / 1.5 / 400', 'Inter', 'Chúng tôi gửi báo cáo vào ngày 7 và ngày 14, kèm ảnh chụp Play Console.'],
+    ['label', '14 / 1.4 / 600', 'Inter', 'Đặt gói Testing'],
+    ['caption', '12 / 1.45 / 500', 'Inter', 'Cập nhật 2 giờ trước · Sàn cỡ chữ'],
+    ['overline', '12 / 1.4 / 600 / +0.08em', 'Inter', 'Dịch vụ'],
+  ];
+  $('#typeScale').innerHTML = scale.map(([n, m, f, s]) => `<div class="type-row"><div class="meta"><b>${n}</b><br>${m}<br>${f}</div><div class="t-${n}">${s}</div></div>`).join('');
+  const checkFonts = () => {
+    const has = (f) => document.fonts && document.fonts.check(`16px "${f}"`);
+    const probe = (fam) => { const c = document.createElement('canvas').getContext('2d'); c.font = `72px monospace`; const a = c.measureText('mmmwwwlli').width; c.font = `72px "${fam}", monospace`; return c.measureText('mmmwwwlli').width !== a; };
+    const i = probe('Inter'), m = probe('Montserrat');
+    $('#fontNote').textContent = `Font trên máy này: Inter ${i ? 'có' : 'không có (đang dùng font hệ thống)'} · Montserrat ${m ? 'có' : 'không có (đang dùng font hệ thống)'}. Trang không tải font từ mạng; site thật nạp qua next/font.`;
+  };
+
+  // spacing
+  const sp = [['0.5', 2, 1], ['1', 4], ['1.5', 6, 1], ['2', 8], ['2.5', 10, 1], ['3', 12], ['3.5', 14, 1], ['4', 16], ['5', 20], ['6', 24], ['8', 32], ['10', 40], ['12', 48], ['16', 64], ['20', 80], ['24', 96]];
+  $('#spaceScale').innerHTML = sp.map(([k, px, odd]) => `<div class="space-row ${odd ? 'odd' : ''}"><span class="lbl">${k} · ${px}px</span><i style="width:${px * 3}px"></i></div>`).join('');
+
+  // motion
+  $('#playMotion').addEventListener('click', () => {
+    const g = $('#motionGrid'); g.querySelectorAll('.track').forEach(t => t.style.setProperty('--w', t.clientWidth + 'px'));
+    g.classList.toggle('run');
+  });
+
+  // theme + reduced motion toggles
+  const themeBtn = $('#themeBtn');
+  themeBtn.addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme !== 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    themeBtn.textContent = dark ? 'Light' : 'Dark'; themeBtn.setAttribute('aria-pressed', String(dark));
+    requestAnimationFrame(renderSem);
+  });
+  const motionBtn = $('#motionBtn');
+  motionBtn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('force-reduced');
+    motionBtn.setAttribute('aria-pressed', String(on)); motionBtn.textContent = on ? 'Chuyển động: tắt' : 'Giảm chuyển động';
+  });
+
+  // modal with focus trap + return focus
+  const bd = $('#backdrop'), modal = $('#modal'); let opener = null;
+  const focusables = () => [...modal.querySelectorAll('button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])')].filter(e => !e.disabled);
+  const open = (e) => { opener = e.currentTarget; bd.classList.add('open'); document.body.style.overflow = 'hidden'; focusables()[0]?.focus(); };
+  const close = () => { bd.classList.remove('open'); document.body.style.overflow = ''; opener?.focus(); };
+  $('#openModal').addEventListener('click', open);
+  $('#closeModal').addEventListener('click', close);
+  bd.addEventListener('click', (e) => { if (e.target === bd) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!bd.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    if (e.key === 'Tab') { const f = focusables(), first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+  });
+
+  ramp('#ramp-brand', 'brand', ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'], '600');
+  ramp('#ramp-neutral', 'n', ['50', '100', '200', '300', '400', '450', '500', '600', '800', '900'], '450');
+  renderSem(); checkFonts();
+})();
+</script>
+</body>
+</html>

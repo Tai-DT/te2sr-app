@@ -1,25 +1,26 @@
-// Bản xem thử để soi hình học trước khi xuất bộ asset.
+// Bản xem thử để soi hình học 3B (App Aperture) trước khi xuất bộ asset.
 const fs = require('fs');
 const L = require('./lockups');
 
-const st = L.stacked({ id: 'a' });
-const inl = L.inline({ id: 'b' });
-const mono = L.monogram({ paint: '#1E6BEB' });
-const dark = L.stacked({ id: 'c', onDark: true });
-const small = L.stacked({ id: 'd' });
+const st = L.stacked({});
+const inl = L.inline({});
+const sym = L.symbol({ size: 120 });
+const dark = L.stacked({ onDark: true });
+const symDark = L.symbol({ onDark: true, size: 120 });
 
 const P = 40;
 const W = Math.max(st.w, inl.w) + P * 2;
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="700" viewBox="0 0 ${W} 700">
-<defs>${st.defs}${inl.defs}${mono.defs}${dark.defs}${small.defs}</defs>
-<rect width="${W}" height="700" fill="#fff"/>
-<g transform="translate(${P} 30)">${st.svg}</g>
-<rect x="0" y="230" width="${W}" height="180" fill="#0B1224"/>
-<g transform="translate(${P} 255) scale(0.72)">${dark.svg}</g>
-<g transform="translate(${P} 435) scale(0.55)">${inl.svg}</g>
-<g transform="translate(${P + 360} 425) scale(0.75)">${mono.svg}</g>
-<g transform="translate(${P} 560) scale(0.24)">${small.svg}</g>
-<g transform="translate(${P + 190} 570) scale(0.15)">${small.svg}</g>
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="760" viewBox="0 0 ${W} 760">
+<defs>${st.defs}${inl.defs}${sym.defs}${dark.defs}${symDark.defs}</defs>
+<rect width="${W}" height="760" fill="#FFFFFF"/>
+<g transform="translate(${P} 24) scale(0.75)">${st.svg}</g>
+<g transform="translate(${P + 320} 40)">${sym.svg}</g>
+<rect x="0" y="270" width="${W}" height="240" fill="#0E1636"/>
+<g transform="translate(${P} 295) scale(0.7)">${dark.svg}</g>
+<g transform="translate(${P + 320} 325)">${symDark.svg}</g>
+<g transform="translate(${P} 540) scale(0.8)">${inl.svg}</g>
+<g transform="translate(${P} 660) scale(0.32)">${inl.svg}</g>
+<g transform="translate(${P + 160} 668) scale(0.22)">${inl.svg}</g>
 </svg>`;
 fs.writeFileSync(process.argv[2] || '/tmp/preview.svg', svg);
 console.log('ok', Math.round(W));

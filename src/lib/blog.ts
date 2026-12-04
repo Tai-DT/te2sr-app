@@ -3,20 +3,107 @@
 //
 //  Bài viết để dạng file markdown thay vì lưu trong database vì site này
 //  xuất tĩnh hoàn toàn: nội dung phải có sẵn lúc build thì Google mới đọc
-//  được ngay trong HTML. Nếu tải bài từ database bằng JavaScript sau khi
-//  trang mở thì công cụ tìm kiếm nhìn vào chỉ thấy trang trống — mất đúng
-//  cái lợi ích SEO mà blog sinh ra để phục vụ.
-//
-//  Cách đăng bài: thêm một file .md vào content/blog/ trên github.com,
-//  bấm Commit, khoảng 2 phút sau bài lên web (xem .github/workflows/deploy.yml).
+//  được ngay trong HTML.
 // ══════════════════════════════════════════════════════════════
 
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
-import { marked } from 'marked';
+import { Marked, type Tokens } from 'marked';
 
 const BLOG_DIR = path.join(process.cwd(), 'content', 'blog');
+const PUBLIC_DIR = path.join(process.cwd(), 'public');
+const dimCache = new Map<string, { width: number; height: number } | null>();
+
+function escAttr(s: string): string {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function isSafeHref(href: string): boolean {
+  if (!href) return false;
+  if (href.startsWith('/') || href.startsWith('#')) return true;
+  try {
+    const u = new URL(href);
+    return u.protocol === 'http:' || u.protocol === 'https:' || u.protocol === 'mailto:';
+  } catch {
+    return false;
+  }
+}
+
+/** Đọc kích thước pixel của ảnh PNG/JPEG cục bộ lúc build để tránh CLS. */
+function readImageDimensions(srcPath: string): { width: number; height: number } | null {
+  if (!srcPath.startsWith('/')) return null;
+  if (dimCache.has(srcPath)) return dimCache.get(srcPath) ?? null;
+
+  const abs = path.join(PUBLIC_DIR, srcPath.replace(/^\/+/, ''));
+  if (!abs.startsWith(PUBLIC_DIR) || !fs.existsSync(abs)) {
+    dimCache.set(srcPath, null);
+    return null;
+  }
+
+  try {
+    const buf = fs.readFileSync(abs);
+    // PNG: signature + IHDR
+    if (buf.length >= 24 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
+      const dims = { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+      dimCache.set(srcPath, dims);
+      return dims;
+    }
+    // JPEG: scan SOF0..SOF3, SOF5..SOF7, SOF9..SOF11, SOF13..SOF15
+    if (buf.length >= 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+      let i = 2;
+      while (i + 9 < buf.length) {
+        if (buf[i] !== 0xff) {
+          i++;
+          continue;
+        }
+        const marker = buf[i + 1];
+        if (marker === 0xd8 || marker === 0xd9 || (marker >= 0xd0 && marker <= 0xd7)) {
+          i += 2;
+          continue;
+        }
+        if ((marker >= 0xc0 && marker <= 0xc3) || (marker >= 0xc5 && marker <= 0xc7) || (marker >= 0xc9 && marker <= 0xcb) || (marker >= 0xcd && marker <= 0xcf)) {
+          const height = buf.readUInt16BE(i + 5);
+          const width = buf.readUInt16BE(i + 7);
+          const dims = { width, height };
+          dimCache.set(srcPath, dims);
+          return dims;
+        }
+        const segLen = buf.readUInt16BE(i + 2);
+        if (segLen < 2) break;
+        i += 2 + segLen;
+      }
+    }
+  } catch {
+    /* ignore unreadable image */
+  }
+
+  dimCache.set(srcPath, null);
+  return null;
+}
+
+const blogMarked = new Marked().use({
+  renderer: {
+    image({ href, title, text }: Tokens.Image) {
+      const safeSrc = isSafeHref(href) ? href : '';
+      if (!safeSrc) return escAttr(text || '');
+      const dims = readImageDimensions(safeSrc);
+      const dimAttrs = dims ? ` width="${dims.width}" height="${dims.height}"` : '';
+      const titleAttr = title ? ` title="${escAttr(title)}"` : '';
+      return `<img src="${escAttr(safeSrc)}" alt="${escAttr(text || '')}"${titleAttr}${dimAttrs} loading="lazy" decoding="async" />`;
+    },
+    link(token: Tokens.Link) {
+      if (!isSafeHref(token.href)) {
+        return escAttr(token.text || '');
+      }
+      return false;
+    },
+  },
+});
 
 export interface PostMeta {
   slug: string;
@@ -32,12 +119,6 @@ export interface PostMeta {
   tags: string[];
   /** Số phút đọc ước tính. */
   readingMinutes: number;
-  /**
-   * Ngôn ngữ bài viết. Blog phục vụ hai tệp khác nhau: bài tiếng Việt ăn tìm
-   * kiếm Google tại Việt Nam, bài tiếng Anh là nơi khách quốc tế từ Facebook
-   * và cộng đồng lập trình viên đáp xuống. Trộn chung một danh sách thì cả hai
-   * tệp đều thấy nửa số bài không đọc được, nên trang danh sách tách hai khối.
-   */
   lang: 'vi' | 'en';
 }
 
@@ -59,8 +140,6 @@ function readPostFile(slug: string): Post | null {
   const raw = fs.readFileSync(file, 'utf8');
   const { data, content } = matter(raw);
 
-  // Thiếu tiêu đề hoặc ngày thì bỏ qua bài đó thay vì dựng ra một trang hỏng.
-  // Bài viết bị lỗi định dạng sẽ không xuất hiện, và build vẫn chạy tiếp.
   if (!data.title || !data.date) {
     console.warn(`[blog] bỏ qua "${slug}": thiếu title hoặc date trong phần đầu file`);
     return null;
@@ -76,7 +155,7 @@ function readPostFile(slug: string): Post | null {
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     lang: data.lang === 'en' ? 'en' : 'vi',
     readingMinutes: estimateReadingMinutes(content),
-    html: marked.parse(content, { async: false }) as string,
+    html: blogMarked.parse(content, { async: false }) as string,
   };
 }
 

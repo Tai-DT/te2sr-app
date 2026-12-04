@@ -3,16 +3,17 @@ import PublishingPageClient from './PublishingPageClient';
 import { JsonLd } from '@/components/JsonLd';
 import { organizationSchema, faqSchema, publishingServiceSchema, createBreadcrumbSchema } from '@/lib/structured-data';
 
+const TITLE = 'Dịch Vụ Đăng Tải App Store iOS & Combo 2 Store';
+const DESC =
+  'Đưa ứng dụng lên App Store (từ 790.000đ) và Combo Google Play + App Store (từ 2.290.000đ). Cấu hình chứng chỉ, ảnh chụp màn hình, privacy labels và xử lý reject.';
+
 export const metadata: Metadata = {
-  title: 'Dịch vụ đăng tải app lên App Store và Google Play trọn gói',
-  description:
-    'Dịch vụ đưa app lên App Store và Google Play trọn gói: chuẩn bị hồ sơ chứng chỉ, tối ưu metadata ASO, Data Safety và xử lý kháng nghị xét duyệt cho tới khi app lên Store. Chi phí rõ ràng, thanh toán 2 đợt.',
+  title: TITLE,
+  description: DESC,
   keywords: [
-    'đăng app lên google play',
     'đăng app lên app store',
+    'đăng app lên google play',
     'dịch vụ publish app',
-    'dịch vụ đưa app lên app store',
-    'duyệt app store',
     'xử lý app bị từ chối',
     'app store review guidelines',
   ],
@@ -20,9 +21,18 @@ export const metadata: Metadata = {
     canonical: 'https://te2sr.com/services/publishing',
   },
   openGraph: {
-    title: 'Dịch vụ đăng tải app lên App Store và Google Play trọn gói — TE2SR',
-    description: 'Lo trọn hồ sơ duyệt cho tới khi app lên Store. Google Play $50, App Store $70, cả hai $100.',
+    type: 'website',
+    siteName: 'TE2SR',
+    title: `${TITLE} — TE2SR`,
+    description: DESC,
     url: 'https://te2sr.com/services/publishing',
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: TITLE }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${TITLE} — TE2SR`,
+    description: DESC,
+    images: ['/og.png'],
   },
 };
 

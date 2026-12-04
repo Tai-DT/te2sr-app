@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">TE2SR 3A — Kinetic Loop</title>
+  <path fill="#111111" d="M 216.69 160.11 A 97 97 0 1 1 97.89 41.31 A 15 15 0 0 1 105.66 70.28 A 67 67 0 1 0 187.72 152.34 A 15 15 0 0 1 216.69 160.11 Z"/>
+  <path fill="#111111" d="M 176 28 H 208 A 22 22 0 0 1 230 50 V 82 A 22 22 0 0 1 208 104 H 176 A 22 22 0 0 1 154 82 V 50 A 22 22 0 0 1 176 28 Z"/>
+</svg>

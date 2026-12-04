@@ -2,6 +2,10 @@
 //  Shared domain + environment types for the TE2SR Worker (D1)
 // ══════════════════════════════════════════════════════════════
 
+import type { Currency, PackageTier } from '../../src/lib/pricing';
+
+export type { Currency, PackageTier };
+
 /** Binding giới hạn tần suất của Cloudflare Workers. */
 export interface RateLimiter {
   limit(opts: { key: string }): Promise<{ success: boolean }>;
@@ -31,7 +35,7 @@ export interface Env {
 
 export type Role = 'client' | 'admin';
 export type Platform = 'iOS' | 'Android' | 'Both';
-export type ServiceType = 'Testing' | 'Publishing' | 'Promotion_5Star' | 'DesignAnalyzer' | 'WebTesting' | 'WebDesign' | 'AppDevelopment' | 'AppSEO' | 'WebSEO' | 'PageManagement';
+export type ServiceType = 'Testing' | 'Publishing' | 'Marketing' | 'Promotion_5Star' | 'DesignAnalyzer' | 'WebTesting' | 'WebDesign' | 'AppDevelopment' | 'AppSEO' | 'WebSEO' | 'PageManagement';
 export type OrderStatus = 'Pending' | 'In Progress' | 'Completed' | 'Rejected';
 
 export interface User {
@@ -51,6 +55,8 @@ export interface Order {
   clientEmail: string;
   platform: Platform;
   serviceType: ServiceType;
+  packageTier?: PackageTier | null;
+  currency: Currency;
   status: OrderStatus;
   targetCountries: string[];
   testingUrl: string | null;

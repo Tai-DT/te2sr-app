@@ -1,0 +1,271 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "TE2SR design tokens v2 (App Aperture 3B aligned). Three layers: primitive -> semantic -> component.",
+  "primitive": {
+    "color": {
+      "brand": {
+        "$description": "Derived from the 3B App Aperture logo blue #1E6BEB (BRAND.md). 600 is the primary anchor; violet/cyan removed.",
+        "50":  { "$type": "color", "$value": "#EEF4FE" },
+        "100": { "$type": "color", "$value": "#DCE8FD" },
+        "200": { "$type": "color", "$value": "#B9D1FB" },
+        "300": { "$type": "color", "$value": "#8AB2F7" },
+        "400": { "$type": "color", "$value": "#5A92F3" },
+        "500": { "$type": "color", "$value": "#3B7FF0" },
+        "600": { "$type": "color", "$value": "#1E6BEB", "$extensions": { "contrast": { "on": "#FFFFFF", "ratio": 4.82 } } },
+        "700": { "$type": "color", "$value": "#1557C7", "$extensions": { "contrast": { "on": "#FFFFFF", "ratio": 6.52 } } },
+        "800": { "$type": "color", "$value": "#1446A0", "$extensions": { "contrast": { "on": "#FFFFFF", "ratio": 8.70 } } },
+        "900": { "$type": "color", "$value": "#0F3478" }
+      },
+      "navy": {
+        "900": { "$type": "color", "$value": "#0A1F4E", "$description": "3B App Aperture primary frame & wordmark" },
+        "950": { "$type": "color", "$value": "#0E1636", "$description": "Inverse dark surfaces & footer" }
+      },
+      "aperture": {
+        "$description": "Brand accent variants for SVG marks and studio illustrations (violet/cyan retired in 3B).",
+        "highlight": { "$type": "color", "$value": "#5A92F3" },
+        "electric":  { "$type": "color", "$value": "#1E6BEB" }
+      },
+      "neutral": {
+        "$description": "Tailwind slate, kept verbatim: 474 existing class usages map 1:1.",
+        "0":   { "$type": "color", "$value": "#FFFFFF" },
+        "50":  { "$type": "color", "$value": "#F8FAFC" },
+        "100": { "$type": "color", "$value": "#F1F5F9" },
+        "200": { "$type": "color", "$value": "#E2E8F0" },
+        "300": { "$type": "color", "$value": "#CBD5E1" },
+        "400": { "$type": "color", "$value": "#94A3B8" },
+        "450": { "$type": "color", "$value": "#7C8AA0", "$description": "Added: lightest gray that reaches 3:1 on white, for input borders." },
+        "500": { "$type": "color", "$value": "#64748B" },
+        "600": { "$type": "color", "$value": "#475569" },
+        "700": { "$type": "color", "$value": "#334155" },
+        "800": { "$type": "color", "$value": "#1E293B" },
+        "900": { "$type": "color", "$value": "#0F172A" },
+        "950": { "$type": "color", "$value": "#0B1222" }
+      },
+      "green": { "50": { "$type": "color", "$value": "#ECFDF5" }, "200": { "$type": "color", "$value": "#A7F3D0" }, "600": { "$type": "color", "$value": "#059669" }, "700": { "$type": "color", "$value": "#047857" } },
+      "amber": { "50": { "$type": "color", "$value": "#FFFBEB" }, "200": { "$type": "color", "$value": "#FDE68A" }, "600": { "$type": "color", "$value": "#D97706" }, "700": { "$type": "color", "$value": "#B45309" }, "900": { "$type": "color", "$value": "#78350F" } },
+      "red":   { "50": { "$type": "color", "$value": "#FEF2F2" }, "200": { "$type": "color", "$value": "#FECACA" }, "600": { "$type": "color", "$value": "#DC2626" }, "700": { "$type": "color", "$value": "#B91C1C" } }
+    },
+    "font": {
+      "family": {
+        "display": { "$type": "fontFamily", "$value": ["Montserrat", "system-ui", "-apple-system", "sans-serif"] },
+        "sans":    { "$type": "fontFamily", "$value": ["Inter", "system-ui", "-apple-system", "Segoe UI", "sans-serif"] },
+        "mono":    { "$type": "fontFamily", "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"] }
+      },
+      "weight": {
+        "regular":   { "$type": "fontWeight", "$value": 400 },
+        "medium":    { "$type": "fontWeight", "$value": 500 },
+        "semibold":  { "$type": "fontWeight", "$value": 600 },
+        "bold":      { "$type": "fontWeight", "$value": 700 },
+        "extrabold": { "$type": "fontWeight", "$value": 800, "$description": "Display headings only (Montserrat)." }
+      }
+    },
+    "space": {
+      "$description": "4px grid. 2/6/10/14 exist for tight component internals only (icon gaps, chip padding).",
+      "0":  { "$type": "dimension", "$value": "0px" },
+      "0.5":{ "$type": "dimension", "$value": "2px" },
+      "1":  { "$type": "dimension", "$value": "4px" },
+      "1.5":{ "$type": "dimension", "$value": "6px" },
+      "2":  { "$type": "dimension", "$value": "8px" },
+      "3":  { "$type": "dimension", "$value": "12px" },
+      "4":  { "$type": "dimension", "$value": "16px" },
+      "5":  { "$type": "dimension", "$value": "20px" },
+      "6":  { "$type": "dimension", "$value": "24px" },
+      "8":  { "$type": "dimension", "$value": "32px" },
+      "10": { "$type": "dimension", "$value": "40px" },
+      "12": { "$type": "dimension", "$value": "48px" },
+      "16": { "$type": "dimension", "$value": "64px" },
+      "20": { "$type": "dimension", "$value": "80px" },
+      "24": { "$type": "dimension", "$value": "96px" }
+    }
+  },
+  "semantic": {
+    "color": {
+      "light": {
+        "bg": {
+          "canvas":  { "$type": "color", "$value": "{primitive.color.neutral.0}" },
+          "subtle":  { "$type": "color", "$value": "{primitive.color.neutral.50}" },
+          "muted":   { "$type": "color", "$value": "{primitive.color.neutral.100}" },
+          "inverse": { "$type": "color", "$value": "{primitive.color.navy.950}" },
+          "brand-soft": { "$type": "color", "$value": "{primitive.color.brand.50}" }
+        },
+        "text": {
+          "primary":   { "$type": "color", "$value": "{primitive.color.neutral.900}", "$extensions": { "contrast": { "on": "canvas", "ratio": 17.85 } } },
+          "secondary": { "$type": "color", "$value": "{primitive.color.neutral.600}", "$extensions": { "contrast": { "on": "canvas", "ratio": 7.58 } } },
+          "tertiary":  { "$type": "color", "$value": "{primitive.color.neutral.500}", "$description": "Lowest-contrast text allowed. Only on canvas/subtle (4.55–4.76). Not on muted.", "$extensions": { "contrast": { "on": "canvas", "ratio": 4.76 } } },
+          "disabled":  { "$type": "color", "$value": "{primitive.color.neutral.400}", "$description": "Disabled controls and decorative icons only. 2.56:1, never for readable text." },
+          "inverse":   { "$type": "color", "$value": "{primitive.color.neutral.0}" },
+          "link":      { "$type": "color", "$value": "{primitive.color.brand.600}" },
+          "link-hover":{ "$type": "color", "$value": "{primitive.color.brand.700}" },
+          "on-brand-soft": { "$type": "color", "$value": "{primitive.color.brand.700}", "$extensions": { "contrast": { "on": "brand-soft", "ratio": 5.90 } } }
+        },
+        "border": {
+          "subtle":  { "$type": "color", "$value": "{primitive.color.neutral.200}", "$description": "Card edges, dividers. Decorative." },
+          "default": { "$type": "color", "$value": "{primitive.color.neutral.300}" },
+          "input":   { "$type": "color", "$value": "{primitive.color.neutral.450}", "$extensions": { "contrast": { "on": "canvas", "ratio": 3.50 } } },
+          "brand":   { "$type": "color", "$value": "{primitive.color.brand.600}" }
+        },
+        "action": {
+          "primary-bg":       { "$type": "color", "$value": "{primitive.color.brand.600}" },
+          "primary-bg-hover": { "$type": "color", "$value": "{primitive.color.brand.700}" },
+          "primary-bg-press": { "$type": "color", "$value": "{primitive.color.brand.800}" },
+          "primary-fg":       { "$type": "color", "$value": "{primitive.color.neutral.0}" },
+          "secondary-bg":       { "$type": "color", "$value": "{primitive.color.neutral.100}" },
+          "secondary-bg-hover": { "$type": "color", "$value": "{primitive.color.neutral.200}" },
+          "secondary-fg":       { "$type": "color", "$value": "{primitive.color.neutral.900}" },
+          "secondary-border":   { "$type": "color", "$value": "{primitive.color.neutral.300}" }
+        },
+        "focus": {
+          "ring": { "$type": "color", "$value": "{primitive.color.brand.600}" }
+        },
+        "status": {
+          "success": { "fg": { "$type": "color", "$value": "{primitive.color.green.700}" }, "bg": { "$type": "color", "$value": "{primitive.color.green.50}" }, "border": { "$type": "color", "$value": "{primitive.color.green.200}" } },
+          "warning": { "fg": { "$type": "color", "$value": "{primitive.color.amber.700}" }, "bg": { "$type": "color", "$value": "{primitive.color.amber.50}" }, "border": { "$type": "color", "$value": "{primitive.color.amber.200}" } },
+          "danger":  { "fg": { "$type": "color", "$value": "{primitive.color.red.700}" },   "bg": { "$type": "color", "$value": "{primitive.color.red.50}" },   "border": { "$type": "color", "$value": "{primitive.color.red.200}" } },
+          "info":    { "fg": { "$type": "color", "$value": "{primitive.color.brand.700}" }, "bg": { "$type": "color", "$value": "{primitive.color.brand.50}" }, "border": { "$type": "color", "$value": "{primitive.color.brand.200}" } }
+        },
+        "rating": { "star": { "$type": "color", "$value": "{primitive.color.amber.600}", "$description": "3.19:1, passes the 3:1 non-text rule. Replaces amber-500 (2.15:1)." } }
+      },
+      "dark": {
+        "$description": "PROPOSED, not shipped. The site is light-only today; these exist so a dark theme is a token swap, not a rewrite.",
+        "bg": {
+          "canvas":  { "$type": "color", "$value": "{primitive.color.neutral.950}" },
+          "subtle":  { "$type": "color", "$value": "#111A2E" },
+          "muted":   { "$type": "color", "$value": "#1A2540" },
+          "inverse": { "$type": "color", "$value": "{primitive.color.neutral.0}" },
+          "brand-soft": { "$type": "color", "$value": "#132552" }
+        },
+        "text": {
+          "primary":   { "$type": "color", "$value": "{primitive.color.neutral.100}" },
+          "secondary": { "$type": "color", "$value": "{primitive.color.neutral.300}" },
+          "tertiary":  { "$type": "color", "$value": "{primitive.color.neutral.400}" },
+          "disabled":  { "$type": "color", "$value": "{primitive.color.neutral.600}" },
+          "inverse":   { "$type": "color", "$value": "{primitive.color.neutral.900}" },
+          "link":      { "$type": "color", "$value": "#7FB0FA" },
+          "link-hover":{ "$type": "color", "$value": "{primitive.color.brand.200}" },
+          "on-brand-soft": { "$type": "color", "$value": "{primitive.color.brand.200}" }
+        },
+        "border": {
+          "subtle":  { "$type": "color", "$value": "#24304A" },
+          "default": { "$type": "color", "$value": "#33415C" },
+          "input":   { "$type": "color", "$value": "#5B6B88" },
+          "brand":   { "$type": "color", "$value": "#7FB0FA" }
+        },
+        "action": {
+          "primary-bg":       { "$type": "color", "$value": "{primitive.color.brand.600}" },
+          "primary-bg-hover": { "$type": "color", "$value": "{primitive.color.brand.700}" },
+          "primary-bg-press": { "$type": "color", "$value": "{primitive.color.brand.800}" },
+          "primary-fg":       { "$type": "color", "$value": "{primitive.color.neutral.0}" },
+          "secondary-bg":       { "$type": "color", "$value": "#1A2540" },
+          "secondary-bg-hover": { "$type": "color", "$value": "#24304A" },
+          "secondary-fg":       { "$type": "color", "$value": "{primitive.color.neutral.100}" },
+          "secondary-border":   { "$type": "color", "$value": "#33415C" }
+        },
+        "focus": { "ring": { "$type": "color", "$value": "#7FB0FA" } },
+        "status": {
+          "success": { "fg": { "$type": "color", "$value": "#6EE7B7" }, "bg": { "$type": "color", "$value": "#0B2A22" }, "border": { "$type": "color", "$value": "#14532D" } },
+          "warning": { "fg": { "$type": "color", "$value": "#FCD34D" }, "bg": { "$type": "color", "$value": "#2B2008" }, "border": { "$type": "color", "$value": "#713F12" } },
+          "danger":  { "fg": { "$type": "color", "$value": "#FCA5A5" }, "bg": { "$type": "color", "$value": "#2C1215" }, "border": { "$type": "color", "$value": "#7F1D1D" } },
+          "info":    { "fg": { "$type": "color", "$value": "#93C5FD" }, "bg": { "$type": "color", "$value": "#132552" }, "border": { "$type": "color", "$value": "#1E3A8A" } }
+        },
+        "rating": { "star": { "$type": "color", "$value": "#FBBF24" } }
+      }
+    },
+    "typography": {
+      "$description": "size / line-height / weight / tracking. Line-heights are 1.15 minimum on display sizes because Vietnamese stacks two diacritics (ệ, ở, ữ) and clips at 1.0–1.05.",
+      "display-xl": { "$type": "typography", "$value": { "fontFamily": "{primitive.font.family.display}", "fontSize": "72px", "lineHeight": "1.15", "fontWeight": 800, "letterSpacing": "-0.02em" }, "$description": "Home hero h1 at >=768px only." },
+      "display":    { "$type": "typography", "$value": { "fontFamily": "{primitive.font.family.display}", "fontSize": "56px", "lineHeight": "1.15", "fontWeight": 800, "letterSpacing": "-0.02em" } },
+      "h1":         { "$type": "typography", "$value": { "fontFamily": "{primitive.font.family.display}", "fontSize": "40px", "lineHeight": "1.2",  "fontWeight": 800, "letterSpacing": "-0.015em" } },
+      "h2":         { "$type": "typography", "$value": { "fontFamily": "{primitive.font.family.display}", "fontSize": "32px", "lineHeight": "1.25", "fontWeight": 700, "letterSpacing": "-0.01em" } },
+      "h3":         { "$type": "typography", "$value": { "fontFamily": "{primitive.font.family.sans}",    "fontSize": "22px", "lineHeight": "1.35", "fontWeight": 700, "letterSpacing": "-0.005em" } },
+      "h4":         { "$type": "typography", "$value": { "fontFamily": "{primitive.font.family.sans}",    "fontSize": "18px", "lineHeight": "1.4",  "fontWeight": 600, "letterSpacing": "0" } },
+      "lead":       { "$type": "typography", "$value": { "fontFamily": "{primitive.font.family.sans}",    "fontSize": "18px", "lineHeight": "1.6",  "fontWeight": 400, "letterSpacing": "0" } },
+      "body":       { "$type": "typography", "$value": { "fontFamily": "{primitive.font.family.sans}",    "fontSize": "16px", "lineHeight": "1.6",  "fontWeight": 400, "letterSpacing": "0" } },
+      "body-sm":    { "$type": "typography", "$value": { "fontFamily": "{primitive.font.family.sans}",    "fontSize": "14px", "lineHeight": "1.5",  "fontWeight": 400, "letterSpacing": "0" } },
+      "label":      { "$type": "typography", "$value": { "fontFamily": "{primitive.font.family.sans}",    "fontSize": "14px", "lineHeight": "1.4",  "fontWeight": 600, "letterSpacing": "0" }, "$description": "Buttons, form labels, nav." },
+      "caption":    { "$type": "typography", "$value": { "fontFamily": "{primitive.font.family.sans}",    "fontSize": "12px", "lineHeight": "1.45", "fontWeight": 500, "letterSpacing": "0" }, "$description": "Floor. Nothing on the site goes below 12px." },
+      "overline":   { "$type": "typography", "$value": { "fontFamily": "{primitive.font.family.sans}",    "fontSize": "12px", "lineHeight": "1.4",  "fontWeight": 600, "letterSpacing": "0.08em", "textTransform": "uppercase" } },
+      "code":       { "$type": "typography", "$value": { "fontFamily": "{primitive.font.family.mono}",    "fontSize": "0.9em", "lineHeight": "1.5", "fontWeight": 400, "letterSpacing": "0" } }
+    },
+    "responsive-type": {
+      "$description": "Mobile (<768px) step-downs.",
+      "display-xl": { "$type": "dimension", "$value": "40px" },
+      "display":    { "$type": "dimension", "$value": "36px" },
+      "h1":         { "$type": "dimension", "$value": "32px" },
+      "h2":         { "$type": "dimension", "$value": "26px" },
+      "h3":         { "$type": "dimension", "$value": "20px" }
+    },
+    "radius": {
+      "xs":   { "$type": "dimension", "$value": "6px",  "$description": "Inline code, tiny tags" },
+      "sm":   { "$type": "dimension", "$value": "8px",  "$description": "Small buttons, dropdown items" },
+      "md":   { "$type": "dimension", "$value": "12px", "$description": "Buttons (all sizes >= md), inputs, chips" },
+      "lg":   { "$type": "dimension", "$value": "16px", "$description": "Cards" },
+      "xl":   { "$type": "dimension", "$value": "24px", "$description": "Modals, hero panels" },
+      "full": { "$type": "dimension", "$value": "9999px", "$description": "Avatars, status dots, pills" }
+    },
+    "shadow": {
+      "sm":    { "$type": "shadow", "$value": "0 1px 2px rgba(15,23,42,0.04), 0 2px 8px rgba(15,23,42,0.04)" },
+      "md":    { "$type": "shadow", "$value": "0 4px 20px rgba(15,23,42,0.06)" },
+      "lg":    { "$type": "shadow", "$value": "0 12px 32px rgba(15,23,42,0.08)" },
+      "brand": { "$type": "shadow", "$value": "0 4px 14px rgba(30,107,235,0.28)", "$description": "Primary CTA only. One per viewport." },
+      "focus": { "$type": "shadow", "$value": "0 0 0 2px #FFFFFF, 0 0 0 4px #1E6BEB" }
+    },
+    "motion": {
+      "duration": {
+        "fast": { "$type": "duration", "$value": "150ms", "$description": "Color, opacity on hover" },
+        "base": { "$type": "duration", "$value": "200ms", "$description": "Dropdowns, popovers" },
+        "slow": { "$type": "duration", "$value": "300ms", "$description": "Modals, page-level panels" }
+      },
+      "easing": {
+        "standard":   { "$type": "cubicBezier", "$value": [0.4, 0, 0.2, 1] },
+        "decelerate": { "$type": "cubicBezier", "$value": [0.215, 0.61, 0.355, 1], "$description": "Entering elements" }
+      },
+      "reduced-motion": { "$description": "Under prefers-reduced-motion: reduce, all durations become 0.01ms, translate/scale are removed, opacity fades remain." }
+    },
+    "layout": {
+      "container-max": { "$type": "dimension", "$value": "1280px" },
+      "container-pad": { "mobile": { "$type": "dimension", "$value": "16px" }, "tablet": { "$type": "dimension", "$value": "24px" }, "desktop": { "$type": "dimension", "$value": "32px" } },
+      "section-y":     { "mobile": { "$type": "dimension", "$value": "64px" }, "desktop": { "$type": "dimension", "$value": "96px" } },
+      "prose-max":     { "$type": "dimension", "$value": "68ch" },
+      "breakpoint":    { "sm": { "$type": "dimension", "$value": "640px" }, "md": { "$type": "dimension", "$value": "768px" }, "lg": { "$type": "dimension", "$value": "1024px" }, "xl": { "$type": "dimension", "$value": "1280px" } },
+      "touch-target":  { "$type": "dimension", "$value": "44px", "$description": "Minimum hit area on touch for any interactive element." }
+    },
+    "z": {
+      "nav":      { "$type": "number", "$value": 40 },
+      "dropdown": { "$type": "number", "$value": 50 },
+      "floating": { "$type": "number", "$value": 60, "$description": "Floating chat button" },
+      "modal":    { "$type": "number", "$value": 70 },
+      "toast":    { "$type": "number", "$value": 80 }
+    }
+  },
+  "component": {
+    "button": {
+      "height":  { "sm": { "$type": "dimension", "$value": "36px" }, "md": { "$type": "dimension", "$value": "44px" }, "lg": { "$type": "dimension", "$value": "52px" } },
+      "padding-x": { "sm": { "$type": "dimension", "$value": "12px" }, "md": { "$type": "dimension", "$value": "20px" }, "lg": { "$type": "dimension", "$value": "28px" } },
+      "radius":  { "$type": "dimension", "$value": "{semantic.radius.md}" },
+      "font":    { "$type": "typography", "$value": "{semantic.typography.label}" }
+    },
+    "input": {
+      "height": { "$type": "dimension", "$value": "44px" },
+      "radius": { "$type": "dimension", "$value": "{semantic.radius.md}" },
+      "border": { "$type": "color", "$value": "{semantic.color.light.border.input}" },
+      "border-focus": { "$type": "color", "$value": "{semantic.color.light.border.brand}" }
+    },
+    "card": {
+      "radius":  { "$type": "dimension", "$value": "{semantic.radius.lg}" },
+      "padding": { "$type": "dimension", "$value": "24px" },
+      "border":  { "$type": "color", "$value": "{semantic.color.light.border.subtle}" },
+      "shadow":  { "$type": "shadow", "$value": "{semantic.shadow.sm}" },
+      "shadow-hover": { "$type": "shadow", "$value": "{semantic.shadow.md}" }
+    },
+    "badge": {
+      "radius":  { "$type": "dimension", "$value": "{semantic.radius.full}" },
+      "font":    { "$type": "typography", "$value": "{semantic.typography.caption}" },
+      "padding": { "$type": "dimension", "$value": "4px 10px" }
+    },
+    "modal": {
+      "radius": { "$type": "dimension", "$value": "{semantic.radius.xl}" },
+      "max-width": { "$type": "dimension", "$value": "560px" },
+      "backdrop": { "$type": "color", "$value": "rgba(15,23,42,0.45)" }
+    }
+  }
+}

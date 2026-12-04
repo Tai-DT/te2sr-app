@@ -23,6 +23,7 @@
 // ══════════════════════════════════════════════════════════════
 
 import type { Env, Order } from './types';
+import { PACKAGES, depositShareOf, formatMoney, isPackageTier } from '../../src/lib/pricing';
 
 /** The subset of Env the mailer reads. */
 export type MailEnv = Pick<Env, 'RESEND_API_KEY' | 'MAIL_FROM' | 'MAIL_FROM_NAME' | 'MAIL_ADMIN'>;
@@ -124,23 +125,30 @@ function layout(title: string, bodyHtml: string): string {
 }
 
 export function orderConfirmationMail(order: Order): { subject: string; html: string; text: string } {
-  // Đơn báo giá theo yêu cầu chưa có giá, chưa chốt nền tảng. Trước đây thư
-  // này gửi cùng một nội dung cho mọi đơn, nên khách đọc "chưa cần thanh toán
-  // gì ở bước này" trên màn hình rồi vài giây sau nhận thư đòi 50% + 50% —
-  // kèm dòng "Gói: Both" mà họ chưa hề chọn.
   const isQuote = order.packagePrice == null;
+  const tierName = order.packageTier && isPackageTier(order.packageTier)
+    ? PACKAGES[order.packageTier].name.vi
+    : order.platform;
+  const priceLabel = order.packagePrice != null ? formatMoney(order.packagePrice, order.currency) : '';
+  const singlePayment = depositShareOf(order.packageTier) === 1;
 
   const rows = isQuote
     ? `<b>Mã đơn:</b> ${esc(order.id)}<br/>
        <b>Dự án:</b> ${esc(order.appName)}`
     : `<b>Mã đơn:</b> ${esc(order.id)}<br/>
        <b>Ứng dụng:</b> ${esc(order.appName)}<br/>
-       <b>Gói:</b> ${esc(order.platform)} ($${order.packagePrice})`;
+       <b>Gói:</b> ${esc(tierName)} (${esc(order.platform)} · ${esc(priceLabel)})`;
 
   const nextStep = isQuote
     ? `<p>Đây là dịch vụ báo giá theo yêu cầu — <b>bạn chưa cần thanh toán gì ở bước này</b>.
        Kỹ sư TE2SR sẽ đọc yêu cầu và liên hệ báo giá trong vòng 24 giờ. Bạn có thể bổ sung
        thông tin bất cứ lúc nào trong khung trao đổi của đơn.</p>`
+    : singlePayment
+    ? `<p>Gói này thanh toán 100% một lần (${esc(priceLabel)}) để bắt đầu kích hoạt ngay.
+       Bạn có thể theo dõi tiến độ và trao đổi trực tiếp với kỹ sư trong cổng khách hàng.</p>`
+    : order.serviceType === 'Marketing'
+    ? `<p>Đơn thanh toán làm 2 đợt: 50% để khởi động chiến dịch và 50% khi bàn giao đầy đủ hạng mục.
+       Bạn có thể theo dõi tiến độ và trao đổi trực tiếp với đội ngũ trong cổng khách hàng.</p>`
     : `<p>Đơn thanh toán làm 2 đợt: 50% để bắt đầu và 50% khi app đã live trên Store.
        Bạn có thể theo dõi tiến độ và trao đổi trực tiếp với kỹ sư trong cổng khách hàng.</p>`;
 
@@ -151,7 +159,7 @@ export function orderConfirmationMail(order: Order): { subject: string; html: st
 
   const text = isQuote
     ? `Da nhan yeu cau bao gia ${order.id} - ${order.appName}. Chua can thanh toan. Ky su se lien he trong 24 gio.`
-    : `Da nhan don ${order.id} - ${order.appName} (${order.platform}). Cam on ban da dung TE2SR.`;
+    : `Da nhan don ${order.id} - ${order.appName} (${tierName} · ${priceLabel}). Cam on ban da dung TE2SR.`;
 
   return {
     subject: isQuote ? `TE2SR · Đã nhận yêu cầu báo giá ${order.id}` : `TE2SR · Đã nhận đơn ${order.id}`,

@@ -1,9 +1,12 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useId } from 'react';
 import { useAuth } from '@/lib/auth';
 import { useLanguage } from '@/lib/i18n/language-context';
-import { X, Lock, Mail, User as UserIcon, ArrowRight, AlertCircle, Loader2 } from 'lucide-react';
+import { Lock, Mail, User as UserIcon, ArrowRight, AlertCircle } from 'lucide-react';
+import { Modal } from './ui/Modal';
+import { Button } from './ui/Button';
+import { inputClassName } from './ui/Input';
 
 function loadGsiScript(): Promise<void> {
   return new Promise((resolve) => {
@@ -27,6 +30,7 @@ function loadGsiScript(): Promise<void> {
 export const AuthModal: React.FC = () => {
   const { login, register, loginWithGoogle, isAuthModalOpen, closeAuthModal } = useAuth();
   const { t } = useLanguage();
+  const uid = useId();
   const isOpen = isAuthModalOpen;
   const onClose = closeAuthModal;
   const [isRegister, setIsRegister] = useState(false);
@@ -88,8 +92,6 @@ export const AuthModal: React.FC = () => {
     return () => { cancelled = true; };
   }, [isOpen, isRegister, googleClientId, loginWithGoogle, t]);
 
-  if (!isOpen) return null;
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -102,123 +104,124 @@ export const AuthModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop animate-fadeIn">
-      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-apple-lg space-y-5">
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-900 rounded-full bg-slate-100 hover:bg-slate-200 transition-colors"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        {/* Header */}
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      labelledBy={`${uid}-title`}
+      closeLabel={isRegister ? t('auth_title_register') : t('auth_title_login')}
+      maxWidthClass="max-w-md"
+    >
+      <div className="space-y-5">
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-brand-blue/10 border border-brand-blue/20 text-brand-blue flex items-center justify-center mx-auto shadow-apple-sm">
-            <Lock className="w-6 h-6" />
+          <div className="w-12 h-12 rounded-2xl bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center mx-auto shadow-sm">
+            <Lock className="w-6 h-6" aria-hidden />
           </div>
-          <h2 className="text-2xl font-bold font-display text-slate-900">
+          <h2 id={`${uid}-title`} className="text-2xl font-bold font-display text-slate-900">
             {isRegister ? t('auth_title_register') : t('auth_title_login')}
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-600">
             {t('auth_subtitle')}
           </p>
         </div>
 
-        {/* Error banner */}
         {error && (
-          <div className="flex items-start gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold">
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+          <div role="alert" className="flex items-start gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden />
             <span>{error}</span>
           </div>
         )}
 
-        {/* Google button (official GSI) */}
         {googleClientId ? (
           <div className="flex justify-center min-h-[44px]">
             <div ref={googleBtnRef} />
           </div>
         ) : (
-          <div className="text-center text-[11px] text-slate-400 font-medium">
+          <div className="text-center text-xs text-slate-600 font-medium">
             {t('auth_google_config_note')}
           </div>
         )}
 
         <div className="relative flex items-center justify-center">
-          <div className="border-t border-slate-200 w-full" />
-          <span className="bg-white px-3 text-[10px] text-slate-400 font-bold uppercase">{t('auth_divider_email')}</span>
-          <div className="border-t border-slate-200 w-full" />
+          <div className="border-t border-slate-200 flex-1" />
+          <span className="bg-white px-3 text-xs text-slate-600 font-semibold uppercase whitespace-nowrap shrink-0">
+            {t('auth_divider_email')}
+          </span>
+          <div className="border-t border-slate-200 flex-1" />
         </div>
 
-        {/* Email / password form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           {isRegister && (
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700">{t('auth_label_name')}</label>
+              <label htmlFor={`${uid}-name`} className="text-xs font-semibold text-slate-900 block">
+                {t('auth_label_name')}
+              </label>
               <div className="relative">
-                <UserIcon className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
+                <UserIcon className="absolute left-3.5 top-3.5 w-4 h-4 text-slate-500" aria-hidden />
                 <input
+                  id={`${uid}-name`}
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={t('auth_placeholder_name')}
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-blue focus:bg-white transition-all"
+                  className={inputClassName(false, 'h-11 pl-10 pr-4')}
                 />
               </div>
             </div>
           )}
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700">{t('auth_label_email')}</label>
+            <label htmlFor={`${uid}-email`} className="text-xs font-semibold text-slate-900 block">
+              {t('auth_label_email')}
+            </label>
             <div className="relative">
-              <Mail className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
+              <Mail className="absolute left-3.5 top-3.5 w-4 h-4 text-slate-500" aria-hidden />
               <input
+                id={`${uid}-email`}
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="dev@yourcompany.com"
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-blue focus:bg-white transition-all"
+                className={inputClassName(false, 'h-11 pl-10 pr-4')}
               />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700">{t('auth_label_password')}</label>
+            <label htmlFor={`${uid}-password`} className="text-xs font-semibold text-slate-900 block">
+              {t('auth_label_password')}
+            </label>
             <div className="relative">
-              <Lock className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
+              <Lock className="absolute left-3.5 top-3.5 w-4 h-4 text-slate-500" aria-hidden />
               <input
+                id={`${uid}-password`}
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={t('auth_placeholder_password')}
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-blue focus:bg-white transition-all"
+                className={inputClassName(false, 'h-11 pl-10 pr-4')}
               />
             </div>
           </div>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full py-3 rounded-xl bg-brand-blue text-white text-xs font-bold shadow-brand-blue hover:bg-blue-600 hover:scale-[1.02] transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:hover:scale-100"
-          >
-            {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+          <Button type="submit" variant="primary" size="md" cta loading={submitting} className="w-full">
             <span>{isRegister ? t('auth_submit_register') : t('auth_submit_login')}</span>
-            {!submitting && <ArrowRight className="w-4 h-4" />}
-          </button>
+            {!submitting && <ArrowRight className="w-4 h-4" aria-hidden />}
+          </Button>
         </form>
 
-        {/* Switch */}
         <div className="text-center">
           <button
+            type="button"
             onClick={() => { setIsRegister(!isRegister); setError(''); }}
-            className="text-xs text-slate-500 hover:text-brand-blue transition-colors font-medium"
+            className="text-xs text-slate-600 hover:text-brand-700 transition-colors font-semibold py-1"
           >
             {isRegister ? t('auth_switch_to_login') : t('auth_switch_to_register')}
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 };
