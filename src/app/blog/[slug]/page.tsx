@@ -118,8 +118,8 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             Cần chạy closed testing cho app của bạn?
           </h2>
           <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
-            TE2SR chạy đủ 15–20 tester trong 14 ngày trên thiết bị thật, và bàn giao báo cáo lỗi kèm ảnh
-            chụp màn hình cùng các bước tái hiện.
+            TE2SR chạy đủ 12 tester trong 14 ngày trên thiết bị thật, phân tích kiểm tra lỗi tùy gói kèm
+            ảnh chụp màn hình và hướng dẫn Production questionnaire, hỗ trợ thêm đăng tải Store &amp; Marketing app.
           </p>
           <Link
             href="/services/testing"

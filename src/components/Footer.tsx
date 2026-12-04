@@ -11,6 +11,7 @@ import { SOCIAL_LINKS as socialLinks } from '@/lib/social';
 
 const FOOTER_SOCIALS: ReadonlyArray<{ label: string; href: string }> = [
   { label: 'Facebook Page', href: socialLinks.facebook },
+  { label: 'Instagram', href: socialLinks.instagram },
   { label: 'TikTok', href: socialLinks.tiktok },
   { label: 'YouTube', href: socialLinks.youtube },
   { label: 'GitHub Guide', href: socialLinks.github },

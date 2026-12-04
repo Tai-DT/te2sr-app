@@ -38,6 +38,7 @@ export const organizationSchema = {
   email: 'admin@te2sr.com',
   sameAs: [
     SOCIAL_LINKS.facebook,
+    SOCIAL_LINKS.instagram,
     SOCIAL_LINKS.tiktok,
     SOCIAL_LINKS.youtube,
     SOCIAL_LINKS.github,
@@ -56,9 +57,9 @@ export const servicesSchema = {
   itemListElement: [
     {
       '@type': 'Service',
-      name: 'Google Play Closed Testing — 15–20 tester chạy đủ 14 ngày',
+      name: 'Google Play Closed Testing — 12 tester chạy đủ 14 ngày & phân tích lỗi theo gói',
       description:
-        'Chạy đủ 12+ tester thật trong 14 ngày liên tục trên thiết bị Android thực tế theo quy định Google Play, kèm nhật ký feedback và hỗ trợ Production questionnaire.',
+        'Chạy đủ 12 tester thật trong 14 ngày liên tục trên thiết bị Android thực tế theo quy định Google Play, kèm phân tích kiểm tra lỗi tùy gói (Crash/UX/Play Vitals) và hỗ trợ Production questionnaire.',
       serviceType: 'Mobile app QA testing',
       provider: { '@id': `${SITE}/#organization` },
       url: `${SITE}/services/testing`,
@@ -126,7 +127,7 @@ export const faqSchema = {
       name: 'Chi phí tại TE2SR là bao nhiêu?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `Gói Google Play Closed Testing bắt đầu từ ${MIN_PRICE.VND.toLocaleString('vi-VN')}đ (Cơ bản 15 tester), Tiêu chuẩn 590.000đ, Trọn gói Production 990.000đ. Gói iOS từ 790.000đ, Combo 2 store từ 2.290.000đ và Marketing app từ 990.000đ. Phí tài khoản Google (25 USD) và Apple (99 USD/năm) khách tự trả trực tiếp cho store.`,
+        text: `Gói Google Play Closed Testing bắt đầu từ ${MIN_PRICE.VND.toLocaleString('vi-VN')}đ (Cơ bản 12 tester), Tiêu chuẩn 590.000đ (12 tester + phân tích lỗi 2 lần/tuần), Trọn gói Production 990.000đ (12 tester + phân tích chuyên sâu Play Vitals). Gói iOS từ 790.000đ, Combo 2 store từ 2.290.000đ và Marketing app từ 990.000đ. Phí tài khoản Google (25 USD) và Apple (99 USD/năm) khách tự trả trực tiếp cho store.`,
       },
     },
     {
@@ -171,10 +172,10 @@ export const testingServiceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   '@id': `${SITE}/services/testing#service`,
-  name: 'Kiểm thử ứng dụng — Google Play Closed Testing 15–20 tester trong 14 ngày',
+  name: 'Kiểm thử ứng dụng — Google Play Closed Testing 12 tester 14 ngày & phân tích lỗi tùy gói',
   serviceType: 'Mobile app QA testing & Google Play Closed Testing',
   description:
-    'Chạy đủ 15 đến 20 tester thật trong 14 ngày liên tục cho Google Play Closed Testing từ 300.000đ, kèm báo cáo feedback/bug có ảnh và hỗ trợ Production questionnaire.',
+    'Chạy đủ 12 tester thật trong 14 ngày liên tục cho Google Play Closed Testing từ 300.000đ, phân tích kiểm tra lỗi tùy gói (từ log crash cơ bản tới Play Vitals chuyên sâu) và hỗ trợ Production questionnaire.',
   provider: { '@id': `${SITE}/#organization` },
   url: `${SITE}/services/testing`,
   areaServed: { '@type': 'Place', name: 'Worldwide' },

@@ -41,8 +41,8 @@ export default function TestingPageClient() {
     ? [
         {
           code: 'GIAI ĐOẠN 01 · NGÀY 1',
-          label: 'Opt-in đủ 15–20 máy thật',
-          desc: 'Thêm te2sr@googlegroups.com vào Closed Testing và kích hoạt đồng loạt trên điện thoại Android OS 11–15.',
+          label: 'Opt-in đủ 12 máy Android thật',
+          desc: 'Thêm te2sr@googlegroups.com vào Closed Testing và kích hoạt đồng loạt trên 12 điện thoại Android OS 11–15.',
           question: '1. Cách bạn tuyển chọn và quản lý tester?',
           answer:
             'Mô tả rõ hình thức tuyển chọn qua cộng đồng tester kiểm thử kín và Google Group phân quyền, độ đa dạng thiết bị Android.',
@@ -75,8 +75,8 @@ export default function TestingPageClient() {
     : [
         {
           code: 'STAGE 01 · DAY 1',
-          label: '15–20 Real Devices Opt-In',
-          desc: 'Add te2sr@googlegroups.com to Closed Testing and activate physical Android 11–15 handsets.',
+          label: '12 Real Android Devices Opt-In',
+          desc: 'Add te2sr@googlegroups.com to Closed Testing and activate 12 physical Android 11–15 handsets.',
           question: '1. How were testers recruited & managed?',
           answer:
             'Summarize structured opt-in through Google Groups, independent hardware coverage, and multi-version Android verification.',
@@ -126,18 +126,18 @@ export default function TestingPageClient() {
           secondaryHref="/services/publishing"
           secondaryLabel={vi ? 'Xem gói iOS & Combo' : 'iOS & Combo plans'}
           kpis={[
-            { value: '15–20', label: vi ? 'Thiết bị thật / đơn' : 'Real devices / run', accentClass: 'text-brand-600' },
-            { value: '14', label: vi ? 'Ngày liên tục' : 'Consecutive days', accentClass: 'text-navy-900' },
+            { value: '12', label: vi ? 'Tester thật / đơn (14 ngày)' : 'Real testers / run (14 days)', accentClass: 'text-brand-600' },
+            { value: '3 Cấp độ', label: vi ? 'Phân tích lỗi tùy gói' : 'Tier-based bug analysis', accentClass: 'text-navy-900' },
             { value: '100%', label: vi ? 'Không dùng máy ảo' : 'Emulator-free QA', accentClass: 'text-emerald-700' },
           ]}
           imageSrc="/images/service-testing-rig.webp"
           imageAlt={vi ? 'Cụm thiết bị Android kiểm thử thực tế tại TE2SR' : 'TE2SR physical Android smartphone calibration testing dock'}
-          checklistTitle={vi ? 'KIỂM TRA TUÂN THỦ 14 NGÀY' : '14-DAY COMPLIANCE CHECKLIST'}
-          checklistBadge={vi ? 'Sẵn sàng kích hoạt' : 'Ready to Launch'}
+          checklistTitle={vi ? 'KIỂM TRA TUÂN THỦ & PHÂN TÍCH LỖI' : '14-DAY COMPLIANCE & BUG ANALYSIS'}
+          checklistBadge={vi ? '12 Tester × 14 Ngày' : '12 Testers × 14 Days'}
           checklist={[
             { label: vi ? 'Đồng bộ Google Group Closed Track' : 'Google Group Closed Track Sync', status: 'te2sr@googlegroups.com' },
-            { label: vi ? 'Duy trì 15–20 thiết bị thật 14 ngày' : '15–20 Physical Devices Retained', status: '14 / 14 Days' },
-            { label: vi ? 'Bản nháp 3 phần Production Questionnaire' : '3-Part Production Questionnaire Draft', status: vi ? 'Bao gồm' : 'Included' },
+            { label: vi ? 'Duy trì đủ 12 thiết bị Android thật 14 ngày' : '12 Physical Devices Retained 14 Days', status: '12 / 12' },
+            { label: vi ? 'Phân tích kiểm tra lỗi theo gói' : 'Tiered Bug & Crash Analysis', status: vi ? 'Cơ bản → Play Vitals' : 'Basic → Play Vitals' },
           ]}
         />
 
@@ -277,14 +277,52 @@ export default function TestingPageClient() {
           </section>
 
           {/* Google Play Pricing */}
-          <section id="pricing" className="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10">
+          <section id="pricing" className="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10 space-y-8">
             <PricingSection
               groups={['googlePlay']}
               showAddonsAndStudio={true}
               showEnterprise={false}
               onSelectTier={handleSelectTier}
-              heading={vi ? 'Bảng giá Google Play Closed Testing' : 'Google Play Closed Testing Pricing'}
+              heading={vi ? 'Bảng giá Google Play Closed Testing (12 tester × 14 ngày)' : 'Google Play Closed Testing Pricing (12 testers × 14 days)'}
             />
+
+            {/* Tier-dependent bug & error analysis comparison */}
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-lg font-bold font-display text-slate-900">
+                  {vi ? 'Phân tích & kiểm tra lỗi chi tiết theo từng gói' : 'Tier-by-Tier Error Checking & Bug Analysis Scope'}
+                </h3>
+                <span className="text-xs font-semibold text-brand-700 bg-brand-50 border border-brand-200 px-3 py-1 rounded-full">
+                  {vi ? 'Cả 3 gói đều chạy đủ 12 tester × 14 ngày' : 'All 3 plans cover 12 testers × 14 days'}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                  <div className="font-bold text-slate-900">{vi ? 'Gói Cơ bản (300.000đ)' : 'Basic ($15)'}</div>
+                  <p className="text-slate-600 leading-relaxed">
+                    {vi
+                      ? 'Kiểm tra lỗi cơ bản: ghi nhận crash văng app và các lỗi hiển thị nghiêm trọng phát sinh trong lúc cài & chạy hằng ngày.'
+                      : 'Basic bug check: logs crashes and severe display blockers encountered during daily launches.'}
+                  </p>
+                </div>
+                <div className="p-4 rounded-xl bg-brand-50/70 border border-brand-200 space-y-1.5">
+                  <div className="font-bold text-brand-700">{vi ? 'Gói Tiêu chuẩn (590.000đ)' : 'Standard ($25)'}</div>
+                  <p className="text-slate-700 leading-relaxed">
+                    {vi
+                      ? 'Phân tích lỗi chi tiết 2 lần/tuần theo kịch bản: kèm ảnh chụp màn hình, các bước tái hiện, rà lỗi UX và kiểm chứng lại 1–2 bản vá.'
+                      : 'Detailed analysis twice weekly by user flow: screenshots, reproduction steps, UX issues, and 1–2 patch re-checks.'}
+                  </p>
+                </div>
+                <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+                  <div className="font-bold text-emerald-800">{vi ? 'Trọn gói Production (990.000đ)' : 'Production Done-for-you ($39)'}</div>
+                  <p className="text-emerald-900 leading-relaxed">
+                    {vi
+                      ? 'Phân tích chuyên sâu Play Vitals (Crash/ANR), log hiệu năng, rà soát chính sách Data safety / API trước test và xác minh lại toàn bộ bản sửa lỗi.'
+                      : 'Deep Play Vitals crash/ANR analysis, pre-flight policy & Data safety audit, plus full verification across every fix build.'}
+                  </p>
+                </div>
+              </div>
+            </div>
           </section>
 
           {/* Physical Device Matrix */}

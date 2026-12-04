@@ -3,9 +3,9 @@ import TestingPageClient from './TestingPageClient';
 import { JsonLd } from '@/components/JsonLd';
 import { organizationSchema, faqSchema, testingServiceSchema, createBreadcrumbSchema } from '@/lib/structured-data';
 
-const TITLE = 'Google Play Closed Testing 12+ Tester 14 Ngày (Từ 300.000đ)';
+const TITLE = 'Google Play Closed Testing 12 Tester 14 Ngày & Phân Tích Lỗi (Từ 300.000đ)';
 const DESC =
-  'Chạy đủ 15–20 tester thật trong 14 ngày vượt Google Play Closed Testing từ 300.000đ. Có nhật ký feedback, viết sẵn Production questionnaire và bảo hành chạy lại.';
+  'Chạy đủ 12 tester thật trong 14 ngày vượt Google Play Closed Testing từ 300.000đ, kèm phân tích kiểm tra lỗi tùy gói, viết sẵn Production questionnaire và bảo hành chạy lại.';
 
 export const metadata: Metadata = {
   title: TITLE,

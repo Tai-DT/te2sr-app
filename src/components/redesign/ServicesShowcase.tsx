@@ -78,7 +78,7 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({
       imageAlt: vi
         ? 'Cụm điện thoại Android chạy kiểm thử 14 ngày liên tục'
         : 'Android physical device cluster running 14-day closed testing',
-      tag: '12+ × 14',
+      tag: '12 × 14',
       icon: TestTube,
       title: t('svc_testing_title'),
       desc: t('svc_testing_desc'),

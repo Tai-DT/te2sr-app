@@ -47,7 +47,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   const uid = useId().replace(/:/g, '');
   const [currencyOverride, setCurrencyOverride] = useState<Currency | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<'all' | PackageGroup>(
-    groups.length > 1 ? groups[0] : groups[0] ?? 'googlePlay',
+    groups.length > 1 ? 'all' : groups[0] ?? 'googlePlay',
   );
 
   useEffect(() => {
@@ -68,10 +68,10 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   const groupMeta: Record<PackageGroup, { short: string; title: string; subtitle: string }> = {
     googlePlay: {
       short: 'Google Play 12×14',
-      title: vi ? 'Google Play Closed Testing (12+ tester × 14 ngày)' : 'Google Play Closed Testing (12+ testers × 14 days)',
+      title: vi ? 'Google Play Closed Testing (12 tester × 14 ngày & phân tích lỗi)' : 'Google Play Closed Testing (12 testers × 14 days & bug analysis)',
       subtitle: vi
-        ? `Đáp ứng quy định tài khoản cá nhân Google Play từ ${minBasicTxt} — kèm nhật ký feedback và bảo hành tới khi lên Production.`
-        : `Pass Google Play personal-account closed testing from ${minBasicTxt} — with real feedback logs and production re-run protection.`,
+        ? `Cả 3 gói đều đủ 12 tester thật × 14 ngày từ ${minBasicTxt} — khác nhau ở mức độ phân tích kiểm tra lỗi (cơ bản → chi tiết 2 lần/tuần → Play Vitals) và bảo hành.`
+        : `All 3 tiers include 12 real testers × 14 days from ${minBasicTxt}, scaled by bug & crash analysis depth (basic check → twice-weekly reports → Play Vitals audit).`,
     },
     appStore: {
       short: vi ? 'App Store (iOS)' : 'App Store iOS',
@@ -160,6 +160,27 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           aria-label={vi ? 'Nhóm dịch vụ' : 'Pricing categories'}
           className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1"
         >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={selectedCategory === 'all'}
+            onClick={() => setSelectedCategory('all')}
+            className={`relative shrink-0 px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:shadow-focus ${
+              selectedCategory === 'all'
+                ? 'text-white border-navy-900'
+                : 'bg-white border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300'
+            }`}
+          >
+            {selectedCategory === 'all' && (
+              <motion.span
+                layoutId={`pricing-cat-${uid}`}
+                transition={motionTokens.spring.tactile}
+                className="absolute inset-0 rounded-xl bg-navy-900 shadow-sm"
+                aria-hidden="true"
+              />
+            )}
+            <span className="relative z-10">{vi ? 'Tất cả dịch vụ (Testing · Store · Marketing)' : 'All Plans (Testing · Publishing · Marketing)'}</span>
+          </button>
           {groups.map((grp) => {
             const active = selectedCategory === grp;
             return (
@@ -187,27 +208,6 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
               </button>
             );
           })}
-          <button
-            type="button"
-            role="tab"
-            aria-selected={selectedCategory === 'all'}
-            onClick={() => setSelectedCategory('all')}
-            className={`relative shrink-0 px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:shadow-focus ${
-              selectedCategory === 'all'
-                ? 'text-white border-navy-900'
-                : 'bg-white border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300'
-            }`}
-          >
-            {selectedCategory === 'all' && (
-              <motion.span
-                layoutId={`pricing-cat-${uid}`}
-                transition={motionTokens.spring.tactile}
-                className="absolute inset-0 rounded-xl bg-navy-900 shadow-sm"
-                aria-hidden="true"
-              />
-            )}
-            <span className="relative z-10">{vi ? 'Xem tất cả bảng giá' : 'View All Plans'}</span>
-          </button>
         </div>
       )}
 

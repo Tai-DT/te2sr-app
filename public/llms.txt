@@ -1,17 +1,17 @@
 # TE2SR — Google Play Closed Testing & App Store Publishing
 
-> Mobile app testing and store deployment service. Providing 15–20 real testers for 14 continuous days on physical Android devices to meet Google Play Console closed testing rules and pass the Production questionnaire, plus App Store Connect publishing and compliant ASO.
+> Mobile app testing, store publishing, and compliant app marketing service. Providing 12 real testers for 14 continuous days on physical Android devices with tier-based bug & Play Vitals error analysis to meet Google Play Console closed testing rules and pass the Production questionnaire, plus App Store Connect publishing and App Marketing (ASO, video, seeding, Ads).
 
-TE2SR (Testing to Store Release) works exclusively on real physical devices (no emulators, no bots). From Standard tier up, every test includes real tester feedback logs with screenshots and custom Production questionnaire answers.
+TE2SR (Testing to Store Release) works exclusively on real physical devices (no emulators, no bots). Bug & error analysis scales by tier (from basic crash logging in Basic to twice-weekly screenshot bug reports in Standard and Play Vitals crash/ANR & policy audit in Production Done-for-you), plus full App Marketing campaigns.
 
 ## Core Services & Transparent Pricing
 
 Default currency: VND for Vietnamese visitors, USD for international clients.
 
-### Google Play Closed Testing (14 Days)
-- **Basic (`gp_basic`)**: 300.000đ (VND) / $15 (USD) — 12 testers + 3 backups (15 real Android devices), 14 continuous days, progress dashboard (day X/14), 24h replacement, questionnaire template, 100% refund if active testers drop below 12. (100% upfront).
-- **Standard (`gp_standard` · Most Popular)**: 590.000đ / $25 — 20 real testers, core-feature script testing, feedback/bug reports with screenshots 2x/week, guidance to ship 1–2 updates, custom-written Production questionnaire, 1 free re-run if denied with "More testing required". (50% + 50%).
-- **Production Done-for-you (`gp_full`)**: 990.000đ / $39 — Everything in Standard + pre-flight policy check (Data safety, privacy policy, sensitive permissions, target API), 12h priority replacement, submission review, compliant In-App Review API setup guide, up to 2 free re-runs until Production access is granted. (50% + 50%).
+### Google Play Closed Testing (12 Testers × 14 Days + Tiered Bug Analysis)
+- **Basic (`gp_basic`)**: 300.000đ (VND) / $15 (USD) — 12 real testers on physical Android devices for 14 continuous days, basic crash/blocker logging, progress dashboard (day X/14), 24h replacement, questionnaire template, 100% refund if active testers drop below 12. (100% upfront).
+- **Standard (`gp_standard` · Most Popular)**: 590.000đ / $25 — 12 real testers following core-feature script, detailed bug & UI/UX analysis twice a week with screenshots and reproduction steps, guidance & re-checks for 1–2 bug-fix updates, custom-written Production questionnaire, 1 free re-run if denied with "More testing required". (50% + 50%).
+- **Production Done-for-you (`gp_full`)**: 990.000đ / $39 — 12 priority testers (12h replacement) + everything in Standard + deep Play Vitals crash/ANR & performance analysis, pre-flight policy check (Data safety, privacy policy, sensitive permissions, target API), full fix verification, submission review, compliant In-App Review API setup guide, up to 2 free re-runs until Production access is granted. (50% + 50%).
 
 ### Apple App Store Publishing (iOS)
 - **iOS Guided (`ios_guide`)**: 790.000đ / $35 — Submission checklist, metadata & privacy labels review, screen-share guidance, help answering the first rejection. (100% upfront).
@@ -49,6 +49,7 @@ Basic (300.000đ / $15) and iOS Guided (790.000đ / $35) are paid 100% upfront. 
 - Compliant ASO & Growth: https://te2sr.com/services/promotion
 - Guides & Blog: https://te2sr.com/blog
 - GitHub Community Guide: https://github.com/Tai-DT/awesome-google-play-closed-testing
+- Instagram: https://www.instagram.com/te2srapp/
 - Telegram: https://t.me/te2sr
 - X: https://x.com/te2sr_com
 - LinkedIn: https://www.linkedin.com/company/te2sr

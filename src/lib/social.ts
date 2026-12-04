@@ -9,6 +9,7 @@ export const SOCIAL_LINKS = {
   telegram: process.env.NEXT_PUBLIC_TELEGRAM_URL || 'https://t.me/te2sr',
   messenger: process.env.NEXT_PUBLIC_MESSENGER_URL || 'https://m.me/61592332571131',
   facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || 'https://www.facebook.com/te2srapp/',
+  instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/te2srapp/',
   tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL || 'https://www.tiktok.com/@te2sr',
   x: process.env.NEXT_PUBLIC_X_URL || 'https://x.com/te2sr_com',
   github: 'https://github.com/Tai-DT/awesome-google-play-closed-testing',

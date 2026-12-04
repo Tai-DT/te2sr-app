@@ -27,7 +27,7 @@ export const FaqSection: React.FC = () => {
         },
         {
           q: 'Chi phí tại TE2SR là bao nhiêu?',
-          a: `Gói Google Play Closed Testing bắt đầu từ ${formatMoney(MIN_PRICE[cur], cur)} (Cơ bản 15 tester), Tiêu chuẩn 590.000đ (20 tester + viết sẵn questionnaire + bảo hành chạy lại), Trọn gói Production 990.000đ. Gói iOS từ 790.000đ, Combo 2 store từ 2.290.000đ và Marketing app từ 990.000đ. Phí tài khoản Google ($25) và Apple ($99/năm) khách tự trả trực tiếp cho store.`,
+          a: `Gói Google Play Closed Testing bắt đầu từ ${formatMoney(MIN_PRICE[cur], cur)} (Cơ bản 12 tester · log crash cơ bản), Tiêu chuẩn 590.000đ (12 tester · phân tích kiểm tra lỗi 2 lần/tuần + viết sẵn questionnaire + bảo hành chạy lại), Trọn gói Production 990.000đ (12 tester · phân tích lỗi Play Vitals & chính sách chuyên sâu). Gói iOS từ 790.000đ, Combo 2 store từ 2.290.000đ và Marketing cho app từ 990.000đ. Phí tài khoản Google ($25) và Apple ($99/năm) khách tự trả trực tiếp cho store.`,
         },
         {
           q: 'Thanh toán như thế nào?',
@@ -53,7 +53,7 @@ export const FaqSection: React.FC = () => {
         },
         {
           q: 'How much does it cost?',
-          a: 'Google Play Closed Testing starts at $15 (Basic, 15 testers), Standard $25 (20 testers + custom questionnaire + 1 free re-run), and Production Done-for-you $39. App Store packages start at $35, dual-store combos at $99, and App Marketing at $45. Store registration fees ($25 Google / $99/yr Apple) are paid directly to the stores.',
+          a: 'Google Play Closed Testing starts at $15 (Basic, 12 testers + basic crash logging), Standard $25 (12 testers + twice-weekly bug/UX analysis + custom questionnaire + 1 free re-run), and Production Done-for-you $39 (12 testers + deep Play Vitals crash/ANR analysis). App Store packages start at $35, dual-store combos at $99, and App Marketing at $45. Store registration fees ($25 Google / $99/yr Apple) are paid directly to the stores.',
         },
         {
           q: 'How does payment work?',

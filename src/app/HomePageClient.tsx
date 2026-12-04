@@ -190,8 +190,8 @@ export default function HomePageClient() {
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600 font-medium">
                   {[
                     { icon: ShieldCheck, text: t('home_trust_secure_dev') },
-                    { icon: Zap, text: t('home_trust_24h') },
-                    { icon: TrendingUp, text: t('home_trust_50_countries') },
+                    { icon: Zap, text: lang === 'vi' ? 'Phân tích lỗi tùy gói · 24h xử lý' : 'Tier-based bug analysis · 24h setup' },
+                    { icon: TrendingUp, text: lang === 'vi' ? 'Có Marketing cho App (ASO, Video, Ads)' : 'App Marketing (ASO, Video & Ads)' },
                   ].map((item, i) => (
                     <div key={i} className="inline-flex items-center gap-1.5">
                       <item.icon className="w-3.5 h-3.5 text-brand-600 shrink-0" aria-hidden />

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { CheckCircle2, Smartphone, ShieldCheck, Activity, Sparkles } from 'lucide-react';
+import { CheckCircle2, Smartphone, ShieldCheck, Activity, Sparkles, Megaphone } from 'lucide-react';
 import { motionTokens } from '@/lib/motionTokens';
 import { useLanguage } from '@/lib/i18n/language-context';
 
@@ -21,7 +21,7 @@ interface ConsolePhase {
 
 /**
  * Interactive 14-day release telemetry simulation anchored in the Hero visual stage.
- * Grounds numbers in TE2SR's actual service specifications (15-20 testers, 14 days).
+ * Grounds numbers in TE2SR's actual service specifications (12 real testers, 14 days, tiered bug analysis, App Marketing).
  */
 export const LiveReleaseConsole: React.FC = () => {
   const { lang } = useLanguage();
@@ -35,49 +35,49 @@ export const LiveReleaseConsole: React.FC = () => {
           id: 'd1',
           dayLabel: 'Ngày 1',
           progress: 14,
-          testersText: '15–20 máy thật',
+          testersText: '12 máy thật',
           metricLabel: 'Đồng bộ Opt-in',
           metricValue: '< 24h',
           badgeText: 'Google Group đã kết nối',
-          title: 'Kích hoạt nhóm tester Closed Track',
-          summary: 'Kỹ sư đối chiếu AAB/APK và đồng bộ Google Group te2sr@googlegroups.com cho thiết bị Android 11–15.',
-          checkpoints: ['Nhận Opt-in URL & kiểm tra build', 'Phân phối 15–20 thiết bị thật'],
+          title: 'Kích hoạt nhóm 12 tester Closed Track',
+          summary: 'Kỹ sư đối chiếu AAB/APK và đồng bộ Google Group te2sr@googlegroups.com trên 12 thiết bị Android OS 11–15.',
+          checkpoints: ['Nhận Opt-in URL & kiểm tra build', 'Phân phối đủ 12 thiết bị thật'],
         },
         {
           id: 'd5',
           dayLabel: 'Ngày 5',
           progress: 42,
-          testersText: '15–20 máy duy trì',
-          metricLabel: 'Mở app hằng ngày',
-          metricValue: 'Ngày 5/14',
-          badgeText: 'Nhật ký ổn định',
-          title: 'Theo dõi phiên chạy & ghi nhận UX',
-          summary: 'Tester tương tác tự nhiên các màn hình chính hằng ngày, tổng hợp góp ý giao diện và log lỗi nếu có.',
-          checkpoints: ['Kiểm tra ANR / Crash trên Play Vitals', 'Cập nhật nhật ký feedback vào đơn'],
+          testersText: '12 máy duy trì',
+          metricLabel: 'Kiểm tra lỗi',
+          metricValue: 'Tùy theo gói',
+          badgeText: 'Phân tích lỗi chủ động',
+          title: 'Chạy hằng ngày & phân tích lỗi theo gói',
+          summary: 'Ghi nhận crash ở gói Cơ bản; phân tích lỗi kèm ảnh & bước tái hiện (2 lần/tuần) ở Tiêu chuẩn; soát Play Vitals ANR ở Trọn gói.',
+          checkpoints: ['Phân tích Crash/ANR & lỗi UX theo gói', 'Bàn giao kèm ảnh & bước tái hiện'],
         },
         {
           id: 'd10',
           dayLabel: 'Ngày 10',
           progress: 76,
-          testersText: 'Không tụt mốc 12',
+          testersText: 'Đủ chuẩn 12 người',
           metricLabel: 'Soạn Questionnaire',
           metricValue: '3 phần',
           badgeText: 'Sẵn sàng Production',
-          title: 'Rà soát bản sửa & chuẩn bị câu trả lời',
-          summary: 'Soát lại bản build vá lỗi (nếu có) và biên soạn câu trả lời Production Questionnaire sát thực tế app.',
-          checkpoints: ['Xác minh bản cập nhật trên Closed Track', 'Chốt 3 phần trả lời Google Play'],
+          title: 'Xác minh bản vá & chốt bộ trả lời',
+          summary: 'Kiểm chứng bản sửa lỗi mới trên nhóm 12 tester và biên soạn Production Questionnaire bám sát dữ liệu kiểm thử.',
+          checkpoints: ['Kiểm chứng bản vá & log hiệu năng', 'Chốt 3 phần trả lời Google Play'],
         },
         {
           id: 'd14',
           dayLabel: 'Ngày 14',
           progress: 100,
-          testersText: 'Đủ 14 ngày liên tục',
+          testersText: '12 tester × 14 ngày',
           metricLabel: 'Quy trình Production',
           metricValue: 'Hoàn tất',
-          badgeText: 'Sẵn sàng nộp Production',
-          title: 'Nộp hồ sơ Production Access',
-          summary: 'Hoàn tất 14 ngày liên tục không đứt quãng. Nộp xét duyệt Production và chỉ thanh toán đợt 2 khi đạt chuẩn.',
-          checkpoints: ['Đủ điều kiện 12+ tester × 14 ngày', 'Bảo hành chạy lại theo gói đã chọn'],
+          badgeText: 'Sẵn sàng ra mắt & ASO',
+          title: 'Nộp hồ sơ Production Access & Marketing',
+          summary: 'Hoàn tất 14 ngày liên tục, hỗ trợ nộp Production Access và kết nối gói tối ưu ASO, video promo, seeding/Ads đưa app ra thị trường.',
+          checkpoints: ['Đạt chuẩn 12 tester × 14 ngày', 'Hỗ trợ Store Listing & Marketing app'],
         },
       ]
     : [
@@ -85,49 +85,49 @@ export const LiveReleaseConsole: React.FC = () => {
           id: 'd1',
           dayLabel: 'Day 1',
           progress: 14,
-          testersText: '15–20 real devices',
+          testersText: '12 real devices',
           metricLabel: 'Cohort Opt-in',
           metricValue: '< 24h',
           badgeText: 'Google Group Synced',
-          title: 'Closed Track Cohort Activation',
-          summary: 'Engineers validate AAB/APK readiness and onboard 15–20 real Android 11–15 handsets via te2sr@googlegroups.com.',
-          checkpoints: ['Verify Opt-in link & closed track release', 'Enroll 15–20 distinct real devices'],
+          title: 'Closed Track Cohort Activation (12 Testers)',
+          summary: 'Engineers validate AAB/APK readiness and onboard 12 real Android 11–15 handsets via te2sr@googlegroups.com.',
+          checkpoints: ['Verify Opt-in link & closed track build', 'Enroll 12 distinct real Android devices'],
         },
         {
           id: 'd5',
           dayLabel: 'Day 5',
           progress: 42,
-          testersText: '15–20 active',
-          metricLabel: 'Daily Sessions',
-          metricValue: 'Day 5/14',
-          badgeText: 'Continuous Retention',
-          title: 'Daily Engagement & UX Telemetry',
-          summary: 'Real testers open core flows each day across diverse OS versions while capturing reproducible UI feedback.',
-          checkpoints: ['Monitor Play Vitals & crash traces', 'Post verified tester notes to client order'],
+          testersText: '12 active',
+          metricLabel: 'Bug Analysis',
+          metricValue: 'Tier-based',
+          badgeText: 'Active Bug Triage',
+          title: 'Daily Runs & Tier-Based Bug Analysis',
+          summary: 'Basic logs blocker crashes; Standard adds twice-weekly UX/bug reports with screenshots; Done-for-you covers deep Play Vitals ANR audits.',
+          checkpoints: ['Tier-matched Crash/ANR & UI analysis', 'Screenshots + clear repro steps'],
         },
         {
           id: 'd10',
           dayLabel: 'Day 10',
           progress: 76,
-          testersText: 'Above 12 floor',
+          testersText: '12-tester streak',
           metricLabel: 'Questionnaire',
           metricValue: '3-part draft',
           badgeText: 'Review Prep Ready',
           title: 'Patch Verification & Questionnaire Prep',
-          summary: 'Validate updated builds with testers and tailor all 3 Google Play Production Access questionnaire responses.',
-          checkpoints: ['Verify hotfix build across cohort', 'Draft policy-aligned Production answers'],
+          summary: 'Re-verify hotfix builds across the 12-tester cohort and draft all 3 Google Play Production Access responses.',
+          checkpoints: ['Verify hotfix build across testers', 'Draft policy-aligned Production answers'],
         },
         {
           id: 'd14',
           dayLabel: 'Day 14',
           progress: 100,
-          testersText: '14 full days',
-          metricLabel: 'Production Gate',
+          testersText: '12 testers × 14 days',
+          metricLabel: 'Store & Growth',
           metricValue: 'Ready',
-          badgeText: 'Production Submission Ready',
-          title: 'Apply for Google Play Production',
-          summary: 'Complete 14 uninterrupted days and apply for Production access — protected by our re-run and refund guarantee.',
-          checkpoints: ['12+ testers × 14 days threshold cleared', 'Step 2 balance settled upon store approval'],
+          badgeText: 'Release & Growth Ready',
+          title: 'Apply for Production & App Marketing',
+          summary: 'Complete 14 consecutive days, apply for Production, and accelerate downloads with ASO copy, promo videos, and Google/Apple Ads setup.',
+          checkpoints: ['12 testers × 14 days cleared', 'Ready for Store Release & ASO Growth'],
         },
       ];
 
@@ -268,20 +268,27 @@ export const LiveReleaseConsole: React.FC = () => {
             </motion.div>
           </AnimatePresence>
 
-          {/* Dual-Store Track Footer */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-            <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-slate-200 bg-white">
+          {/* Full Lifecycle Footer: Testing · Publishing · App Marketing */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+            <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-white">
               <Smartphone className="w-4 h-4 text-brand-600 shrink-0" aria-hidden />
               <div className="min-w-0">
-                <div className="text-xs font-bold text-slate-900">Google Play Console</div>
-                <div className="text-xs text-slate-600 truncate">12+ testers × 14 {vi ? 'ngày liên tục' : 'days'}</div>
+                <div className="text-xs font-bold text-slate-900">Google Play 12×14</div>
+                <div className="text-xs text-slate-600 truncate">{vi ? 'Phân tích lỗi tùy gói' : 'Tier-based bug triage'}</div>
               </div>
             </div>
-            <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-slate-200 bg-white">
+            <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-white">
               <Activity className="w-4 h-4 text-navy-900 shrink-0" aria-hidden />
               <div className="min-w-0">
-                <div className="text-xs font-bold text-slate-900">App Store Connect</div>
-                <div className="text-xs text-slate-600 truncate">{vi ? 'Rà soát Guideline & TestFlight' : 'Guideline Review & TestFlight'}</div>
+                <div className="text-xs font-bold text-slate-900">App Store &amp; Play</div>
+                <div className="text-xs text-slate-600 truncate">{vi ? 'Đăng tải & xử lý duyệt' : 'Store Release Review'}</div>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-white">
+              <Megaphone className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden />
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-slate-900">{vi ? 'Marketing Cho App' : 'App Marketing'}</div>
+                <div className="text-xs text-slate-600 truncate">ASO · Video · Ads</div>
               </div>
             </div>
           </div>

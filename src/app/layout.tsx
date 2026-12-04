@@ -28,9 +28,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 const SITE_URL = 'https://te2sr.com';
 const SITE_NAME = 'TE2SR';
-const TITLE = 'TE2SR — Closed Testing 12+ tester 14 ngày & Đăng tải App Store';
+const TITLE = 'TE2SR — Closed Testing 12 tester 14 ngày, App Store & Marketing App';
 const DESCRIPTION =
-  'Dịch vụ Google Play closed testing từ 300.000đ (15–20 tester thật × 14 ngày, hỗ trợ Production questionnaire) và đăng tải App Store iOS trọn gói từ 790.000đ.';
+  'Dịch vụ Google Play closed testing từ 300.000đ (12 tester thật × 14 ngày kèm phân tích kiểm tra lỗi tùy gói, hỗ trợ Production questionnaire), đăng tải App Store iOS từ 790.000đ và Marketing cho app từ 990.000đ.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

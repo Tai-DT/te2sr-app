@@ -138,8 +138,8 @@ function AndroidTestingProgress({ order }: { order: Order }) {
   const [copiedTpl, setCopiedTpl] = useState(false);
   const cd = testingCountdown(order.testingStartedAt);
   const testersCount = order.packageTier && isPackageTier(order.packageTier)
-    ? PACKAGES[order.packageTier].testers ?? 15
-    : 15;
+    ? PACKAGES[order.packageTier].testers ?? 12
+    : 12;
 
   const templateAnswer = vi
     ? [
